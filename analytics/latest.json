@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-11-28T11:32:24.392Z",
+  "collectedAt": "2026-11-29T11:43:54.877Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-10-29",
-    "endDate": "2026-11-25",
+    "startDate": "2026-10-30",
+    "endDate": "2026-11-26",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-10-29",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 40,
-        "averageViewPercentage": 39.25,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-10-30",
         "views": 3,
@@ -360,6 +347,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-11-26",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 44,
+        "averageViewPercentage": 45.4,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -603,6 +603,52 @@
       }
     },
     {
+      "videoId": "hYPNkPfJbOQ",
+      "metadata": null,
+      "metrics": {
+        "video": "hYPNkPfJbOQ",
+        "views": 3,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 2,
+        "averageViewDuration": 70,
+        "averageViewPercentage": 72.3,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "qz8WH8nlQt4",
+      "metadata": {
+        "videoId": "qz8WH8nlQt4",
+        "publishedAt": "2026-11-19T11:21:59.412Z",
+        "requestFile": "0057-drill-permission-7.request.json",
+        "title": "「どうぞ」だけじゃない！許可する英語7選（最後は意外）",
+        "description": "相手に許可を出す場面で使う7表現。場面と温度差を学ぶ。\n\n・遠慮なくどうぞ ＝ Feel free.（行動を自由にしていい時）\n・先に進めて ＝ Go ahead.（許可を求められた時にも）\n・ご自由に取って ＝ Help yourself.（食べ物や飲み物をすすめる）\n・くつろいでね ＝ Make yourself at home.（家に招いた相手に）\n・私は構わないよ ＝ That's fine by me.（相手の提案を受け入れる）\n・どうぞご勝手に ＝ Suit yourself.（反対しても相手に任せる時）\n・どうぞ使って ＝ Be my guest.（客になれ、ではなく許可）\n\n意味の確認: https://dictionaryblog.cambridge.org/2015/06/03/may-i-sit-here-asking-for-and-giving-permission/\n意味の確認: https://dictionary.cambridge.org/dictionary/english/be-my-guest\n意味の確認: https://dictionary.cambridge.org/dictionary/english/make-at-home\n意味の確認: https://www.espressoenglish.net/learn-english-phrases-make-yourself-at-home-help-yourself-suit-yourself/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英会話 #英語フレーズ #英語学習 #ドパ英語 #shorts",
+        "assetName": "drill-permission-7.mp4",
+        "pattern": "drill",
+        "formatId": "drill-v1",
+        "experimentId": "method-v1",
+        "scriptId": "drill-permission-7",
+        "summary": "相手に許可を出す場面で使う7表現。場面と温度差を学ぶ。"
+      },
+      "metrics": {
+        "video": "qz8WH8nlQt4",
+        "views": 3,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 37,
+        "averageViewPercentage": 101.88999999999999,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "r5Wk6H5zctM",
       "metadata": null,
       "metrics": {
@@ -822,23 +868,6 @@
       }
     },
     {
-      "videoId": "hYPNkPfJbOQ",
-      "metadata": null,
-      "metrics": {
-        "video": "hYPNkPfJbOQ",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 1,
-        "averageViewDuration": 96,
-        "averageViewPercentage": 99.2,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "jHmRT-cCwsM",
       "metadata": null,
       "metrics": {
@@ -877,35 +906,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "qz8WH8nlQt4",
-      "metadata": {
-        "videoId": "qz8WH8nlQt4",
-        "publishedAt": "2026-11-19T11:21:59.412Z",
-        "requestFile": "0057-drill-permission-7.request.json",
-        "title": "「どうぞ」だけじゃない！許可する英語7選（最後は意外）",
-        "description": "相手に許可を出す場面で使う7表現。場面と温度差を学ぶ。\n\n・遠慮なくどうぞ ＝ Feel free.（行動を自由にしていい時）\n・先に進めて ＝ Go ahead.（許可を求められた時にも）\n・ご自由に取って ＝ Help yourself.（食べ物や飲み物をすすめる）\n・くつろいでね ＝ Make yourself at home.（家に招いた相手に）\n・私は構わないよ ＝ That's fine by me.（相手の提案を受け入れる）\n・どうぞご勝手に ＝ Suit yourself.（反対しても相手に任せる時）\n・どうぞ使って ＝ Be my guest.（客になれ、ではなく許可）\n\n意味の確認: https://dictionaryblog.cambridge.org/2015/06/03/may-i-sit-here-asking-for-and-giving-permission/\n意味の確認: https://dictionary.cambridge.org/dictionary/english/be-my-guest\n意味の確認: https://dictionary.cambridge.org/dictionary/english/make-at-home\n意味の確認: https://www.espressoenglish.net/learn-english-phrases-make-yourself-at-home-help-yourself-suit-yourself/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英会話 #英語フレーズ #英語学習 #ドパ英語 #shorts",
-        "assetName": "drill-permission-7.mp4",
-        "pattern": "drill",
-        "formatId": "drill-v1",
-        "experimentId": "method-v1",
-        "scriptId": "drill-permission-7",
-        "summary": "相手に許可を出す場面で使う7表現。場面と温度差を学ぶ。"
-      },
-      "metrics": {
-        "video": "qz8WH8nlQt4",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 37,
-        "averageViewPercentage": 101.88999999999999,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1092,23 +1092,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 10,
         "averageViewPercentage": 30.61,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "Axh-itKpZjE",
-      "metadata": null,
-      "metrics": {
-        "video": "Axh-itKpZjE",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 40,
-        "averageViewPercentage": 39.25,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -2068,7 +2051,7 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 55,
+          "views": 56,
           "engagedViews": 23,
           "estimatedMinutesWatched": 15
         },
@@ -2120,7 +2103,7 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 97,
+          "views": 98,
           "engagedViews": 43,
           "averageViewDuration": 34
         },
@@ -2175,6 +2158,11 @@
             "insightTrafficSourceType": "YT_CHANNEL",
             "views": 2,
             "engagedViews": 1
+          },
+          {
+            "insightTrafficSourceType": "YT_SEARCH",
+            "views": 1,
+            "engagedViews": 0
           },
           {
             "insightTrafficSourceType": "SHORTS",
