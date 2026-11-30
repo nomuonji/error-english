@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-11-29T11:43:54.877Z",
+  "collectedAt": "2026-11-30T13:16:53.425Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-10-30",
-    "endDate": "2026-11-26",
+    "startDate": "2026-10-31",
+    "endDate": "2026-11-27",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-10-30",
-        "views": 3,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 52,
-        "averageViewPercentage": 63.83,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-10-31",
         "views": 4,
@@ -360,6 +347,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-11-27",
+        "views": 7,
+        "engagedViews": 5,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 41.01,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -461,6 +461,23 @@
       }
     },
     {
+      "videoId": "hYPNkPfJbOQ",
+      "metadata": null,
+      "metrics": {
+        "video": "hYPNkPfJbOQ",
+        "views": 4,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 2,
+        "averageViewDuration": 70,
+        "averageViewPercentage": 72.3,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "HbW4ZUbFSrw",
       "metadata": {
         "videoId": "HbW4ZUbFSrw",
@@ -496,23 +513,6 @@
         "estimatedMinutesWatched": 1,
         "averageViewDuration": 38,
         "averageViewPercentage": 42.85,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "UspiucFmOeQ",
-      "metadata": null,
-      "metrics": {
-        "video": "UspiucFmOeQ",
-        "views": 3,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 6,
-        "averageViewDuration": 363,
-        "averageViewPercentage": 1100.61,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -595,23 +595,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 47,
         "averageViewPercentage": 100.21,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "hYPNkPfJbOQ",
-      "metadata": null,
-      "metrics": {
-        "video": "hYPNkPfJbOQ",
-        "views": 3,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 2,
-        "averageViewDuration": 70,
-        "averageViewPercentage": 72.3,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -756,6 +739,40 @@
       }
     },
     {
+      "videoId": "CMf1jQK-jb4",
+      "metadata": null,
+      "metrics": {
+        "video": "CMf1jQK-jb4",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 21,
+        "averageViewPercentage": 64.67,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "CmJqqcrXfNo",
+      "metadata": null,
+      "metrics": {
+        "video": "CmJqqcrXfNo",
+        "views": 2,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 4,
+        "averageViewPercentage": 7.200000000000001,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "PVHYr1A_gXs",
       "metadata": {
         "videoId": "PVHYr1A_gXs",
@@ -804,6 +821,23 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 40,
         "averageViewPercentage": 85.32,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "UspiucFmOeQ",
+      "metadata": null,
+      "metrics": {
+        "video": "UspiucFmOeQ",
+        "views": 2,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 6,
+        "averageViewDuration": 206,
+        "averageViewPercentage": 627.2,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1100,23 +1134,6 @@
       }
     },
     {
-      "videoId": "DE2IBhjSTiY",
-      "metadata": null,
-      "metrics": {
-        "video": "DE2IBhjSTiY",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 52,
-        "averageViewPercentage": 63.83,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "DYzD-dosGMg",
       "metadata": {
         "videoId": "DYzD-dosGMg",
@@ -1398,6 +1415,23 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "XWzlY6riokI",
+      "metadata": null,
+      "metrics": {
+        "video": "XWzlY6riokI",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 33.64,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -2021,17 +2055,8 @@
       "rows": []
     },
     {
-      "videoId": "HbW4ZUbFSrw",
-      "metadata": {
-        "videoId": "HbW4ZUbFSrw",
-        "publishedAt": "2026-10-20T11:51:46.088Z",
-        "requestFile": "0002-en-word-kerfuffle.request.json",
-        "title": "kerfuffle の意味わかる？｜ネイティブがよく使う「ゴタゴタ」【ちょっと難しい英単語】",
-        "description": "・kerfuffle（名詞）＝ ちょっとした騒ぎ・ゴタゴタ\n・What's all the kerfuffle about? ＝ 何をそんなに騒いでるの？\n・There was a bit of a kerfuffle at the airport. ＝ 空港でちょっとした騒ぎがあった\n・The new rule caused a huge kerfuffle online. ＝ 新しいルールがネットで大騒ぎになった\n・Sorry about the kerfuffle earlier. ＝ さっきはバタバタしてごめん\n意味の確認: https://dictionary.cambridge.org/dictionary/english/kerfuffle\n\n— クレジット —\n写真: DtheDelinquent / Pixabay https://pixabay.com/videos/id-50312/ (Pixabay Content License)\n写真: Dick Thomas Johnson / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Umeda_Station_Osaka_metro_platform_rush_hour_queues_2022-04-25.jpg (CC BY 2.0)\n写真: Shixart1985 / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Woman_sits_at_desk_working_on_laptop_in_home_office.jpg (CC BY 2.0)\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-30872/ (Pixabay Content License)\n写真: Amorn_mimi / Pixabay https://pixabay.com/videos/id-183448/ (Pixabay Content License)\n写真: sensorycznyTata / Pixabay https://pixabay.com/videos/id-32246/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\n\n#英単語 #英語学習 #語彙力 #shorts",
-        "assetName": "en-word-kerfuffle.mp4",
-        "pattern": "word",
-        "scriptId": "en-word-kerfuffle"
-      },
+      "videoId": "hYPNkPfJbOQ",
+      "metadata": null,
       "headers": [
         "elapsedVideoTimeRatio",
         "audienceWatchRatio",
@@ -2051,9 +2076,9 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 56,
-          "engagedViews": 23,
-          "estimatedMinutesWatched": 15
+          "views": 60,
+          "engagedViews": 27,
+          "estimatedMinutesWatched": 16
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
@@ -2103,9 +2128,9 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 98,
-          "engagedViews": 43,
-          "averageViewDuration": 34
+          "views": 102,
+          "engagedViews": 47,
+          "averageViewDuration": 32
         },
         {
           "creatorContentType": "videoOnDemand",
