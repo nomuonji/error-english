@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-11-30T13:16:53.425Z",
+  "collectedAt": "2026-12-01T20:45:37.903Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-10-31",
-    "endDate": "2026-11-27",
+    "startDate": "2026-11-02",
+    "endDate": "2026-11-29",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,32 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-10-31",
-        "views": 4,
-        "engagedViews": 3,
-        "estimatedMinutesWatched": 2,
-        "averageViewDuration": 43,
-        "averageViewPercentage": 30.709999999999997,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 1
-      },
-      {
-        "day": "2026-11-01",
-        "views": 3,
-        "engagedViews": 3,
-        "estimatedMinutesWatched": 1,
-        "averageViewDuration": 23,
-        "averageViewPercentage": 44.44,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-02",
         "views": 4,
@@ -360,10 +334,53 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-11-28",
+        "views": 5,
+        "engagedViews": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 2,
+        "averageViewPercentage": 3.01,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      },
+      {
+        "day": "2026-11-29",
+        "views": 5,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 48,
+        "averageViewPercentage": 50.43,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
   "topVideos": [
+    {
+      "videoId": "hYPNkPfJbOQ",
+      "metadata": null,
+      "metrics": {
+        "video": "hYPNkPfJbOQ",
+        "views": 11,
+        "engagedViews": 5,
+        "estimatedMinutesWatched": 4,
+        "averageViewDuration": 47,
+        "averageViewPercentage": 49.43,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
     {
       "videoId": "nRTcMZU6BFk",
       "metadata": {
@@ -427,49 +444,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "eL8lUSz25vk",
-      "metadata": {
-        "videoId": "eL8lUSz25vk",
-        "publishedAt": "2026-10-31T19:22:44.361Z",
-        "requestFile": "0006-en-vs-flout-flaunt.request.json",
-        "title": "flout と flaunt の違い、言える？｜ネイティブも間違える【どっちを使う？】",
-        "description": "・flout ＝ （ルールを）堂々と無視する　例: He flouted the rules.（彼はルールを堂々と破った）\n・flaunt ＝ 見せびらかす　例: She flaunted her new car.（彼女は新車を見せびらかした）\n・They flouted the speed limit. ＝ 彼らは制限速度を堂々と無視した\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flout\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flaunt\n\n— クレジット —\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-31961/ (Pixabay Content License)\n写真: thenickmurphy / Pixabay https://pixabay.com/videos/id-34258/ (Pixabay Content License)\n写真: Coverr-Free-Footage / Pixabay https://pixabay.com/videos/id-3608/ (Pixabay Content License)\n写真: Martin Falbisoner / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg (CC BY-SA 4.0)\n写真: PIRO4D / Pixabay https://pixabay.com/videos/id-7549/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\nこの動画の編集部分は、元素材と同じ CC BY-SA ライセンスで提供します。\n\n#英語の違い #英語学習 #英文法 #shorts",
-        "assetName": "en-vs-flout-flaunt.mp4",
-        "pattern": "vs",
-        "scriptId": "en-vs-flout-flaunt"
-      },
-      "metrics": {
-        "video": "eL8lUSz25vk",
-        "views": 4,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 22,
-        "averageViewPercentage": 65.86,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "hYPNkPfJbOQ",
-      "metadata": null,
-      "metrics": {
-        "video": "hYPNkPfJbOQ",
-        "views": 4,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 2,
-        "averageViewDuration": 70,
-        "averageViewPercentage": 72.3,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -773,6 +747,23 @@
       }
     },
     {
+      "videoId": "Envb4YdJnKE",
+      "metadata": null,
+      "metrics": {
+        "video": "Envb4YdJnKE",
+        "views": 2,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 5,
+        "averageViewPercentage": 6.13,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "PVHYr1A_gXs",
       "metadata": {
         "videoId": "PVHYr1A_gXs",
@@ -1036,25 +1027,15 @@
       }
     },
     {
-      "videoId": "4MWulYNcUsw",
-      "metadata": {
-        "videoId": "4MWulYNcUsw",
-        "publishedAt": "2026-11-01T16:59:30.161Z",
-        "requestFile": "0021-quiz-mix-01.request.json",
-        "title": "英語クイズ3問、何問わかる？ petrichor・flabbergasted・on tenterhooks【英語クイズ】",
-        "description": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。\n\nQ1\n・petrichor（名詞）＝ 雨が降り始めた時の土の匂い\n・I love the smell of petrichor. ＝ 雨の降り始めの匂いが好きだ\n・After the storm, the air was full of petrichor. ＝ 嵐の後、雨の匂いが立ちこめていた\n・That smell after rain is called petrichor. ＝ 雨のあの匂いを petrichor と言う\nQ2\n・very surprised → flabbergasted ＝ 仰天した・あっけにとられた\n・I was flabbergasted by the news. ＝ そのニュースに仰天した\n・Everyone was flabbergasted when she quit. ＝ 彼女が辞めた時、みんな唖然とした\n・I was flabbergasted by the price. ＝ その値段に仰天した\nQ3\n・I'm on tenterhooks. ＝ ハラハラしながら待ってる\n・We were on tenterhooks all night. ＝ 一晩中ハラハラしていた\n・Don't keep me on tenterhooks! ＝ じらさないで教えて！\n・I'm on tenterhooks waiting for the results. ＝ 結果をハラハラしながら待っている\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/petrichor\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flabbergasted\n意味の確認: https://dictionary.cambridge.org/dictionary/english/be-on-tenterhooks\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語クイズ #英単語 #英語学習 #ドパ英語 #shorts",
-        "assetName": "quiz-mix-01.mp4",
-        "pattern": "quiz",
-        "scriptId": "quiz-mix-01",
-        "summary": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。"
-      },
+      "videoId": "4q3i5BTRm2A",
+      "metadata": null,
       "metrics": {
-        "video": "4MWulYNcUsw",
+        "video": "4q3i5BTRm2A",
         "views": 1,
         "engagedViews": 1,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 29,
-        "averageViewPercentage": 99.67,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0.44,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1078,6 +1059,23 @@
       },
       "metrics": {
         "video": "5DP1tXjunuQ",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "7dZbxzlwCic",
+      "metadata": null,
+      "metrics": {
+        "video": "7dZbxzlwCic",
         "views": 1,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1215,23 +1213,6 @@
       }
     },
     {
-      "videoId": "Envb4YdJnKE",
-      "metadata": null,
-      "metrics": {
-        "video": "Envb4YdJnKE",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 4,
-        "averageViewPercentage": 5.24,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "F7UrNIC0UGA",
       "metadata": null,
       "metrics": {
@@ -1309,40 +1290,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "NPvCLvfsGpw",
-      "metadata": null,
-      "metrics": {
-        "video": "NPvCLvfsGpw",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 1,
-        "averageViewDuration": 85,
-        "averageViewPercentage": 23.97,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "Oe1BEzHTjj0",
-      "metadata": null,
-      "metrics": {
-        "video": "Oe1BEzHTjj0",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 1,
-        "averageViewPercentage": 1.8399999999999999,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1484,33 +1431,6 @@
       }
     },
     {
-      "videoId": "bi-mRc6O11Q",
-      "metadata": {
-        "videoId": "bi-mRc6O11Q",
-        "publishedAt": "2026-11-01T09:59:45.870Z",
-        "requestFile": "0020-beat-eiken1-01.request.json",
-        "title": "英検1級の単語、何個わかる？ eschew / cajole / quell ほか【音ハメ英単語 #1】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・eschew /ɪsˈtʃuː/（動）＝ （意図的に）避ける\n  She eschews social media entirely.（彼女はSNSを一切避けている。）\n・cajole /kəˈdʒoʊl/（動）＝ おだてて〜させる\n  We cajoled him into singing.（私たちは彼をおだてて歌わせた。）\n・quell /kwel/（動）＝ 鎮める・抑える\n  The CEO tried to quell investors' fears.（CEOは投資家の不安を鎮めようとした。）\n・obfuscate /ˈɑːbfʌskeɪt/（動）＝ わかりにくくする・ぼかす\n  Don't obfuscate the issue.（問題をぼかさないで。）\n・placate /ˈpleɪkeɪt/（動）＝ なだめる\n  Nothing could placate the angry fans.（怒ったファンをなだめるものは何もなかった。）\n・lambaste /læmˈbeɪst/（動）＝ 激しく非難する・酷評する\n  Critics lambasted the film.（批評家たちはその映画を酷評した。）\n・fastidious /fæˈstɪdiəs/（形）＝ 細かいことにうるさい\n  He's fastidious about hygiene.（彼は衛生面にとても細かい。）\n・reticent /ˈretɪsənt/（形）＝ 口数が少ない・話したがらない\n  She was reticent about her past.（彼女は自分の過去について話したがらなかった。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-eiken1-01.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-eiken1-01",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "bi-mRc6O11Q",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 38,
-        "averageViewPercentage": 81.7,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "c2kv4u3Pneo",
       "metadata": {
         "videoId": "c2kv4u3Pneo",
@@ -1531,6 +1451,32 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 37,
         "averageViewPercentage": 79.79,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "eL8lUSz25vk",
+      "metadata": {
+        "videoId": "eL8lUSz25vk",
+        "publishedAt": "2026-10-31T19:22:44.361Z",
+        "requestFile": "0006-en-vs-flout-flaunt.request.json",
+        "title": "flout と flaunt の違い、言える？｜ネイティブも間違える【どっちを使う？】",
+        "description": "・flout ＝ （ルールを）堂々と無視する　例: He flouted the rules.（彼はルールを堂々と破った）\n・flaunt ＝ 見せびらかす　例: She flaunted her new car.（彼女は新車を見せびらかした）\n・They flouted the speed limit. ＝ 彼らは制限速度を堂々と無視した\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flout\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flaunt\n\n— クレジット —\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-31961/ (Pixabay Content License)\n写真: thenickmurphy / Pixabay https://pixabay.com/videos/id-34258/ (Pixabay Content License)\n写真: Coverr-Free-Footage / Pixabay https://pixabay.com/videos/id-3608/ (Pixabay Content License)\n写真: Martin Falbisoner / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg (CC BY-SA 4.0)\n写真: PIRO4D / Pixabay https://pixabay.com/videos/id-7549/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\nこの動画の編集部分は、元素材と同じ CC BY-SA ライセンスで提供します。\n\n#英語の違い #英語学習 #英文法 #shorts",
+        "assetName": "en-vs-flout-flaunt.mp4",
+        "pattern": "vs",
+        "scriptId": "en-vs-flout-flaunt"
+      },
+      "metrics": {
+        "video": "eL8lUSz25vk",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1987,6 +1933,16 @@
       "rows": []
     },
     {
+      "videoId": "hYPNkPfJbOQ",
+      "metadata": null,
+      "headers": [
+        "elapsedVideoTimeRatio",
+        "audienceWatchRatio",
+        "relativeRetentionPerformance"
+      ],
+      "rows": []
+    },
+    {
       "videoId": "nRTcMZU6BFk",
       "metadata": {
         "videoId": "nRTcMZU6BFk",
@@ -2036,27 +1992,17 @@
       "rows": []
     },
     {
-      "videoId": "eL8lUSz25vk",
+      "videoId": "HbW4ZUbFSrw",
       "metadata": {
-        "videoId": "eL8lUSz25vk",
-        "publishedAt": "2026-10-31T19:22:44.361Z",
-        "requestFile": "0006-en-vs-flout-flaunt.request.json",
-        "title": "flout と flaunt の違い、言える？｜ネイティブも間違える【どっちを使う？】",
-        "description": "・flout ＝ （ルールを）堂々と無視する　例: He flouted the rules.（彼はルールを堂々と破った）\n・flaunt ＝ 見せびらかす　例: She flaunted her new car.（彼女は新車を見せびらかした）\n・They flouted the speed limit. ＝ 彼らは制限速度を堂々と無視した\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flout\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flaunt\n\n— クレジット —\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-31961/ (Pixabay Content License)\n写真: thenickmurphy / Pixabay https://pixabay.com/videos/id-34258/ (Pixabay Content License)\n写真: Coverr-Free-Footage / Pixabay https://pixabay.com/videos/id-3608/ (Pixabay Content License)\n写真: Martin Falbisoner / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg (CC BY-SA 4.0)\n写真: PIRO4D / Pixabay https://pixabay.com/videos/id-7549/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\nこの動画の編集部分は、元素材と同じ CC BY-SA ライセンスで提供します。\n\n#英語の違い #英語学習 #英文法 #shorts",
-        "assetName": "en-vs-flout-flaunt.mp4",
-        "pattern": "vs",
-        "scriptId": "en-vs-flout-flaunt"
+        "videoId": "HbW4ZUbFSrw",
+        "publishedAt": "2026-10-20T11:51:46.088Z",
+        "requestFile": "0002-en-word-kerfuffle.request.json",
+        "title": "kerfuffle の意味わかる？｜ネイティブがよく使う「ゴタゴタ」【ちょっと難しい英単語】",
+        "description": "・kerfuffle（名詞）＝ ちょっとした騒ぎ・ゴタゴタ\n・What's all the kerfuffle about? ＝ 何をそんなに騒いでるの？\n・There was a bit of a kerfuffle at the airport. ＝ 空港でちょっとした騒ぎがあった\n・The new rule caused a huge kerfuffle online. ＝ 新しいルールがネットで大騒ぎになった\n・Sorry about the kerfuffle earlier. ＝ さっきはバタバタしてごめん\n意味の確認: https://dictionary.cambridge.org/dictionary/english/kerfuffle\n\n— クレジット —\n写真: DtheDelinquent / Pixabay https://pixabay.com/videos/id-50312/ (Pixabay Content License)\n写真: Dick Thomas Johnson / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Umeda_Station_Osaka_metro_platform_rush_hour_queues_2022-04-25.jpg (CC BY 2.0)\n写真: Shixart1985 / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Woman_sits_at_desk_working_on_laptop_in_home_office.jpg (CC BY 2.0)\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-30872/ (Pixabay Content License)\n写真: Amorn_mimi / Pixabay https://pixabay.com/videos/id-183448/ (Pixabay Content License)\n写真: sensorycznyTata / Pixabay https://pixabay.com/videos/id-32246/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\n\n#英単語 #英語学習 #語彙力 #shorts",
+        "assetName": "en-word-kerfuffle.mp4",
+        "pattern": "word",
+        "scriptId": "en-word-kerfuffle"
       },
-      "headers": [
-        "elapsedVideoTimeRatio",
-        "audienceWatchRatio",
-        "relativeRetentionPerformance"
-      ],
-      "rows": []
-    },
-    {
-      "videoId": "hYPNkPfJbOQ",
-      "metadata": null,
       "headers": [
         "elapsedVideoTimeRatio",
         "audienceWatchRatio",
@@ -2076,15 +2022,15 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 60,
-          "engagedViews": 27,
-          "estimatedMinutesWatched": 16
+          "views": 65,
+          "engagedViews": 28,
+          "estimatedMinutesWatched": 17
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
-          "views": 19,
-          "engagedViews": 12,
-          "estimatedMinutesWatched": 6
+          "views": 16,
+          "engagedViews": 9,
+          "estimatedMinutesWatched": 4
         },
         {
           "insightTrafficSourceType": "SHORTS",
@@ -2100,15 +2046,9 @@
         },
         {
           "insightTrafficSourceType": "NO_LINK_OTHER",
-          "views": 2,
-          "engagedViews": 2,
-          "estimatedMinutesWatched": 1
-        },
-        {
-          "insightTrafficSourceType": "YT_OTHER_PAGE",
-          "views": 2,
+          "views": 1,
           "engagedViews": 1,
-          "estimatedMinutesWatched": 0
+          "estimatedMinutesWatched": 1
         },
         {
           "insightTrafficSourceType": "SUBSCRIBER",
@@ -2128,15 +2068,9 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 102,
+          "views": 106,
           "engagedViews": 47,
           "averageViewDuration": 32
-        },
-        {
-          "creatorContentType": "videoOnDemand",
-          "views": 1,
-          "engagedViews": 1,
-          "averageViewDuration": 85
         }
       ]
     },
