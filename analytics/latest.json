@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-01T20:45:37.903Z",
+  "collectedAt": "2026-12-03T01:55:23.679Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-02",
-    "endDate": "2026-11-29",
+    "startDate": "2026-11-03",
+    "endDate": "2026-11-30",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-02",
-        "views": 4,
-        "engagedViews": 3,
-        "estimatedMinutesWatched": 1,
-        "averageViewDuration": 29,
-        "averageViewPercentage": 72.41,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-03",
         "views": 4,
@@ -324,11 +311,11 @@
       },
       {
         "day": "2026-11-27",
-        "views": 7,
-        "engagedViews": 5,
+        "views": 3,
+        "engagedViews": 2,
         "estimatedMinutesWatched": 1,
-        "averageViewDuration": 18,
-        "averageViewPercentage": 41.01,
+        "averageViewDuration": 30,
+        "averageViewPercentage": 93.72,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -360,6 +347,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-11-30",
+        "views": 12,
+        "engagedViews": 6,
+        "estimatedMinutesWatched": 4,
+        "averageViewDuration": 23,
+        "averageViewPercentage": 43.88,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -369,11 +369,11 @@
       "metadata": null,
       "metrics": {
         "video": "hYPNkPfJbOQ",
-        "views": 11,
-        "engagedViews": 5,
+        "views": 14,
+        "engagedViews": 7,
         "estimatedMinutesWatched": 4,
-        "averageViewDuration": 47,
-        "averageViewPercentage": 49.43,
+        "averageViewDuration": 35,
+        "averageViewPercentage": 36.65,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -408,6 +408,57 @@
       }
     },
     {
+      "videoId": "XpnTSPpDsek",
+      "metadata": null,
+      "metrics": {
+        "video": "XpnTSPpDsek",
+        "views": 4,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "lRHt5EUZmpM",
+      "metadata": null,
+      "metrics": {
+        "video": "lRHt5EUZmpM",
+        "views": 4,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 3,
+        "averageViewDuration": 52,
+        "averageViewPercentage": 160.03,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "odEWjog4bnI",
+      "metadata": null,
+      "metrics": {
+        "video": "odEWjog4bnI",
+        "views": 4,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 21,
+        "averageViewPercentage": 65.52,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "G7CilQsLiwI",
       "metadata": {
         "videoId": "G7CilQsLiwI",
@@ -422,28 +473,11 @@
       },
       "metrics": {
         "video": "G7CilQsLiwI",
-        "views": 4,
-        "engagedViews": 2,
+        "views": 3,
+        "engagedViews": 1,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 10,
-        "averageViewPercentage": 33.33,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "XpnTSPpDsek",
-      "metadata": null,
-      "metrics": {
-        "video": "XpnTSPpDsek",
-        "views": 4,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 8,
+        "averageViewPercentage": 26.669999999999998,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -713,40 +747,6 @@
       }
     },
     {
-      "videoId": "CMf1jQK-jb4",
-      "metadata": null,
-      "metrics": {
-        "video": "CMf1jQK-jb4",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 21,
-        "averageViewPercentage": 64.67,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "CmJqqcrXfNo",
-      "metadata": null,
-      "metrics": {
-        "video": "CmJqqcrXfNo",
-        "views": 2,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 4,
-        "averageViewPercentage": 7.200000000000001,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "Envb4YdJnKE",
       "metadata": null,
       "metrics": {
@@ -785,33 +785,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 7,
         "averageViewPercentage": 17.92,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "Sigsd8htWaw",
-      "metadata": {
-        "videoId": "Sigsd8htWaw",
-        "publishedAt": "2026-11-02T10:16:27.102Z",
-        "requestFile": "0022-beat-eiken1-02.request.json",
-        "title": "英検1級の単語、何個わかる？ vacillate / obsequious / assuage ほか【音ハメ英単語 #2】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・vacillate /ˈvæsəleɪt/（動）＝ 迷う・気持ちがぐらつく\n  He vacillated between two job offers.（彼は2つの内定の間で迷い続けた。）\n・obsequious /əbˈsiːkwiəs/（形）＝ こびへつらう\n  The waiter was almost obsequious.（そのウェイターはへつらうほど低姿勢だった。）\n・assuage /əˈsweɪdʒ/（動）＝ （不安・罪悪感を）和らげる\n  Nothing could assuage her guilt.（何をしても彼女の罪悪感は和らがなかった。）\n・equivocate /ɪˈkwɪvəkeɪt/（動）＝ 言葉を濁す\n  Stop equivocating and answer me.（はぐらかさずに答えて。）\n・inveterate /ɪnˈvetərət/（形）＝ 根っからの・常習的な\n  He's an inveterate gambler.（彼は根っからのギャンブラーだ。）\n・perfunctory /pərˈfʌŋktəri/（形）＝ おざなりな\n  She gave a perfunctory nod.（彼女はおざなりにうなずいた。）\n・truculent /ˈtrʌkjələnt/（形）＝ けんか腰の\n  He gets truculent when he's tired.（彼は疲れるとけんか腰になる。）\n・recalcitrant /rɪˈkælsɪtrənt/（形）＝ 言うことを聞かない\n  The recalcitrant printer jammed again.（言うことを聞かないプリンターがまた詰まった。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-eiken1-02.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-eiken1-02",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "Sigsd8htWaw",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 40,
-        "averageViewPercentage": 85.32,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1089,32 +1062,6 @@
       }
     },
     {
-      "videoId": "9IMLyulMT4g",
-      "metadata": {
-        "videoId": "9IMLyulMT4g",
-        "publishedAt": "2026-10-21T08:04:57.629Z",
-        "requestFile": "0004-en-phrase-move-the-goalposts.request.json",
-        "title": "「後から条件を変えないで」を英語で｜move the goalposts【言えそうで言えない一言】",
-        "description": "・Stop moving the goalposts. ＝ 後から条件を変えないで\n・My boss keeps moving the goalposts. ＝ 上司が後から条件をどんどん変える\n・They moved the goalposts at the last minute. ＝ 土壇場で条件を変えられた\n・Are you moving the goalposts again? ＝ また後から条件を変えるの？\n意味の確認: https://dictionary.cambridge.org/dictionary/english/move-the-goalposts\n\n— クレジット —\n写真: blackmarketmusic / Pixabay https://pixabay.com/videos/id-137265/ (Pixabay Content License)\n写真: G3Remote / Pixabay https://pixabay.com/videos/id-215751/ (Pixabay Content License)\n写真: AlexKopeykin / Pixabay https://pixabay.com/videos/id-39892/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\n\n#英語フレーズ #英会話 #英語学習 #shorts",
-        "assetName": "en-phrase-move-the-goalposts.mp4",
-        "pattern": "phrase",
-        "scriptId": "en-phrase-move-the-goalposts"
-      },
-      "metrics": {
-        "video": "9IMLyulMT4g",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 37,
-        "averageViewPercentage": 80.19,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "Ab2aRpTQU3g",
       "metadata": null,
       "metrics": {
@@ -1298,6 +1245,33 @@
       }
     },
     {
+      "videoId": "Sigsd8htWaw",
+      "metadata": {
+        "videoId": "Sigsd8htWaw",
+        "publishedAt": "2026-11-02T10:16:27.102Z",
+        "requestFile": "0022-beat-eiken1-02.request.json",
+        "title": "英検1級の単語、何個わかる？ vacillate / obsequious / assuage ほか【音ハメ英単語 #2】",
+        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・vacillate /ˈvæsəleɪt/（動）＝ 迷う・気持ちがぐらつく\n  He vacillated between two job offers.（彼は2つの内定の間で迷い続けた。）\n・obsequious /əbˈsiːkwiəs/（形）＝ こびへつらう\n  The waiter was almost obsequious.（そのウェイターはへつらうほど低姿勢だった。）\n・assuage /əˈsweɪdʒ/（動）＝ （不安・罪悪感を）和らげる\n  Nothing could assuage her guilt.（何をしても彼女の罪悪感は和らがなかった。）\n・equivocate /ɪˈkwɪvəkeɪt/（動）＝ 言葉を濁す\n  Stop equivocating and answer me.（はぐらかさずに答えて。）\n・inveterate /ɪnˈvetərət/（形）＝ 根っからの・常習的な\n  He's an inveterate gambler.（彼は根っからのギャンブラーだ。）\n・perfunctory /pərˈfʌŋktəri/（形）＝ おざなりな\n  She gave a perfunctory nod.（彼女はおざなりにうなずいた。）\n・truculent /ˈtrʌkjələnt/（形）＝ けんか腰の\n  He gets truculent when he's tired.（彼は疲れるとけんか腰になる。）\n・recalcitrant /rɪˈkælsɪtrənt/（形）＝ 言うことを聞かない\n  The recalcitrant printer jammed again.（言うことを聞かないプリンターがまた詰まった。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
+        "assetName": "beat-eiken1-02.mp4",
+        "pattern": "beat",
+        "scriptId": "beat-eiken1-02",
+        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
+      },
+      "metrics": {
+        "video": "Sigsd8htWaw",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "WRefdl_h4l4",
       "metadata": null,
       "metrics": {
@@ -1401,23 +1375,6 @@
       },
       "metrics": {
         "video": "Y5I2edJcuf8",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "aWcnmXc3dkk",
-      "metadata": null,
-      "metrics": {
-        "video": "aWcnmXc3dkk",
         "views": 1,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1582,6 +1539,23 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 32,
         "averageViewPercentage": 68.91,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "pKu4fJ2Mh8I",
+      "metadata": null,
+      "metrics": {
+        "video": "pKu4fJ2Mh8I",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 6,
+        "averageViewPercentage": 20.18,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1962,26 +1936,6 @@
       "rows": []
     },
     {
-      "videoId": "G7CilQsLiwI",
-      "metadata": {
-        "videoId": "G7CilQsLiwI",
-        "publishedAt": "2026-11-02T20:36:28.778Z",
-        "requestFile": "0023-quiz-mix-02.request.json",
-        "title": "英語クイズ3問、何問わかる？ flummoxed・disinterested / uninterested・curmudgeon【英語クイズ】",
-        "description": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。\n\nQ1\n・flummoxed（形容詞）＝ すっかり困惑した・お手上げの\n・I was completely flummoxed by the question. ＝ その質問にすっかり困ってしまった\n・The new TV remote has me flummoxed. ＝ 新しいテレビのリモコン、お手上げだ\n・Even the teacher looked flummoxed. ＝ 先生でさえ困った顔をしていた\n・The instructions left me flummoxed. ＝ 説明書を読んでも、お手上げだった\nQ2\n・disinterested ＝ 利害関係のない・公平な　例: We need a disinterested judge.（公平な審判が必要だ）\n・uninterested ＝ 興味がない　例: He seemed uninterested in the movie.（彼は映画に興味がなさそうだった）\n・We want a disinterested third party. ＝ 公平な第三者に入ってほしい\nQ3\n・curmudgeon（名詞）＝ 気難しい頑固者\n・My grandfather is a lovable old curmudgeon. ＝ 祖父は憎めない頑固じいさんだ\n・Don't be such a curmudgeon. ＝ そんなに不機嫌にならないで\n・He's a curmudgeon about modern music. ＝ 彼は最近の音楽にいちいち文句を言う\n・He's a real curmudgeon. ＝ あの人は本当に気難しい\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flummoxed\n意味の確認: https://dictionary.cambridge.org/dictionary/english/disinterested\n意味の確認: https://dictionary.cambridge.org/dictionary/english/uninterested\n意味の確認: https://dictionary.cambridge.org/dictionary/english/curmudgeon\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語クイズ #英単語 #英語学習 #ドパ英語 #shorts",
-        "assetName": "quiz-mix-02.mp4",
-        "pattern": "quiz",
-        "scriptId": "quiz-mix-02",
-        "summary": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。"
-      },
-      "headers": [
-        "elapsedVideoTimeRatio",
-        "audienceWatchRatio",
-        "relativeRetentionPerformance"
-      ],
-      "rows": []
-    },
-    {
       "videoId": "XpnTSPpDsek",
       "metadata": null,
       "headers": [
@@ -1992,17 +1946,18 @@
       "rows": []
     },
     {
-      "videoId": "HbW4ZUbFSrw",
-      "metadata": {
-        "videoId": "HbW4ZUbFSrw",
-        "publishedAt": "2026-10-20T11:51:46.088Z",
-        "requestFile": "0002-en-word-kerfuffle.request.json",
-        "title": "kerfuffle の意味わかる？｜ネイティブがよく使う「ゴタゴタ」【ちょっと難しい英単語】",
-        "description": "・kerfuffle（名詞）＝ ちょっとした騒ぎ・ゴタゴタ\n・What's all the kerfuffle about? ＝ 何をそんなに騒いでるの？\n・There was a bit of a kerfuffle at the airport. ＝ 空港でちょっとした騒ぎがあった\n・The new rule caused a huge kerfuffle online. ＝ 新しいルールがネットで大騒ぎになった\n・Sorry about the kerfuffle earlier. ＝ さっきはバタバタしてごめん\n意味の確認: https://dictionary.cambridge.org/dictionary/english/kerfuffle\n\n— クレジット —\n写真: DtheDelinquent / Pixabay https://pixabay.com/videos/id-50312/ (Pixabay Content License)\n写真: Dick Thomas Johnson / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Umeda_Station_Osaka_metro_platform_rush_hour_queues_2022-04-25.jpg (CC BY 2.0)\n写真: Shixart1985 / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Woman_sits_at_desk_working_on_laptop_in_home_office.jpg (CC BY 2.0)\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-30872/ (Pixabay Content License)\n写真: Amorn_mimi / Pixabay https://pixabay.com/videos/id-183448/ (Pixabay Content License)\n写真: sensorycznyTata / Pixabay https://pixabay.com/videos/id-32246/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\n\n#英単語 #英語学習 #語彙力 #shorts",
-        "assetName": "en-word-kerfuffle.mp4",
-        "pattern": "word",
-        "scriptId": "en-word-kerfuffle"
-      },
+      "videoId": "lRHt5EUZmpM",
+      "metadata": null,
+      "headers": [
+        "elapsedVideoTimeRatio",
+        "audienceWatchRatio",
+        "relativeRetentionPerformance"
+      ],
+      "rows": []
+    },
+    {
+      "videoId": "odEWjog4bnI",
+      "metadata": null,
       "headers": [
         "elapsedVideoTimeRatio",
         "audienceWatchRatio",
@@ -2022,21 +1977,21 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 65,
-          "engagedViews": 28,
-          "estimatedMinutesWatched": 17
-        },
-        {
-          "insightTrafficSourceType": "YT_CHANNEL",
-          "views": 16,
-          "engagedViews": 9,
-          "estimatedMinutesWatched": 4
+          "views": 73,
+          "engagedViews": 32,
+          "estimatedMinutesWatched": 21
         },
         {
           "insightTrafficSourceType": "SHORTS",
-          "views": 15,
-          "engagedViews": 3,
+          "views": 16,
+          "engagedViews": 4,
           "estimatedMinutesWatched": 1
+        },
+        {
+          "insightTrafficSourceType": "YT_CHANNEL",
+          "views": 14,
+          "engagedViews": 7,
+          "estimatedMinutesWatched": 3
         },
         {
           "insightTrafficSourceType": "EXT_URL",
@@ -2055,6 +2010,12 @@
           "views": 1,
           "engagedViews": 0,
           "estimatedMinutesWatched": 0
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 1,
+          "engagedViews": 0,
+          "estimatedMinutesWatched": 0
         }
       ]
     },
@@ -2068,7 +2029,7 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 106,
+          "views": 110,
           "engagedViews": 47,
           "averageViewDuration": 32
         }
