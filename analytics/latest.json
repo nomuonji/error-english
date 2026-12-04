@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-03T01:55:23.679Z",
+  "collectedAt": "2026-12-04T04:04:06.285Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-03",
-    "endDate": "2026-11-30",
+    "startDate": "2026-11-04",
+    "endDate": "2026-12-01",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-03",
-        "views": 4,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 27,
-        "averageViewPercentage": 71.56,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-04",
         "views": 1,
@@ -360,6 +347,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-01",
+        "views": 12,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 44,
+        "averageViewPercentage": 48.51,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -369,11 +369,28 @@
       "metadata": null,
       "metrics": {
         "video": "hYPNkPfJbOQ",
-        "views": 14,
-        "engagedViews": 7,
+        "views": 15,
+        "engagedViews": 8,
         "estimatedMinutesWatched": 4,
-        "averageViewDuration": 35,
-        "averageViewPercentage": 36.65,
+        "averageViewDuration": 31,
+        "averageViewPercentage": 32.53,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "9KX0_s11XSU",
+      "metadata": null,
+      "metrics": {
+        "video": "9KX0_s11XSU",
+        "views": 6,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -451,33 +468,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 21,
         "averageViewPercentage": 65.52,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "G7CilQsLiwI",
-      "metadata": {
-        "videoId": "G7CilQsLiwI",
-        "publishedAt": "2026-11-02T20:36:28.778Z",
-        "requestFile": "0023-quiz-mix-02.request.json",
-        "title": "英語クイズ3問、何問わかる？ flummoxed・disinterested / uninterested・curmudgeon【英語クイズ】",
-        "description": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。\n\nQ1\n・flummoxed（形容詞）＝ すっかり困惑した・お手上げの\n・I was completely flummoxed by the question. ＝ その質問にすっかり困ってしまった\n・The new TV remote has me flummoxed. ＝ 新しいテレビのリモコン、お手上げだ\n・Even the teacher looked flummoxed. ＝ 先生でさえ困った顔をしていた\n・The instructions left me flummoxed. ＝ 説明書を読んでも、お手上げだった\nQ2\n・disinterested ＝ 利害関係のない・公平な　例: We need a disinterested judge.（公平な審判が必要だ）\n・uninterested ＝ 興味がない　例: He seemed uninterested in the movie.（彼は映画に興味がなさそうだった）\n・We want a disinterested third party. ＝ 公平な第三者に入ってほしい\nQ3\n・curmudgeon（名詞）＝ 気難しい頑固者\n・My grandfather is a lovable old curmudgeon. ＝ 祖父は憎めない頑固じいさんだ\n・Don't be such a curmudgeon. ＝ そんなに不機嫌にならないで\n・He's a curmudgeon about modern music. ＝ 彼は最近の音楽にいちいち文句を言う\n・He's a real curmudgeon. ＝ あの人は本当に気難しい\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flummoxed\n意味の確認: https://dictionary.cambridge.org/dictionary/english/disinterested\n意味の確認: https://dictionary.cambridge.org/dictionary/english/uninterested\n意味の確認: https://dictionary.cambridge.org/dictionary/english/curmudgeon\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語クイズ #英単語 #英語学習 #ドパ英語 #shorts",
-        "assetName": "quiz-mix-02.mp4",
-        "pattern": "quiz",
-        "scriptId": "quiz-mix-02",
-        "summary": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "G7CilQsLiwI",
-        "views": 3,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 8,
-        "averageViewPercentage": 26.669999999999998,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -577,33 +567,6 @@
         "averageViewDuration": 4,
         "averageViewPercentage": 9.37,
         "likes": 1,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "d9TJ1zP9H_g",
-      "metadata": {
-        "videoId": "d9TJ1zP9H_g",
-        "publishedAt": "2026-11-03T10:22:35.081Z",
-        "requestFile": "0024-beat-eiken1-03.request.json",
-        "title": "英検1級の単語、何個わかる？ sanguine / capricious / ameliorate ほか【音ハメ英単語 #3】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・sanguine /ˈsæŋɡwɪn/（形）＝ 楽観的な\n  She's sanguine about the results.（彼女は結果について楽観的だ。）\n・capricious /kəˈprɪʃəs/（形）＝ 気まぐれな\n  The weather here is capricious.（ここの天気は気まぐれだ。）\n・ameliorate /əˈmiːliəreɪt/（動）＝ （状況を）改善する\n  The plan aims to ameliorate poverty.（その計画は貧困の改善を目指している。）\n・desultory /ˈdesəltɔːri/（形）＝ とりとめのない\n  We had a desultory chat about work.（仕事についてとりとめのない話をした。）\n・ingratiate /ɪnˈɡreɪʃieɪt/（動）＝ （人に）取り入る\n  He tried to ingratiate himself with the boss.（彼は上司に取り入ろうとした。）\n・surreptitious /ˌsɜːrəpˈtɪʃəs/（形）＝ こっそりした\n  She took a surreptitious look at her phone.（彼女はこっそりスマホを見た。）\n・intransigent /ɪnˈtrænsɪdʒənt/（形）＝ 頑として譲らない\n  Both sides remain intransigent.（両者とも頑として譲らない。）\n・effusive /ɪˈfjuːsɪv/（形）＝ 感情たっぷりの・大げさな\n  He was effusive in his praise.（彼は惜しみなく褒めちぎった。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-eiken1-03.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-eiken1-03",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "d9TJ1zP9H_g",
-        "views": 3,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 47,
-        "averageViewPercentage": 100.21,
-        "likes": 0,
         "comments": 0,
         "shares": 0,
         "subscribersGained": 0,
@@ -810,6 +773,23 @@
       }
     },
     {
+      "videoId": "VxrFWs8i8zU",
+      "metadata": null,
+      "metrics": {
+        "video": "VxrFWs8i8zU",
+        "views": 2,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "gz3penxN3KQ",
       "metadata": {
         "videoId": "gz3penxN3KQ",
@@ -900,6 +880,23 @@
       "metrics": {
         "video": "maaIWzE6VDI",
         "views": 2,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "0LFc52x_snU",
+      "metadata": null,
+      "metrics": {
+        "video": "0LFc52x_snU",
+        "views": 1,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
@@ -1177,6 +1174,33 @@
       }
     },
     {
+      "videoId": "G7CilQsLiwI",
+      "metadata": {
+        "videoId": "G7CilQsLiwI",
+        "publishedAt": "2026-11-02T20:36:28.778Z",
+        "requestFile": "0023-quiz-mix-02.request.json",
+        "title": "英語クイズ3問、何問わかる？ flummoxed・disinterested / uninterested・curmudgeon【英語クイズ】",
+        "description": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。\n\nQ1\n・flummoxed（形容詞）＝ すっかり困惑した・お手上げの\n・I was completely flummoxed by the question. ＝ その質問にすっかり困ってしまった\n・The new TV remote has me flummoxed. ＝ 新しいテレビのリモコン、お手上げだ\n・Even the teacher looked flummoxed. ＝ 先生でさえ困った顔をしていた\n・The instructions left me flummoxed. ＝ 説明書を読んでも、お手上げだった\nQ2\n・disinterested ＝ 利害関係のない・公平な　例: We need a disinterested judge.（公平な審判が必要だ）\n・uninterested ＝ 興味がない　例: He seemed uninterested in the movie.（彼は映画に興味がなさそうだった）\n・We want a disinterested third party. ＝ 公平な第三者に入ってほしい\nQ3\n・curmudgeon（名詞）＝ 気難しい頑固者\n・My grandfather is a lovable old curmudgeon. ＝ 祖父は憎めない頑固じいさんだ\n・Don't be such a curmudgeon. ＝ そんなに不機嫌にならないで\n・He's a curmudgeon about modern music. ＝ 彼は最近の音楽にいちいち文句を言う\n・He's a real curmudgeon. ＝ あの人は本当に気難しい\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flummoxed\n意味の確認: https://dictionary.cambridge.org/dictionary/english/disinterested\n意味の確認: https://dictionary.cambridge.org/dictionary/english/uninterested\n意味の確認: https://dictionary.cambridge.org/dictionary/english/curmudgeon\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語クイズ #英単語 #英語学習 #ドパ英語 #shorts",
+        "assetName": "quiz-mix-02.mp4",
+        "pattern": "quiz",
+        "scriptId": "quiz-mix-02",
+        "summary": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。"
+      },
+      "metrics": {
+        "video": "G7CilQsLiwI",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "HQnJlrudGZ0",
       "metadata": null,
       "metrics": {
@@ -1198,6 +1222,23 @@
       "metadata": null,
       "metrics": {
         "video": "ILnL5uxEqW8",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "JaZwkcwhbA4",
+      "metadata": null,
+      "metrics": {
+        "video": "JaZwkcwhbA4",
         "views": 1,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1416,6 +1457,33 @@
       }
     },
     {
+      "videoId": "d9TJ1zP9H_g",
+      "metadata": {
+        "videoId": "d9TJ1zP9H_g",
+        "publishedAt": "2026-11-03T10:22:35.081Z",
+        "requestFile": "0024-beat-eiken1-03.request.json",
+        "title": "英検1級の単語、何個わかる？ sanguine / capricious / ameliorate ほか【音ハメ英単語 #3】",
+        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・sanguine /ˈsæŋɡwɪn/（形）＝ 楽観的な\n  She's sanguine about the results.（彼女は結果について楽観的だ。）\n・capricious /kəˈprɪʃəs/（形）＝ 気まぐれな\n  The weather here is capricious.（ここの天気は気まぐれだ。）\n・ameliorate /əˈmiːliəreɪt/（動）＝ （状況を）改善する\n  The plan aims to ameliorate poverty.（その計画は貧困の改善を目指している。）\n・desultory /ˈdesəltɔːri/（形）＝ とりとめのない\n  We had a desultory chat about work.（仕事についてとりとめのない話をした。）\n・ingratiate /ɪnˈɡreɪʃieɪt/（動）＝ （人に）取り入る\n  He tried to ingratiate himself with the boss.（彼は上司に取り入ろうとした。）\n・surreptitious /ˌsɜːrəpˈtɪʃəs/（形）＝ こっそりした\n  She took a surreptitious look at her phone.（彼女はこっそりスマホを見た。）\n・intransigent /ɪnˈtrænsɪdʒənt/（形）＝ 頑として譲らない\n  Both sides remain intransigent.（両者とも頑として譲らない。）\n・effusive /ɪˈfjuːsɪv/（形）＝ 感情たっぷりの・大げさな\n  He was effusive in his praise.（彼は惜しみなく褒めちぎった。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
+        "assetName": "beat-eiken1-03.mp4",
+        "pattern": "beat",
+        "scriptId": "beat-eiken1-03",
+        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
+      },
+      "metrics": {
+        "video": "d9TJ1zP9H_g",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "eL8lUSz25vk",
       "metadata": {
         "videoId": "eL8lUSz25vk",
@@ -1607,6 +1675,23 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 32,
         "averageViewPercentage": 99.39,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "wG6kWesqk00",
+      "metadata": null,
+      "metrics": {
+        "video": "wG6kWesqk00",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 85,
+        "averageViewPercentage": 99.05,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1917,6 +2002,16 @@
       "rows": []
     },
     {
+      "videoId": "9KX0_s11XSU",
+      "metadata": null,
+      "headers": [
+        "elapsedVideoTimeRatio",
+        "audienceWatchRatio",
+        "relativeRetentionPerformance"
+      ],
+      "rows": []
+    },
+    {
       "videoId": "nRTcMZU6BFk",
       "metadata": {
         "videoId": "nRTcMZU6BFk",
@@ -1954,16 +2049,6 @@
         "relativeRetentionPerformance"
       ],
       "rows": []
-    },
-    {
-      "videoId": "odEWjog4bnI",
-      "metadata": null,
-      "headers": [
-        "elapsedVideoTimeRatio",
-        "audienceWatchRatio",
-        "relativeRetentionPerformance"
-      ],
-      "rows": []
     }
   ],
   "distribution": {
@@ -1977,27 +2062,27 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 73,
-          "engagedViews": 32,
+          "views": 84,
+          "engagedViews": 33,
           "estimatedMinutesWatched": 21
         },
         {
           "insightTrafficSourceType": "SHORTS",
-          "views": 16,
+          "views": 15,
           "engagedViews": 4,
           "estimatedMinutesWatched": 1
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
-          "views": 14,
-          "engagedViews": 7,
-          "estimatedMinutesWatched": 3
+          "views": 11,
+          "engagedViews": 5,
+          "estimatedMinutesWatched": 2
         },
         {
           "insightTrafficSourceType": "EXT_URL",
-          "views": 4,
-          "engagedViews": 3,
-          "estimatedMinutesWatched": 0
+          "views": 5,
+          "engagedViews": 4,
+          "estimatedMinutesWatched": 2
         },
         {
           "insightTrafficSourceType": "NO_LINK_OTHER",
@@ -2029,9 +2114,9 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 110,
+          "views": 118,
           "engagedViews": 47,
-          "averageViewDuration": 32
+          "averageViewDuration": 33
         }
       ]
     },
