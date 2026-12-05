@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-04T04:04:06.285Z",
+  "collectedAt": "2026-12-05T11:42:07.743Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-04",
-    "endDate": "2026-12-01",
+    "startDate": "2026-11-05",
+    "endDate": "2026-12-02",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-04",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-05",
         "views": 4,
@@ -360,6 +347,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-02",
+        "views": 9,
+        "engagedViews": 7,
+        "estimatedMinutesWatched": 2,
+        "averageViewDuration": 22,
+        "averageViewPercentage": 50.029999999999994,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -386,11 +386,28 @@
       "metadata": null,
       "metrics": {
         "video": "9KX0_s11XSU",
-        "views": 6,
+        "views": 7,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "ILnL5uxEqW8",
+      "metadata": null,
+      "metrics": {
+        "video": "ILnL5uxEqW8",
+        "views": 6,
+        "engagedViews": 5,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 20,
+        "averageViewPercentage": 61.46,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -777,6 +794,32 @@
       "metadata": null,
       "metrics": {
         "video": "VxrFWs8i8zU",
+        "views": 2,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "eL8lUSz25vk",
+      "metadata": {
+        "videoId": "eL8lUSz25vk",
+        "publishedAt": "2026-10-31T19:22:44.361Z",
+        "requestFile": "0006-en-vs-flout-flaunt.request.json",
+        "title": "flout と flaunt の違い、言える？｜ネイティブも間違える【どっちを使う？】",
+        "description": "・flout ＝ （ルールを）堂々と無視する　例: He flouted the rules.（彼はルールを堂々と破った）\n・flaunt ＝ 見せびらかす　例: She flaunted her new car.（彼女は新車を見せびらかした）\n・They flouted the speed limit. ＝ 彼らは制限速度を堂々と無視した\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flout\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flaunt\n\n— クレジット —\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-31961/ (Pixabay Content License)\n写真: thenickmurphy / Pixabay https://pixabay.com/videos/id-34258/ (Pixabay Content License)\n写真: Coverr-Free-Footage / Pixabay https://pixabay.com/videos/id-3608/ (Pixabay Content License)\n写真: Martin Falbisoner / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg (CC BY-SA 4.0)\n写真: PIRO4D / Pixabay https://pixabay.com/videos/id-7549/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\nこの動画の編集部分は、元素材と同じ CC BY-SA ライセンスで提供します。\n\n#英語の違い #英語学習 #英文法 #shorts",
+        "assetName": "en-vs-flout-flaunt.mp4",
+        "pattern": "vs",
+        "scriptId": "en-vs-flout-flaunt"
+      },
+      "metrics": {
+        "video": "eL8lUSz25vk",
         "views": 2,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1218,23 +1261,6 @@
       }
     },
     {
-      "videoId": "ILnL5uxEqW8",
-      "metadata": null,
-      "metrics": {
-        "video": "ILnL5uxEqW8",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "JaZwkcwhbA4",
       "metadata": null,
       "metrics": {
@@ -1484,32 +1510,6 @@
       }
     },
     {
-      "videoId": "eL8lUSz25vk",
-      "metadata": {
-        "videoId": "eL8lUSz25vk",
-        "publishedAt": "2026-10-31T19:22:44.361Z",
-        "requestFile": "0006-en-vs-flout-flaunt.request.json",
-        "title": "flout と flaunt の違い、言える？｜ネイティブも間違える【どっちを使う？】",
-        "description": "・flout ＝ （ルールを）堂々と無視する　例: He flouted the rules.（彼はルールを堂々と破った）\n・flaunt ＝ 見せびらかす　例: She flaunted her new car.（彼女は新車を見せびらかした）\n・They flouted the speed limit. ＝ 彼らは制限速度を堂々と無視した\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flout\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flaunt\n\n— クレジット —\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-31961/ (Pixabay Content License)\n写真: thenickmurphy / Pixabay https://pixabay.com/videos/id-34258/ (Pixabay Content License)\n写真: Coverr-Free-Footage / Pixabay https://pixabay.com/videos/id-3608/ (Pixabay Content License)\n写真: Martin Falbisoner / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg (CC BY-SA 4.0)\n写真: PIRO4D / Pixabay https://pixabay.com/videos/id-7549/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\nこの動画の編集部分は、元素材と同じ CC BY-SA ライセンスで提供します。\n\n#英語の違い #英語学習 #英文法 #shorts",
-        "assetName": "en-vs-flout-flaunt.mp4",
-        "pattern": "vs",
-        "scriptId": "en-vs-flout-flaunt"
-      },
-      "metrics": {
-        "video": "eL8lUSz25vk",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "g82Impy2Gyc",
       "metadata": null,
       "metrics": {
@@ -1531,23 +1531,6 @@
       "metadata": null,
       "metrics": {
         "video": "hiUJALE9f_E",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "idI03w4SO84",
-      "metadata": null,
-      "metrics": {
-        "video": "idI03w4SO84",
         "views": 1,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1649,6 +1632,23 @@
       }
     },
     {
+      "videoId": "t2oCiRiuUtc",
+      "metadata": null,
+      "metrics": {
+        "video": "t2oCiRiuUtc",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 31.240000000000002,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "tPW-JhA6oUo",
       "metadata": null,
       "metrics": {
@@ -1692,6 +1692,23 @@
         "estimatedMinutesWatched": 1,
         "averageViewDuration": 85,
         "averageViewPercentage": 99.05,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "xfRqVng3Sts",
+      "metadata": null,
+      "metrics": {
+        "video": "xfRqVng3Sts",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 42,
+        "averageViewPercentage": 38.52,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -2012,6 +2029,16 @@
       "rows": []
     },
     {
+      "videoId": "ILnL5uxEqW8",
+      "metadata": null,
+      "headers": [
+        "elapsedVideoTimeRatio",
+        "audienceWatchRatio",
+        "relativeRetentionPerformance"
+      ],
+      "rows": []
+    },
+    {
       "videoId": "nRTcMZU6BFk",
       "metadata": {
         "videoId": "nRTcMZU6BFk",
@@ -2039,16 +2066,6 @@
         "relativeRetentionPerformance"
       ],
       "rows": []
-    },
-    {
-      "videoId": "lRHt5EUZmpM",
-      "metadata": null,
-      "headers": [
-        "elapsedVideoTimeRatio",
-        "audienceWatchRatio",
-        "relativeRetentionPerformance"
-      ],
-      "rows": []
     }
   ],
   "distribution": {
@@ -2062,9 +2079,9 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 84,
-          "engagedViews": 33,
-          "estimatedMinutesWatched": 21
+          "views": 90,
+          "engagedViews": 38,
+          "estimatedMinutesWatched": 23
         },
         {
           "insightTrafficSourceType": "SHORTS",
@@ -2085,6 +2102,12 @@
           "estimatedMinutesWatched": 2
         },
         {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 3,
+          "engagedViews": 2,
+          "estimatedMinutesWatched": 0
+        },
+        {
           "insightTrafficSourceType": "NO_LINK_OTHER",
           "views": 1,
           "engagedViews": 1,
@@ -2092,12 +2115,6 @@
         },
         {
           "insightTrafficSourceType": "SUBSCRIBER",
-          "views": 1,
-          "engagedViews": 0,
-          "estimatedMinutesWatched": 0
-        },
-        {
-          "insightTrafficSourceType": "YT_OTHER_PAGE",
           "views": 1,
           "engagedViews": 0,
           "estimatedMinutesWatched": 0
@@ -2114,9 +2131,9 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 118,
-          "engagedViews": 47,
-          "averageViewDuration": 33
+          "views": 126,
+          "engagedViews": 54,
+          "averageViewDuration": 32
         }
       ]
     },
