@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-06T11:38:52.596Z",
+  "collectedAt": "2026-12-07T12:58:53.622Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-06",
-    "endDate": "2026-12-03",
+    "startDate": "2026-11-07",
+    "endDate": "2026-12-04",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-06",
-        "views": 6,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 1,
-        "averageViewDuration": 29,
-        "averageViewPercentage": 77,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-09",
         "views": 2,
@@ -360,6 +347,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-04",
+        "views": 3,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 20.09,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -369,7 +369,7 @@
       "metadata": null,
       "metrics": {
         "video": "hYPNkPfJbOQ",
-        "views": 17,
+        "views": 18,
         "engagedViews": 9,
         "estimatedMinutesWatched": 5,
         "averageViewDuration": 39,
@@ -493,32 +493,6 @@
       }
     },
     {
-      "videoId": "HbW4ZUbFSrw",
-      "metadata": {
-        "videoId": "HbW4ZUbFSrw",
-        "publishedAt": "2026-10-20T11:51:46.088Z",
-        "requestFile": "0002-en-word-kerfuffle.request.json",
-        "title": "kerfuffle の意味わかる？｜ネイティブがよく使う「ゴタゴタ」【ちょっと難しい英単語】",
-        "description": "・kerfuffle（名詞）＝ ちょっとした騒ぎ・ゴタゴタ\n・What's all the kerfuffle about? ＝ 何をそんなに騒いでるの？\n・There was a bit of a kerfuffle at the airport. ＝ 空港でちょっとした騒ぎがあった\n・The new rule caused a huge kerfuffle online. ＝ 新しいルールがネットで大騒ぎになった\n・Sorry about the kerfuffle earlier. ＝ さっきはバタバタしてごめん\n意味の確認: https://dictionary.cambridge.org/dictionary/english/kerfuffle\n\n— クレジット —\n写真: DtheDelinquent / Pixabay https://pixabay.com/videos/id-50312/ (Pixabay Content License)\n写真: Dick Thomas Johnson / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Umeda_Station_Osaka_metro_platform_rush_hour_queues_2022-04-25.jpg (CC BY 2.0)\n写真: Shixart1985 / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Woman_sits_at_desk_working_on_laptop_in_home_office.jpg (CC BY 2.0)\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-30872/ (Pixabay Content License)\n写真: Amorn_mimi / Pixabay https://pixabay.com/videos/id-183448/ (Pixabay Content License)\n写真: sensorycznyTata / Pixabay https://pixabay.com/videos/id-32246/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\n\n#英単語 #英語学習 #語彙力 #shorts",
-        "assetName": "en-word-kerfuffle.mp4",
-        "pattern": "word",
-        "scriptId": "en-word-kerfuffle"
-      },
-      "metrics": {
-        "video": "HbW4ZUbFSrw",
-        "views": 3,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 53,
-        "averageViewPercentage": 112.77,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "SXwfpkFtW9E",
       "metadata": null,
       "metrics": {
@@ -612,23 +586,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 37,
         "averageViewPercentage": 101.88999999999999,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "r5Wk6H5zctM",
-      "metadata": null,
-      "metrics": {
-        "video": "r5Wk6H5zctM",
-        "views": 3,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 40,
-        "averageViewPercentage": 100.05,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -744,6 +701,32 @@
       }
     },
     {
+      "videoId": "HbW4ZUbFSrw",
+      "metadata": {
+        "videoId": "HbW4ZUbFSrw",
+        "publishedAt": "2026-10-20T11:51:46.088Z",
+        "requestFile": "0002-en-word-kerfuffle.request.json",
+        "title": "kerfuffle の意味わかる？｜ネイティブがよく使う「ゴタゴタ」【ちょっと難しい英単語】",
+        "description": "・kerfuffle（名詞）＝ ちょっとした騒ぎ・ゴタゴタ\n・What's all the kerfuffle about? ＝ 何をそんなに騒いでるの？\n・There was a bit of a kerfuffle at the airport. ＝ 空港でちょっとした騒ぎがあった\n・The new rule caused a huge kerfuffle online. ＝ 新しいルールがネットで大騒ぎになった\n・Sorry about the kerfuffle earlier. ＝ さっきはバタバタしてごめん\n意味の確認: https://dictionary.cambridge.org/dictionary/english/kerfuffle\n\n— クレジット —\n写真: DtheDelinquent / Pixabay https://pixabay.com/videos/id-50312/ (Pixabay Content License)\n写真: Dick Thomas Johnson / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Umeda_Station_Osaka_metro_platform_rush_hour_queues_2022-04-25.jpg (CC BY 2.0)\n写真: Shixart1985 / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Woman_sits_at_desk_working_on_laptop_in_home_office.jpg (CC BY 2.0)\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-30872/ (Pixabay Content License)\n写真: Amorn_mimi / Pixabay https://pixabay.com/videos/id-183448/ (Pixabay Content License)\n写真: sensorycznyTata / Pixabay https://pixabay.com/videos/id-32246/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\n\n#英単語 #英語学習 #語彙力 #shorts",
+        "assetName": "en-word-kerfuffle.mp4",
+        "pattern": "word",
+        "scriptId": "en-word-kerfuffle"
+      },
+      "metrics": {
+        "video": "HbW4ZUbFSrw",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 53,
+        "averageViewPercentage": 112.77,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "PVHYr1A_gXs",
       "metadata": {
         "videoId": "PVHYr1A_gXs",
@@ -833,33 +816,6 @@
       }
     },
     {
-      "videoId": "gz3penxN3KQ",
-      "metadata": {
-        "videoId": "gz3penxN3KQ",
-        "publishedAt": "2026-11-05T10:06:15.577Z",
-        "requestFile": "0030-beat-eiken1-06.request.json",
-        "title": "英検1級の単語、何個わかる？ officious / penchant / deleterious ほか【音ハメ英単語 #6】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・officious /əˈfɪʃəs/（形）＝ おせっかいな・偉そうな\n  An officious guard checked our bags twice.（おせっかいな警備員がカバンを2回調べた。）\n・penchant /ˈpentʃənt/（名）＝ 好み・目がないこと\n  She has a penchant for spicy food.（彼女は辛いものに目がない。）\n・deleterious /ˌdeləˈtɪriəs/（形）＝ 有害な\n  Lack of sleep has deleterious effects.（睡眠不足は体に悪影響をもたらす。）\n・foment /foʊˈment/（動）＝ （争いを）あおる\n  He was accused of fomenting unrest.（彼は騒乱をあおったとして非難された。）\n・querulous /ˈkwerələs/（形）＝ 不平がましい\n  He answered in a querulous tone.（彼は不満げな口調で答えた。）\n・magnanimous /mæɡˈnænɪməs/（形）＝ 寛大な\n  She was magnanimous in victory.（彼女は勝っても相手に寛大だった。）\n・parsimonious /ˌpɑːrsəˈmoʊniəs/（形）＝ けちな\n  My parsimonious boss never buys lunch.（けちな上司は一度もランチをおごらない。）\n・inimical /ɪˈnɪmɪkəl/（形）＝ 不利な・害になる\n  Stress is inimical to good sleep.（ストレスは良い睡眠の敵だ。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-eiken1-06.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-eiken1-06",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "gz3penxN3KQ",
-        "views": 2,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "hJrvB15uVj0",
       "metadata": {
         "videoId": "hJrvB15uVj0",
@@ -923,6 +879,23 @@
       }
     },
     {
+      "videoId": "la5SBNSD50s",
+      "metadata": null,
+      "metrics": {
+        "video": "la5SBNSD50s",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 20.09,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "maaIWzE6VDI",
       "metadata": {
         "videoId": "maaIWzE6VDI",
@@ -944,6 +917,23 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "r5Wk6H5zctM",
+      "metadata": null,
+      "metrics": {
+        "video": "r5Wk6H5zctM",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 40,
+        "averageViewPercentage": 100.05,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1005,33 +995,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "3raTddLWGHo",
-      "metadata": {
-        "videoId": "3raTddLWGHo",
-        "publishedAt": "2026-11-06T10:51:35.083Z",
-        "requestFile": "0033-quiz-gen-20261104-004.request.json",
-        "title": "英語クイズ3問、何問わかる？ gloat・Take it with a grain of salt・ravenous【英語クイズ】",
-        "description": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。\n\nQ1\n・gloat（動詞）＝ ほくそ笑む\n・Don't gloat over your rival's mistake. ＝ 相手の失敗にほくそ笑むな\n・gloat ＝ ほくそ笑む\nQ2\n・Take it with a grain of salt. ＝ 話半分に聞いておいて\n・Take his advice with a grain of salt. ＝ 彼の助言は話半分に聞いて\n・Take what he says with a grain of salt. ＝ 彼の話は話半分に聞いておいて\nQ3\n・very hungry → ravenous ＝ 腹ペコの\n・After the hike, I was ravenous. ＝ ハイキングの後、腹ペコだった\n・After the hike, I was ravenous. ＝ ハイキングの後、腹ペコだった\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語クイズ #英単語 #英語学習 #ドパ英語 #shorts",
-        "assetName": "quiz-gen-20261104-004.mp4",
-        "pattern": "quiz",
-        "scriptId": "quiz-gen-20261104-004",
-        "summary": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "3raTddLWGHo",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 26,
-        "averageViewPercentage": 89.67,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1292,32 +1255,6 @@
       }
     },
     {
-      "videoId": "WenNQVrmvxA",
-      "metadata": {
-        "videoId": "WenNQVrmvxA",
-        "publishedAt": "2026-10-21T15:43:06.131Z",
-        "requestFile": "0005-en-word-schadenfreude.request.json",
-        "title": "schadenfreude の意味わかる？｜人の不幸がちょっと嬉しい気持ち【ちょっと難しい英単語】",
-        "description": "・schadenfreude（名詞）＝ 他人の不幸を喜ぶ気持ち\n・I felt a little schadenfreude when he missed the bus. ＝ 彼がバスに乗り遅れて、ちょっとスッとした\n・There's a lot of schadenfreude on social media. ＝ ＳＮＳは他人の不幸を喜ぶ空気であふれている\n・That feeling is called schadenfreude. ＝ その気持ちを schadenfreude と言う\n意味の確認: https://dictionary.cambridge.org/dictionary/english/schadenfreude\n\n— クレジット —\n写真: Stuck1 / Pixabay https://pixabay.com/videos/id-32938/ (Pixabay Content License)\n写真: AxlV / Pixabay https://pixabay.com/videos/id-24333/ (Pixabay Content License)\n写真: Life-Of-Vids / Pixabay https://pixabay.com/videos/id-3135/ (Pixabay Content License)\n写真: AlexKopeykin / Pixabay https://pixabay.com/videos/id-39892/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\n\n#英単語 #英語学習 #語彙力 #shorts",
-        "assetName": "en-word-schadenfreude.mp4",
-        "pattern": "word",
-        "scriptId": "en-word-schadenfreude"
-      },
-      "metrics": {
-        "video": "WenNQVrmvxA",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "XHZP2mN7n44",
       "metadata": {
         "videoId": "XHZP2mN7n44",
@@ -1436,6 +1373,33 @@
       }
     },
     {
+      "videoId": "gz3penxN3KQ",
+      "metadata": {
+        "videoId": "gz3penxN3KQ",
+        "publishedAt": "2026-11-05T10:06:15.577Z",
+        "requestFile": "0030-beat-eiken1-06.request.json",
+        "title": "英検1級の単語、何個わかる？ officious / penchant / deleterious ほか【音ハメ英単語 #6】",
+        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・officious /əˈfɪʃəs/（形）＝ おせっかいな・偉そうな\n  An officious guard checked our bags twice.（おせっかいな警備員がカバンを2回調べた。）\n・penchant /ˈpentʃənt/（名）＝ 好み・目がないこと\n  She has a penchant for spicy food.（彼女は辛いものに目がない。）\n・deleterious /ˌdeləˈtɪriəs/（形）＝ 有害な\n  Lack of sleep has deleterious effects.（睡眠不足は体に悪影響をもたらす。）\n・foment /foʊˈment/（動）＝ （争いを）あおる\n  He was accused of fomenting unrest.（彼は騒乱をあおったとして非難された。）\n・querulous /ˈkwerələs/（形）＝ 不平がましい\n  He answered in a querulous tone.（彼は不満げな口調で答えた。）\n・magnanimous /mæɡˈnænɪməs/（形）＝ 寛大な\n  She was magnanimous in victory.（彼女は勝っても相手に寛大だった。）\n・parsimonious /ˌpɑːrsəˈmoʊniəs/（形）＝ けちな\n  My parsimonious boss never buys lunch.（けちな上司は一度もランチをおごらない。）\n・inimical /ɪˈnɪmɪkəl/（形）＝ 不利な・害になる\n  Stress is inimical to good sleep.（ストレスは良い睡眠の敵だ。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
+        "assetName": "beat-eiken1-06.mp4",
+        "pattern": "beat",
+        "scriptId": "beat-eiken1-06",
+        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
+      },
+      "metrics": {
+        "video": "gz3penxN3KQ",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "hiUJALE9f_E",
       "metadata": null,
       "metrics": {
@@ -1472,33 +1436,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "lSUEVH9z4Sw",
-      "metadata": {
-        "videoId": "lSUEVH9z4Sw",
-        "publishedAt": "2026-11-05T18:26:23.887Z",
-        "requestFile": "0032-beat-eiken1-07.request.json",
-        "title": "英検1級の単語、何個わかる？ histrionic / disparage / redolent ほか【音ハメ英単語 #7】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・histrionic /ˌhɪstriˈɑːnɪk/（形）＝ 芝居がかった・大げさな\n  Stop being so histrionic.（そんなに大げさに騒がないで。）\n・disparage /dɪˈspærɪdʒ/（動）＝ けなす\n  Don't disparage your coworkers.（同僚をけなさないで。）\n・redolent /ˈredələnt/（形）＝ （〜の）香りがする\n  The kitchen was redolent of garlic.（台所はニンニクの香りがした。）\n・assiduous /əˈsɪdʒuəs/（形）＝ 勤勉な・念入りな\n  She's an assiduous note-taker.（彼女はこまめにメモをとる人だ。）\n・vituperative /vaɪˈtuːpərətɪv/（形）＝ 口汚い・罵倒する\n  The comments were vituperative.（コメントは罵詈雑言だらけだった。）\n・quixotic /kwɪkˈsɑːtɪk/（形）＝ 夢想的で非現実的な\n  It was a quixotic plan from the start.（最初から非現実的な計画だった。）\n・languid /ˈlæŋɡwɪd/（形）＝ けだるい\n  We spent a languid afternoon by the pool.（プールサイドでけだるい午後を過ごした。）\n・temerity /təˈmerəti/（名）＝ 厚かましさ・無謀さ\n  He had the temerity to ask for a raise.（彼は厚かましくも昇給を求めた。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-eiken1-07.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-eiken1-07",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "lSUEVH9z4Sw",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 32,
-        "averageViewPercentage": 68.91,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1988,15 +1925,15 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 94,
-          "engagedViews": 40,
+          "views": 97,
+          "engagedViews": 41,
           "estimatedMinutesWatched": 27
         },
         {
           "insightTrafficSourceType": "SHORTS",
-          "views": 15,
-          "engagedViews": 4,
-          "estimatedMinutesWatched": 1
+          "views": 9,
+          "engagedViews": 2,
+          "estimatedMinutesWatched": 0
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
@@ -2040,9 +1977,9 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 126,
-          "engagedViews": 56,
-          "averageViewDuration": 34
+          "views": 123,
+          "engagedViews": 55,
+          "averageViewDuration": 33
         }
       ]
     },
@@ -2282,7 +2219,7 @@
           "duration": "PT38S",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "1"
+          "viewCount": "2"
         },
         {
           "videoId": "qz8WH8nlQt4",
