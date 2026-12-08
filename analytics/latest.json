@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-07T12:58:53.622Z",
+  "collectedAt": "2026-12-08T14:08:21.828Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-07",
-    "endDate": "2026-12-04",
+    "startDate": "2026-11-08",
+    "endDate": "2026-12-05",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -360,6 +360,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-05",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 6,
+        "averageViewPercentage": 9.38,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -369,7 +382,7 @@
       "metadata": null,
       "metrics": {
         "video": "hYPNkPfJbOQ",
-        "views": 18,
+        "views": 19,
         "engagedViews": 9,
         "estimatedMinutesWatched": 5,
         "averageViewDuration": 39,
@@ -1478,6 +1491,23 @@
       }
     },
     {
+      "videoId": "qPDiCbxeXUA",
+      "metadata": null,
+      "metrics": {
+        "video": "qPDiCbxeXUA",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 6,
+        "averageViewPercentage": 9.38,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "t2oCiRiuUtc",
       "metadata": null,
       "metrics": {
@@ -1925,8 +1955,8 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 97,
-          "engagedViews": 41,
+          "views": 99,
+          "engagedViews": 42,
           "estimatedMinutesWatched": 27
         },
         {
@@ -1977,8 +2007,8 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 123,
-          "engagedViews": 55,
+          "views": 125,
+          "engagedViews": 56,
           "averageViewDuration": 33
         }
       ]
@@ -2209,7 +2239,7 @@
           "duration": "PT38S",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "0"
+          "viewCount": "1"
         },
         {
           "videoId": "XHZP2mN7n44",
