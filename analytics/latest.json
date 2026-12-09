@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-08T14:08:21.828Z",
+  "collectedAt": "2026-12-09T16:17:07.413Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-08",
-    "endDate": "2026-12-05",
+    "startDate": "2026-11-10",
+    "endDate": "2026-12-07",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-09",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 32,
-        "averageViewPercentage": 68.32,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-10",
         "views": 2,
@@ -373,6 +360,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-06",
+        "views": 7,
+        "engagedViews": 3,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 17.44,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -382,9 +382,9 @@
       "metadata": null,
       "metrics": {
         "video": "hYPNkPfJbOQ",
-        "views": 19,
+        "views": 21,
         "engagedViews": 9,
-        "estimatedMinutesWatched": 5,
+        "estimatedMinutesWatched": 6,
         "averageViewDuration": 39,
         "averageViewPercentage": 40.38,
         "likes": 0,
@@ -523,33 +523,6 @@
       }
     },
     {
-      "videoId": "YIrcQiagT7o",
-      "metadata": {
-        "videoId": "YIrcQiagT7o",
-        "publishedAt": "2026-11-08T17:03:41.487Z",
-        "requestFile": "0038-beat-gen-20261106-010.request.json",
-        "title": "英検1級の単語、何個わかる？ vouch / haggle / brink ほか【音ハメ英単語 #10】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・vouch /vaʊtʃ/（動）＝ 保証する\n  I can vouch for her honesty.（私は彼女の正直さを保証できる。）\n・haggle /ˈhæɡəl/（動）＝ 値切る\n  She haggled over the price for ten minutes.（彼女は10分間値切った。）\n・brink /brɪŋk/（名）＝ 瀬戸際\n  The company is on the brink of collapse.（会社は崩壊の瀬戸際だ。）\n・stint /stɪnt/（名）＝ 一時的な期間\n  She did a short stint as a teacher.（彼女は短期間教師をした。）\n・candid /ˈkændɪd/（形）＝ 率直な\n  She gave a candid answer.（彼女は率直に答えた。）\n・bland /blænd/（形）＝ 味気ない\n  The soup tasted a bit bland.（スープは少し味気なかった。）\n・arguably /ˈɑrɡjuəbli/（副）＝ おそらく\n  This is arguably her best album.（これはおそらく彼女の最高作だ。）\n・readily /ˈrɛdɪli/（副）＝ 快く\n  He readily agreed to help us.（彼は快く私たちを手伝ってくれることに同意した。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-gen-20261106-010.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-gen-20261106-010",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "YIrcQiagT7o",
-        "views": 3,
-        "engagedViews": 3,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 16,
-        "averageViewPercentage": 34.31,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "YjEycxp7F1Y",
       "metadata": {
         "videoId": "YjEycxp7F1Y",
@@ -599,33 +572,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 37,
         "averageViewPercentage": 101.88999999999999,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "1fZ_0LZ4TKg",
-      "metadata": {
-        "videoId": "1fZ_0LZ4TKg",
-        "publishedAt": "2026-11-07T16:52:13.405Z",
-        "requestFile": "0036-beat-gen-20261105-009.request.json",
-        "title": "英検1級の単語、何個わかる？ squelch / irk / snub ほか【音ハメ英単語 #9】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・squelch /skweltʃ/（動）＝ 音を立てて潰す\n  He squelched the bug under his shoe.（彼は靴で虫をぐしゃっと潰した。）\n・irk /ɝːk/（動）＝ いら立たせる\n  It irks me when he interrupts.（彼に遮られるとイラッとする。）\n・snub /snʌb/（動）＝ 無視する\n  She snubbed him at the party.（彼女はパーティーで彼を無視した。）\n・brisk /brɪsk/（形）＝ きびきびした\n  We took a brisk walk before breakfast.（朝食前にきびきび歩いた。）\n・iffy /ˈɪfi/（形）＝ 怪しい\n  The plan sounds a bit iffy to me.（その計画は少し怪しく思える。）\n・outage /ˈaʊtɪdʒ/（名）＝ 停電\n  The storm caused a power outage.（嵐で停電が起きた。）\n・backlash /ˈbæklæʃ/（名）＝ 反発\n  The ad drew a fierce backlash.（その広告は激しい反発を招いた。）\n・downright /ˈdaʊnraɪt/（副）＝ 全く\n  The movie was downright boring.（その映画はまったく退屈だった。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-gen-20261105-009.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-gen-20261105-009",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "1fZ_0LZ4TKg",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 1,
-        "averageViewPercentage": 4.07,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -803,6 +749,62 @@
       }
     },
     {
+      "videoId": "XHZP2mN7n44",
+      "metadata": {
+        "videoId": "XHZP2mN7n44",
+        "publishedAt": "2026-11-22T10:25:43.234Z",
+        "requestFile": "0058-drill-soft-refusals-7.request.json",
+        "title": "断りたいのに言えない英語7選（最後は意外）",
+        "description": "日常の断り方を、相手との距離や状況別に練習。\n\n・今日は無理 ＝ I can't make it today.（予定に行けない時）\n・また今度ね ＝ Maybe another time.（今は約束しない言い方）\n・遠慮します ＝ I'll pass, thanks.（誘いや提案を断る）\n・今回はやめる ＝ Not this time.（今回だけ見送る）\n・それはちょっと ＝ I'm not comfortable with that.（無理なお願いに線を引く）\n・気が進まない ＝ I'd rather not.（やわらかく拒否）\n・今回は見送る ＝ I'll sit this one out.（参加を一回休む）\n\n意味の確認: https://dictionary.cambridge.org/\n意味の確認: https://www.oxfordlearnersdictionaries.com/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音楽: Lexicon Drop（Suno で生成）\n\n#英会話 #英語フレーズ #英語学習 #ドパ英語 #shorts",
+        "assetName": "drill-soft-refusals-7.mp4",
+        "pattern": "drill",
+        "formatId": "drill-v1",
+        "experimentId": "method-v1",
+        "scriptId": "drill-soft-refusals-7",
+        "summary": "日常の断り方を、相手との距離や状況別に練習。"
+      },
+      "metrics": {
+        "video": "XHZP2mN7n44",
+        "views": 2,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "YIrcQiagT7o",
+      "metadata": {
+        "videoId": "YIrcQiagT7o",
+        "publishedAt": "2026-11-08T17:03:41.487Z",
+        "requestFile": "0038-beat-gen-20261106-010.request.json",
+        "title": "英検1級の単語、何個わかる？ vouch / haggle / brink ほか【音ハメ英単語 #10】",
+        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・vouch /vaʊtʃ/（動）＝ 保証する\n  I can vouch for her honesty.（私は彼女の正直さを保証できる。）\n・haggle /ˈhæɡəl/（動）＝ 値切る\n  She haggled over the price for ten minutes.（彼女は10分間値切った。）\n・brink /brɪŋk/（名）＝ 瀬戸際\n  The company is on the brink of collapse.（会社は崩壊の瀬戸際だ。）\n・stint /stɪnt/（名）＝ 一時的な期間\n  She did a short stint as a teacher.（彼女は短期間教師をした。）\n・candid /ˈkændɪd/（形）＝ 率直な\n  She gave a candid answer.（彼女は率直に答えた。）\n・bland /blænd/（形）＝ 味気ない\n  The soup tasted a bit bland.（スープは少し味気なかった。）\n・arguably /ˈɑrɡjuəbli/（副）＝ おそらく\n  This is arguably her best album.（これはおそらく彼女の最高作だ。）\n・readily /ˈrɛdɪli/（副）＝ 快く\n  He readily agreed to help us.（彼は快く私たちを手伝ってくれることに同意した。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
+        "assetName": "beat-gen-20261106-010.mp4",
+        "pattern": "beat",
+        "scriptId": "beat-gen-20261106-010",
+        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
+      },
+      "metrics": {
+        "video": "YIrcQiagT7o",
+        "views": 2,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 8,
+        "averageViewPercentage": 17.31,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "eL8lUSz25vk",
       "metadata": {
         "videoId": "eL8lUSz25vk",
@@ -972,6 +974,33 @@
       }
     },
     {
+      "videoId": "1fZ_0LZ4TKg",
+      "metadata": {
+        "videoId": "1fZ_0LZ4TKg",
+        "publishedAt": "2026-11-07T16:52:13.405Z",
+        "requestFile": "0036-beat-gen-20261105-009.request.json",
+        "title": "英検1級の単語、何個わかる？ squelch / irk / snub ほか【音ハメ英単語 #9】",
+        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・squelch /skweltʃ/（動）＝ 音を立てて潰す\n  He squelched the bug under his shoe.（彼は靴で虫をぐしゃっと潰した。）\n・irk /ɝːk/（動）＝ いら立たせる\n  It irks me when he interrupts.（彼に遮られるとイラッとする。）\n・snub /snʌb/（動）＝ 無視する\n  She snubbed him at the party.（彼女はパーティーで彼を無視した。）\n・brisk /brɪsk/（形）＝ きびきびした\n  We took a brisk walk before breakfast.（朝食前にきびきび歩いた。）\n・iffy /ˈɪfi/（形）＝ 怪しい\n  The plan sounds a bit iffy to me.（その計画は少し怪しく思える。）\n・outage /ˈaʊtɪdʒ/（名）＝ 停電\n  The storm caused a power outage.（嵐で停電が起きた。）\n・backlash /ˈbæklæʃ/（名）＝ 反発\n  The ad drew a fierce backlash.（その広告は激しい反発を招いた。）\n・downright /ˈdaʊnraɪt/（副）＝ 全く\n  The movie was downright boring.（その映画はまったく退屈だった。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
+        "assetName": "beat-gen-20261105-009.mp4",
+        "pattern": "beat",
+        "scriptId": "beat-gen-20261105-009",
+        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
+      },
+      "metrics": {
+        "video": "1fZ_0LZ4TKg",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 1,
+        "averageViewPercentage": 4.07,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "1fsA3o3PQos",
       "metadata": {
         "videoId": "1fsA3o3PQos",
@@ -1104,6 +1133,23 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 10,
         "averageViewPercentage": 30.61,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "CMf1jQK-jb4",
+      "metadata": null,
+      "metrics": {
+        "video": "CMf1jQK-jb4",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 32.85,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1268,22 +1314,10 @@
       }
     },
     {
-      "videoId": "XHZP2mN7n44",
-      "metadata": {
-        "videoId": "XHZP2mN7n44",
-        "publishedAt": "2026-11-22T10:25:43.234Z",
-        "requestFile": "0058-drill-soft-refusals-7.request.json",
-        "title": "断りたいのに言えない英語7選（最後は意外）",
-        "description": "日常の断り方を、相手との距離や状況別に練習。\n\n・今日は無理 ＝ I can't make it today.（予定に行けない時）\n・また今度ね ＝ Maybe another time.（今は約束しない言い方）\n・遠慮します ＝ I'll pass, thanks.（誘いや提案を断る）\n・今回はやめる ＝ Not this time.（今回だけ見送る）\n・それはちょっと ＝ I'm not comfortable with that.（無理なお願いに線を引く）\n・気が進まない ＝ I'd rather not.（やわらかく拒否）\n・今回は見送る ＝ I'll sit this one out.（参加を一回休む）\n\n意味の確認: https://dictionary.cambridge.org/\n意味の確認: https://www.oxfordlearnersdictionaries.com/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音楽: Lexicon Drop（Suno で生成）\n\n#英会話 #英語フレーズ #英語学習 #ドパ英語 #shorts",
-        "assetName": "drill-soft-refusals-7.mp4",
-        "pattern": "drill",
-        "formatId": "drill-v1",
-        "experimentId": "method-v1",
-        "scriptId": "drill-soft-refusals-7",
-        "summary": "日常の断り方を、相手との距離や状況別に練習。"
-      },
+      "videoId": "Wky7gfq8RuI",
+      "metadata": null,
       "metrics": {
-        "video": "XHZP2mN7n44",
+        "video": "Wky7gfq8RuI",
         "views": 1,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1333,6 +1367,23 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "YqQuxey6M4E",
+      "metadata": null,
+      "metrics": {
+        "video": "YqQuxey6M4E",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 17.83,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1508,6 +1559,23 @@
       }
     },
     {
+      "videoId": "sc9Ng7lduJU",
+      "metadata": null,
+      "metrics": {
+        "video": "sc9Ng7lduJU",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 11.83,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "t2oCiRiuUtc",
       "metadata": null,
       "metrics": {
@@ -1585,33 +1653,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 42,
         "averageViewPercentage": 38.52,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "bIHJE6kTEWU",
-      "metadata": {
-        "videoId": "bIHJE6kTEWU",
-        "publishedAt": "2026-11-09T10:30:07.081Z",
-        "requestFile": "0039-quiz-gen-20261107-007.request.json",
-        "title": "英語クイズ3問、何問わかる？ finagle・Can I take a rain check?・skeptic / cynic【英語クイズ】",
-        "description": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。\n\nQ1\n・finagle（動詞）＝ ずる賢く手に入れる\n・He finagled a free upgrade. ＝ 無料アップグレードをうまく取った\n・He finagled a free upgrade. ＝ 彼は無料アップグレードをうまく取った\nQ2\n・Can I take a rain check? ＝ また今度にしてもいい？\n・I'll take a rain check on dinner. ＝ 夕食はまた今度にするよ\n・Can I take a rain check? ＝ また今度にしてもいい？\nQ3\n・skeptic ＝ 懐疑派・疑う人　例: She's a skeptic, but she listens.（彼女は疑い深いが話は聞く）\n・cynic ＝ 人間不信の人・皮肉屋　例: Don't be such a cynic.（そんなに人間不信にならないで）\n・He's a skeptic, not a cynic. ＝ 彼は皮肉屋ではなく懐疑派だ\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語クイズ #英単語 #英語学習 #ドパ英語 #shorts",
-        "assetName": "quiz-gen-20261107-007.mp4",
-        "pattern": "quiz",
-        "scriptId": "quiz-gen-20261107-007",
-        "summary": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "bIHJE6kTEWU",
-        "views": 0,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1955,21 +1996,21 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 99,
-          "engagedViews": 42,
-          "estimatedMinutesWatched": 27
-        },
-        {
-          "insightTrafficSourceType": "SHORTS",
-          "views": 9,
-          "engagedViews": 2,
-          "estimatedMinutesWatched": 0
+          "views": 103,
+          "engagedViews": 45,
+          "estimatedMinutesWatched": 28
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
-          "views": 7,
+          "views": 9,
           "engagedViews": 5,
           "estimatedMinutesWatched": 2
+        },
+        {
+          "insightTrafficSourceType": "SHORTS",
+          "views": 8,
+          "engagedViews": 1,
+          "estimatedMinutesWatched": 0
         },
         {
           "insightTrafficSourceType": "EXT_URL",
@@ -2007,9 +2048,9 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 125,
-          "engagedViews": 56,
-          "averageViewDuration": 33
+          "views": 130,
+          "engagedViews": 58,
+          "averageViewDuration": 32
         }
       ]
     },
@@ -2035,6 +2076,11 @@
           "engagedViews"
         ],
         "rows": [
+          {
+            "insightTrafficSourceType": "YT_CHANNEL",
+            "views": 1,
+            "engagedViews": 0
+          },
           {
             "insightTrafficSourceType": "YT_SEARCH",
             "views": 1,
@@ -2239,7 +2285,7 @@
           "duration": "PT38S",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "1"
+          "viewCount": "0"
         },
         {
           "videoId": "XHZP2mN7n44",
