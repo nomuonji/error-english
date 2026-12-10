@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-09T16:17:07.413Z",
+  "collectedAt": "2026-12-10T17:55:33.197Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-10",
-    "endDate": "2026-12-07",
+    "startDate": "2026-11-11",
+    "endDate": "2026-12-08",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-10",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 1,
-        "averageViewDuration": 58,
-        "averageViewPercentage": 66.27,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-11",
         "views": 4,
@@ -373,6 +360,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-07",
+        "views": 4,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 20,
+        "averageViewPercentage": 19.57,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -597,6 +597,23 @@
       }
     },
     {
+      "videoId": "4miLcikfNWU",
+      "metadata": null,
+      "metrics": {
+        "video": "4miLcikfNWU",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 20,
+        "averageViewPercentage": 11.48,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "98DNXtzikpQ",
       "metadata": {
         "videoId": "98DNXtzikpQ",
@@ -797,32 +814,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 8,
         "averageViewPercentage": 17.31,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "eL8lUSz25vk",
-      "metadata": {
-        "videoId": "eL8lUSz25vk",
-        "publishedAt": "2026-10-31T19:22:44.361Z",
-        "requestFile": "0006-en-vs-flout-flaunt.request.json",
-        "title": "flout と flaunt の違い、言える？｜ネイティブも間違える【どっちを使う？】",
-        "description": "・flout ＝ （ルールを）堂々と無視する　例: He flouted the rules.（彼はルールを堂々と破った）\n・flaunt ＝ 見せびらかす　例: She flaunted her new car.（彼女は新車を見せびらかした）\n・They flouted the speed limit. ＝ 彼らは制限速度を堂々と無視した\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flout\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flaunt\n\n— クレジット —\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-31961/ (Pixabay Content License)\n写真: thenickmurphy / Pixabay https://pixabay.com/videos/id-34258/ (Pixabay Content License)\n写真: Coverr-Free-Footage / Pixabay https://pixabay.com/videos/id-3608/ (Pixabay Content License)\n写真: Martin Falbisoner / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg (CC BY-SA 4.0)\n写真: PIRO4D / Pixabay https://pixabay.com/videos/id-7549/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\nこの動画の編集部分は、元素材と同じ CC BY-SA ライセンスで提供します。\n\n#英語の違い #英語学習 #英文法 #shorts",
-        "assetName": "en-vs-flout-flaunt.mp4",
-        "pattern": "vs",
-        "scriptId": "en-vs-flout-flaunt"
-      },
-      "metrics": {
-        "video": "eL8lUSz25vk",
-        "views": 2,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1297,6 +1288,23 @@
       }
     },
     {
+      "videoId": "WP6M1WEQReY",
+      "metadata": null,
+      "metrics": {
+        "video": "WP6M1WEQReY",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 21,
+        "averageViewPercentage": 63.7,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "WRefdl_h4l4",
       "metadata": null,
       "metrics": {
@@ -1420,6 +1428,32 @@
       }
     },
     {
+      "videoId": "eL8lUSz25vk",
+      "metadata": {
+        "videoId": "eL8lUSz25vk",
+        "publishedAt": "2026-10-31T19:22:44.361Z",
+        "requestFile": "0006-en-vs-flout-flaunt.request.json",
+        "title": "flout と flaunt の違い、言える？｜ネイティブも間違える【どっちを使う？】",
+        "description": "・flout ＝ （ルールを）堂々と無視する　例: He flouted the rules.（彼はルールを堂々と破った）\n・flaunt ＝ 見せびらかす　例: She flaunted her new car.（彼女は新車を見せびらかした）\n・They flouted the speed limit. ＝ 彼らは制限速度を堂々と無視した\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flout\n意味の確認: https://dictionary.cambridge.org/dictionary/english/flaunt\n\n— クレジット —\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-31961/ (Pixabay Content License)\n写真: thenickmurphy / Pixabay https://pixabay.com/videos/id-34258/ (Pixabay Content License)\n写真: Coverr-Free-Footage / Pixabay https://pixabay.com/videos/id-3608/ (Pixabay Content License)\n写真: Martin Falbisoner / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg (CC BY-SA 4.0)\n写真: PIRO4D / Pixabay https://pixabay.com/videos/id-7549/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\nこの動画の編集部分は、元素材と同じ CC BY-SA ライセンスで提供します。\n\n#英語の違い #英語学習 #英文法 #shorts",
+        "assetName": "en-vs-flout-flaunt.mp4",
+        "pattern": "vs",
+        "scriptId": "en-vs-flout-flaunt"
+      },
+      "metrics": {
+        "video": "eL8lUSz25vk",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "g82Impy2Gyc",
       "metadata": null,
       "metrics": {
@@ -1517,23 +1551,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 6,
         "averageViewPercentage": 20.18,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "ptxQKF4e2vc",
-      "metadata": null,
-      "metrics": {
-        "video": "ptxQKF4e2vc",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 58,
-        "averageViewPercentage": 66.27,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1653,6 +1670,52 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 42,
         "averageViewPercentage": 38.52,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "y5v2yWaABLc",
+      "metadata": null,
+      "metrics": {
+        "video": "y5v2yWaABLc",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "7u0H0AkkLD4",
+      "metadata": {
+        "videoId": "7u0H0AkkLD4",
+        "publishedAt": "2026-11-22T18:06:39.765Z",
+        "requestFile": "0059-drill-shopping-english-7.request.json",
+        "title": "買い物でとっさに言えない英語7選（最後は意外）",
+        "description": "店頭でのサイズ・試着・返品など、すぐ使う一言。\n\n・見てるだけ ＝ I'm just looking.（店員に声をかけられた時）\n・試着できる？ ＝ Can I try this on?（服を試したい時）\n・別サイズは？ ＝ Do you have this in another size?（サイズ違いを探す）\n・これください ＝ I'll take it.（購入を決めた時）\n・領収書を ＝ Could I get a receipt?（会計後にお願いする）\n・返品できる？ ＝ Can I return this?（返品可能か確認）\n・取り置きは？ ＝ Could you hold this for me?（後で買いに戻る時）\n\n意味の確認: https://dictionary.cambridge.org/\n意味の確認: https://www.oxfordlearnersdictionaries.com/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英会話 #英語フレーズ #英語学習 #ドパ英語 #shorts",
+        "assetName": "drill-shopping-english-7.mp4",
+        "pattern": "drill",
+        "formatId": "drill-v1",
+        "experimentId": "method-v1",
+        "scriptId": "drill-shopping-english-7",
+        "summary": "店頭でのサイズ・試着・返品など、すぐ使う一言。"
+      },
+      "metrics": {
+        "video": "7u0H0AkkLD4",
+        "views": 0,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1996,9 +2059,9 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 103,
+          "views": 104,
           "engagedViews": 45,
-          "estimatedMinutesWatched": 28
+          "estimatedMinutesWatched": 27
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
@@ -2026,8 +2089,8 @@
         },
         {
           "insightTrafficSourceType": "NO_LINK_OTHER",
-          "views": 1,
-          "engagedViews": 1,
+          "views": 2,
+          "engagedViews": 2,
           "estimatedMinutesWatched": 1
         },
         {
@@ -2048,9 +2111,9 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 130,
-          "engagedViews": 58,
-          "averageViewDuration": 32
+          "views": 132,
+          "engagedViews": 59,
+          "averageViewDuration": 31
         }
       ]
     },
@@ -2064,7 +2127,13 @@
           "views",
           "engagedViews"
         ],
-        "rows": []
+        "rows": [
+          {
+            "insightTrafficSourceType": "YT_OTHER_PAGE",
+            "views": 0,
+            "engagedViews": 0
+          }
+        ]
       },
       {
         "videoId": "XHZP2mN7n44",
