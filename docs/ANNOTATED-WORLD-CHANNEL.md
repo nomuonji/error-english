@@ -26,3 +26,6 @@ Keep existing daily Analytics. Track new video IDs separately from legacy and co
 ## チャンネル認証の読み取り専用コマンド
 
 GitHub owner-created Issue #31 に `/aw-verify-channel` とコメントすると、既存OAuthのチャンネルIDを照合してIssueに記録する。これ自体は投稿を行わない。新しい動画の正式な投稿入口は上記 `/aw-release <clip-id>` であり、裏付けのない権利・映像承認を勝手に付ける機能はない。
+
+### Artifact layout compatibility
+Legacy reviewed clips can use a flat archive. New Studio previews retain `brief.json` and `output/<selectedHook>/` with exact media and evidence. The existing delivery and main-only audit workflows use the same allowlisted extractor: selected hook, derived brief Git blob (required for nested), approved MP4 SHA256, required evidence; no arbitrary unzip or fallback to another hook. Ambiguous/missing/mismatched artifacts fail closed. No approval, credentials, OAuth, publication, owner-command or schedule changes.
