@@ -32,6 +32,9 @@ jobs:
       - name: Type-check Analytics collector
         run: npx tsc --noEmit --strict --target ES2020 --module commonjs --moduleResolution node --esModuleInterop --skipLibCheck scripts/youtube-analytics-snapshot.ts
 
+      - name: Test current-series upload discovery without OAuth
+        run: npx tsx scripts/youtube-analytics-snapshot.ts --test-discovery
+
   collect:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
