@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
 import path from 'node:path';
 import { google } from 'googleapis';
 
@@ -53,6 +54,8 @@ function readPublishedVideos(): Array<{
   videoId: string;
   publishedAt: string;
   requestFile: string;
+  clipId?: string;
+  source?: 'youtube-upload-markers';
   title?: string;
   description?: string;
   assetName?: string;
@@ -109,7 +112,38 @@ function readPublishedVideos(): Array<{
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
+// Read-only discovery: use the same markers the existing delivery workflow writes.
+// These are observational metadata, NOT a publication receipt or permission.
+function annotatedUpload(item: any): Awaited<ReturnType<typeof readPublishedVideos>>[number] | null {
+  if (item.status?.privacyStatus !== 'public' || !/^[A-Za-z0-9_-]{11}$/.test(item.id ?? '')) return null;
+  const description = item.snippet?.description ?? '';
+  const lines = description.split(/\r?\n/);
+  const clips = lines.filter((line: string) => /^AW-CLIP:aw-[0-9]{3}-[a-z0-9-]+$/.test(line));
+  const digests = lines.filter((line: string) => /^AW-SHA256:[a-f0-9]{64}$/.test(line));
+  const publishedAt = item.snippet?.publishedAt;
+  if (clips.length !== 1 || digests.length !== 1 || typeof publishedAt !== 'string' || !Number.isFinite(Date.parse(publishedAt))) return null;
+  return {
+    videoId: item.id, publishedAt, requestFile: '',
+    title: item.snippet?.title, clipId: clips[0].slice('AW-CLIP:'.length),
+    source: 'youtube-upload-markers',
+  };
+}
+
+function selfTest() {
+  const valid = { id: '4miLcikfNWU', status: { privacyStatus: 'public' }, snippet: {
+    publishedAt: '2026-12-07T20:03:48Z', title: 'episode', description: 'text\nAW-CLIP:aw-002-tokyo-2026-addison\nAW-SHA256:' + 'a'.repeat(64),
+  }};
+  assert.equal(annotatedUpload(valid)?.clipId, 'aw-002-tokyo-2026-addison');
+  assert.equal(annotatedUpload({ ...valid, status: { privacyStatus: 'private' } }), null);
+  assert.equal(annotatedUpload({ ...valid, snippet: { ...valid.snippet, description: 'ordinary legacy upload' } }), null);
+  assert.equal(annotatedUpload({ ...valid, snippet: { ...valid.snippet, description: valid.snippet.description + '\nAW-CLIP:aw-003-other' } }), null);
+  assert.equal(annotatedUpload({ ...valid, snippet: { ...valid.snippet, description: 'AW-CLIP:aw-002-tokyo-2026-addison\nAW-SHA256:invalid' } }), null);
+  assert.equal(annotatedUpload({ ...valid, snippet: { ...valid.snippet, publishedAt: 'invalid' } }), null);
+  console.log('Annotated upload marker regression checks passed.');
+}
+
 async function main() {
+  if (process.argv.includes('--test-discovery')) { selfTest(); return; }
   const clientId = process.env.YOUTUBE_CLIENT_ID;
   const clientSecret = process.env.YOUTUBE_CLIENT_SECRET;
   const refreshToken = process.env.YOUTUBE_REFRESH_TOKEN;
@@ -152,7 +186,25 @@ async function main() {
 
   const channel = rowsFrom(channelResponse);
   const videoReport = rowsFrom(videoResponse);
-  const publishedVideos = readPublishedVideos();
+  const legacyPublishedVideos = readPublishedVideos();
+  const youtube = google.youtube({ version: 'v3', auth });
+  let annotatedVideos: ReturnType<typeof readPublishedVideos> = [];
+  let annotatedWorldDiscovery: Record<string, unknown>;
+  try {
+    const channels = await youtube.channels.list({ part: ['contentDetails'], mine: true });
+    const uploads = channels.data.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+    if (!uploads || channels.data.items?.length !== 1) throw new Error('Cannot resolve a unique authenticated uploads playlist');
+    const playlist = await youtube.playlistItems.list({ part: ['contentDetails'], playlistId: uploads, maxResults: 50 });
+    const ids = [...new Set((playlist.data.items ?? []).map(item => item.contentDetails?.videoId).filter((id): id is string => typeof id === 'string'))];
+    const response = ids.length ? await youtube.videos.list({ part: ['snippet', 'status'], id: ids, maxResults: 50 }) : null;
+    annotatedVideos = (response?.data.items ?? []).map(annotatedUpload).filter((item): item is NonNullable<typeof item> => item !== null)
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    annotatedWorldDiscovery = { status: 'ok', inspectedUploadCount: ids.length, matchedPublicCount: annotatedVideos.length, scope: 'latest 50 authenticated uploads; exact delivery markers; not publication authorization', hasOlderUploads: Boolean(playlist.data.nextPageToken) };
+  } catch (error) {
+    annotatedWorldDiscovery = { status: 'unavailable', error: safeError(error) };
+  }
+  const publishedVideos = [...new Map([...legacyPublishedVideos, ...annotatedVideos].map(video => [video.videoId, video])).values()]
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   const metadataById = new Map<string, (typeof publishedVideos)[number]>(
     publishedVideos.map((video) => [video.videoId, video] as const),
   );
@@ -162,8 +214,9 @@ async function main() {
     .filter(Boolean)
     .slice(0, 5);
   const retentionIds = [...new Set([
-    ...publishedVideos.slice(0, 10).map((video) => video.videoId),
+    ...annotatedVideos.slice(0, 10).map(video => video.videoId),
     ...topVideoIds,
+    ...publishedVideos.slice(0, 10).map((video) => video.videoId),
   ])].slice(0, 15);
 
   const retention: Array<Record<string, unknown>> = [];
@@ -212,24 +265,40 @@ async function main() {
     metrics: 'views,engagedViews,averageViewDuration',
   });
   const recentTraffic: Array<Record<string, unknown>> = [];
-  for (const video of publishedVideos.slice(0, 10)) {
+  // Keep the current series ahead of retired queue entries; fall back to observed
+  // report IDs when the authenticated uploads discovery is unavailable.
+  const diagnosticIds = [...new Set([
+    ...annotatedVideos.slice(0, 10).map(video => video.videoId),
+    ...topVideoIds,
+    ...publishedVideos.slice(0, 10).map(video => video.videoId),
+  ])].slice(0, 15);
+  for (const videoId of diagnosticIds) {
+    const video = metadataById.get(videoId);
     recentTraffic.push({
-      videoId: video.videoId,
-      publishedAt: video.publishedAt,
-      pattern: video.pattern ?? null,
+      videoId,
+      publishedAt: video?.publishedAt ?? null,
+      clipId: video?.clipId ?? null,
+      pattern: video?.pattern ?? null,
       ...(await optionalQuery({
         dimensions: 'insightTrafficSourceType',
         metrics: 'views,engagedViews',
-        filters: 'video==' + video.videoId,
+        filters: 'video==' + videoId,
       })),
+    });
+  }
+  const episodeDaily = [];
+  for (const video of annotatedVideos.slice(0, 10)) {
+    episodeDaily.push({
+      videoId: video.videoId, clipId: video.clipId, publishedAt: video.publishedAt,
+      note: 'API calendar-day rows, not exact elapsed 24h/72h/7d windows; missing rows are not zero.',
+      ...(await optionalQuery({ dimensions: 'day', metrics: METRICS, filters: 'video==' + video.videoId, sort: 'day', maxResults: 100 })),
     });
   }
   // Public video state (duration, privacy, made-for-kids). Needs a youtube.readonly-capable
   // token; with an upload-only token this records the error and moves on.
   let videoStatus: Record<string, unknown> = {};
   try {
-    const youtube = google.youtube({ version: 'v3', auth });
-    const ids = publishedVideos.slice(0, 15).map((video) => video.videoId);
+    const ids = diagnosticIds;
     const response = ids.length
       ? await youtube.videos.list({ id: ids, part: ['status', 'contentDetails', 'statistics'], maxResults: 50 })
       : null;
@@ -262,7 +331,9 @@ async function main() {
       const videoId = String(row.video ?? '');
       return { videoId, metadata: metadataById.get(videoId) ?? null, metrics: row };
     }),
-    publishedLogCount: publishedVideos.length,
+    publishedLogCount: legacyPublishedVideos.length,
+    annotatedWorldDiscovery,
+    episodeDaily,
     retention,
     distribution: { trafficSources, contentTypes, recentTraffic, videoStatus },
   };
