@@ -58,7 +58,7 @@ execFileSync('curl', ['--fail','--silent','--show-error','--location',
   '-H','Authorization: Bearer ' + process.env.GITHUB_TOKEN,
   'https://api.github.com/repos/' + repo + '/actions/artifacts/' + artifactId + '/zip',
   '--output',archive], { stdio: 'inherit' });
-execFileSync('unzip', ['-oq',archive,'-d',folder]);
+execFileSync('python3',['scripts/extract-reviewed-media.py',archive,folder,'--sha256',mediaSha,'--hook',brief.selectedHook,'--brief-blob',status.render?.derivedBriefBlob || '', '--mode','delivery'],{stdio:'inherit'});
 const video = path.join(folder,'annotated-short.mp4');
 need(fs.existsSync(video), 'reviewed MP4 absent from artifact');
 const digest = createHash('sha256').update(fs.readFileSync(video)).digest('hex');

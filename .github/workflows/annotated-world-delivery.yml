@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/annotated-world-delivery.ts'
       - 'scripts/prepare-reviewed-delivery.mjs'
+      - 'scripts/extract-reviewed-media.py'
+      - 'scripts/test-extract-reviewed-media.py'
       - 'scripts/publish-reviewed.ts'
       - 'scripts/prepare-annotated-world.py'
       - 'scripts/queue_next.py'
@@ -46,7 +48,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --no-audit --no-fund
-      - run: python3 -m py_compile scripts/prepare-annotated-world.py scripts/queue_next.py
+      - run: python3 -m py_compile scripts/prepare-annotated-world.py scripts/queue_next.py scripts/extract-reviewed-media.py
+      - run: python3 scripts/test-extract-reviewed-media.py
       - name: Confirm retired queue cannot be forced
         run: |
           FORCE=true python3 scripts/queue_next.py | tee /tmp/queue.out
