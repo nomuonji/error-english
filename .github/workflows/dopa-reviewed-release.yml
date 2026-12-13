@@ -1,0 +1,59 @@
+name: Dopa English reviewed release
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: dopa-reviewed-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: ${{ github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && startsWith(github.event.comment.body, '/dopa-release ') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/instagram-token.json
+          key: instagram-token-${{ github.run_id }}
+          restore-keys: instagram-token-
+      - name: Prepare exact reviewed artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMAND: ${{ github.event.comment.body }}
+        run: |
+          [[ "$COMMAND" =~ ^/dopa-release[[:space:]](dopa-[0-9]{3}-[a-z0-9-]+)$ ]] || exit 1
+          echo "DOPA_ID=${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+          node scripts/prepare-dopa-release.mjs "${BASH_REMATCH[1]}"
+      - name: Release only authorized platforms and verify receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: npx tsx scripts/publish-dopa-reviewed.ts "$DOPA_ID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dopa-release-receipts-${{ github.run_id }}
+          path: dopa-delivery/receipts.json
+          if-no-files-found: ignore
+      - name: Report incomplete release
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment 31 --body "Dopa English release incomplete (run $GITHUB_RUN_ID). Inspect checkpoint receipts before any retry. Do not rerender or re-upload blindly."
