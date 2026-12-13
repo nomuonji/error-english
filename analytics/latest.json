@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-12T17:55:53.882Z",
+  "collectedAt": "2026-12-13T17:18:16.591Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-13",
-    "endDate": "2026-12-10",
+    "startDate": "2026-11-14",
+    "endDate": "2026-12-11",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-13",
-        "views": 7,
-        "engagedViews": 5,
-        "estimatedMinutesWatched": 7,
-        "averageViewDuration": 87,
-        "averageViewPercentage": 142.79,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-14",
         "views": 3,
@@ -386,6 +373,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-10",
+        "views": 4,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 27,
+        "averageViewPercentage": 44.15,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -419,11 +419,11 @@
       "metadata": null,
       "metrics": {
         "video": "9KX0_s11XSU",
-        "views": 9,
-        "engagedViews": 0,
+        "views": 12,
+        "engagedViews": 1,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 31,
+        "averageViewPercentage": 93.94,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -759,23 +759,6 @@
       }
     },
     {
-      "videoId": "UspiucFmOeQ",
-      "metadata": null,
-      "metrics": {
-        "video": "UspiucFmOeQ",
-        "views": 2,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 6,
-        "averageViewDuration": 206,
-        "averageViewPercentage": 627.2,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "VxrFWs8i8zU",
       "metadata": null,
       "metrics": {
@@ -839,33 +822,6 @@
       }
     },
     {
-      "videoId": "YIrcQiagT7o",
-      "metadata": {
-        "videoId": "YIrcQiagT7o",
-        "publishedAt": "2026-11-08T17:03:41.487Z",
-        "requestFile": "0038-beat-gen-20261106-010.request.json",
-        "title": "英検1級の単語、何個わかる？ vouch / haggle / brink ほか【音ハメ英単語 #10】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・vouch /vaʊtʃ/（動）＝ 保証する\n  I can vouch for her honesty.（私は彼女の正直さを保証できる。）\n・haggle /ˈhæɡəl/（動）＝ 値切る\n  She haggled over the price for ten minutes.（彼女は10分間値切った。）\n・brink /brɪŋk/（名）＝ 瀬戸際\n  The company is on the brink of collapse.（会社は崩壊の瀬戸際だ。）\n・stint /stɪnt/（名）＝ 一時的な期間\n  She did a short stint as a teacher.（彼女は短期間教師をした。）\n・candid /ˈkændɪd/（形）＝ 率直な\n  She gave a candid answer.（彼女は率直に答えた。）\n・bland /blænd/（形）＝ 味気ない\n  The soup tasted a bit bland.（スープは少し味気なかった。）\n・arguably /ˈɑrɡjuəbli/（副）＝ おそらく\n  This is arguably her best album.（これはおそらく彼女の最高作だ。）\n・readily /ˈrɛdɪli/（副）＝ 快く\n  He readily agreed to help us.（彼は快く私たちを手伝ってくれることに同意した。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-gen-20261106-010.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-gen-20261106-010",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "YIrcQiagT7o",
-        "views": 2,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 8,
-        "averageViewPercentage": 17.31,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "YqQuxey6M4E",
       "metadata": null,
       "metrics": {
@@ -921,23 +877,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 8,
         "averageViewPercentage": 16.74,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "jHmRT-cCwsM",
-      "metadata": null,
-      "metrics": {
-        "video": "jHmRT-cCwsM",
-        "views": 2,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 28,
-        "averageViewPercentage": 31.480000000000004,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1302,6 +1241,40 @@
       }
     },
     {
+      "videoId": "UpfIcFHmb_A",
+      "metadata": null,
+      "metrics": {
+        "video": "UpfIcFHmb_A",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 23,
+        "averageViewPercentage": 25.89,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "UspiucFmOeQ",
+      "metadata": null,
+      "metrics": {
+        "video": "UspiucFmOeQ",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 50,
+        "averageViewPercentage": 153.8,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "WP6M1WEQReY",
       "metadata": null,
       "metrics": {
@@ -1362,33 +1335,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 11,
         "averageViewPercentage": 33.64,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "Y5I2edJcuf8",
-      "metadata": {
-        "videoId": "Y5I2edJcuf8",
-        "publishedAt": "2026-11-11T18:14:32.151Z",
-        "requestFile": "0044-beat-gen-20261109-013.request.json",
-        "title": "英検1級の単語、何個わかる？ mull / lukewarm / grievance ほか【音ハメ英単語 #13】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・mull /mʌl/（動）＝ じっくり考える\n  I need time to mull it over.（じっくり考える時間が必要だ。）\n・lukewarm /ˈluːkwɔːrm/（形）＝ 生ぬるい\n  The coffee's gone lukewarm.（コーヒーがぬるくなった。）\n・grievance /ˈɡriːvəns/（名）＝ 不平不満\n  He filed a grievance with HR.（彼は人事に不満を申し立てた。）\n・sparingly /ˈsperɪŋli/（副）＝ 控えめに\n  Use the hot sauce sparingly.（辛いソースは控えめに。）\n・curb /kɝːb/（動）＝ 抑える\n  We need to curb our spending.（出費を抑える必要がある。）\n・canny /ˈkæni/（形）＝ 抜け目ない\n  She's a canny negotiator.（彼女は抜け目ない交渉者だ。）\n・plight /plaɪt/（名）＝ 苦境\n  The refugees' plight drew attention.（避難民の苦境が注目を集めた。）\n・bluntly /ˈblʌntli/（副）＝ 率直に\n  She bluntly told him to leave.（彼女は彼に出て行けと率直に言った。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-gen-20261109-013.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-gen-20261109-013",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "Y5I2edJcuf8",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1460,33 +1406,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 5,
         "averageViewPercentage": 17.55,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "gz3penxN3KQ",
-      "metadata": {
-        "videoId": "gz3penxN3KQ",
-        "publishedAt": "2026-11-05T10:06:15.577Z",
-        "requestFile": "0030-beat-eiken1-06.request.json",
-        "title": "英検1級の単語、何個わかる？ officious / penchant / deleterious ほか【音ハメ英単語 #6】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・officious /əˈfɪʃəs/（形）＝ おせっかいな・偉そうな\n  An officious guard checked our bags twice.（おせっかいな警備員がカバンを2回調べた。）\n・penchant /ˈpentʃənt/（名）＝ 好み・目がないこと\n  She has a penchant for spicy food.（彼女は辛いものに目がない。）\n・deleterious /ˌdeləˈtɪriəs/（形）＝ 有害な\n  Lack of sleep has deleterious effects.（睡眠不足は体に悪影響をもたらす。）\n・foment /foʊˈment/（動）＝ （争いを）あおる\n  He was accused of fomenting unrest.（彼は騒乱をあおったとして非難された。）\n・querulous /ˈkwerələs/（形）＝ 不平がましい\n  He answered in a querulous tone.（彼は不満げな口調で答えた。）\n・magnanimous /mæɡˈnænɪməs/（形）＝ 寛大な\n  She was magnanimous in victory.（彼女は勝っても相手に寛大だった。）\n・parsimonious /ˌpɑːrsəˈmoʊniəs/（形）＝ けちな\n  My parsimonious boss never buys lunch.（けちな上司は一度もランチをおごらない。）\n・inimical /ɪˈnɪmɪkəl/（形）＝ 不利な・害になる\n  Stress is inimical to good sleep.（ストレスは良い睡眠の敵だ。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-eiken1-06.mp4",
-        "pattern": "beat",
-        "scriptId": "beat-eiken1-06",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "gz3penxN3KQ",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -2805,9 +2724,9 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 117,
-          "engagedViews": 51,
-          "estimatedMinutesWatched": 33
+          "views": 114,
+          "engagedViews": 48,
+          "estimatedMinutesWatched": 27
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
@@ -2857,9 +2776,9 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 144,
-          "engagedViews": 67,
-          "averageViewDuration": 32
+          "views": 141,
+          "engagedViews": 64,
+          "averageViewDuration": 28
         }
       ]
     },
@@ -2943,8 +2862,8 @@
         "rows": [
           {
             "insightTrafficSourceType": "YT_SEARCH",
-            "views": 9,
-            "engagedViews": 0
+            "views": 12,
+            "engagedViews": 1
           }
         ]
       },
