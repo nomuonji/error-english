@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-13T17:18:16.591Z",
+  "collectedAt": "2026-12-14T18:54:00.182Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-14",
-    "endDate": "2026-12-11",
+    "startDate": "2026-11-15",
+    "endDate": "2026-12-12",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-14",
-        "views": 3,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 40,
-        "averageViewPercentage": 100.05,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-15",
         "views": 4,
@@ -965,23 +952,6 @@
       }
     },
     {
-      "videoId": "r5Wk6H5zctM",
-      "metadata": null,
-      "metrics": {
-        "video": "r5Wk6H5zctM",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 40,
-        "averageViewPercentage": 100.05,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "0LFc52x_snU",
       "metadata": null,
       "metrics": {
@@ -1211,23 +1181,6 @@
       "metadata": null,
       "metrics": {
         "video": "M8Xt58YBtpI",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "NDqt4R-cYdc",
-      "metadata": null,
-      "metrics": {
-        "video": "NDqt4R-cYdc",
         "views": 1,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -2724,9 +2677,9 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 114,
-          "engagedViews": 48,
-          "estimatedMinutesWatched": 27
+          "views": 111,
+          "engagedViews": 47,
+          "estimatedMinutesWatched": 26
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
@@ -2776,8 +2729,8 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 141,
-          "engagedViews": 64,
+          "views": 138,
+          "engagedViews": 63,
           "averageViewDuration": 28
         }
       ]
@@ -3121,7 +3074,7 @@
           "duration": "PT3M",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "4"
+          "viewCount": "6"
         },
         {
           "videoId": "hYPNkPfJbOQ",
@@ -3131,7 +3084,7 @@
           "duration": "PT1M37S",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "25"
+          "viewCount": "26"
         },
         {
           "videoId": "9KX0_s11XSU",
