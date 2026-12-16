@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-15T22:52:03.171Z",
+  "collectedAt": "2026-12-16T14:08:16.740Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
@@ -3153,7 +3153,7 @@
           "duration": "PT1M37S",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "27"
+          "viewCount": "31"
         },
         {
           "videoId": "9KX0_s11XSU",
