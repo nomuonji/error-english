@@ -16,6 +16,9 @@ export function scheduleTime(raw, now = Date.now()) {
 
 export function parseCommand(command, series, now = Date.now()) {
  if (!['aw','dopa'].includes(series)) throw Error('Unknown release series');
+ const intake = typeof command==='string' && !/[\r\n]/.test(command) &&
+  command.match(new RegExp('^/'+series+'-schedule-intake ('+series+'-[0-9]{3}-[a-z0-9-]{1,64}) ([^\\s]+) ([a-f0-9]{64}) ([a-f0-9]{64})$'));
+ if(intake)return {clipId:intake[1],publishAt:scheduleTime(intake[2],now),archiveSha:intake[3],mp4Sha:intake[4]};
  const re = new RegExp('^/'+series+'-(release|schedule) ('+series+'-[0-9]{3}-[a-z0-9-]+)(?: ([^\\s]+))?$');
  const m = typeof command === 'string' && !/[\r\n]/.test(command) && command.match(re);
  if (!m || ((m[1] === 'schedule') !== Boolean(m[3]))) throw Error('Invalid release command');

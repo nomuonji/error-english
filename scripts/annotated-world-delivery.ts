@@ -28,7 +28,7 @@ async function main(){
  const digest=createHash('sha256').update(fs.readFileSync(file)).digest('hex');
  must(/^[0-9a-f]{64}$/.test(process.env.EXPECTED_SHA256||'')&&digest===process.env.EXPECTED_SHA256&&digest===meta.sha256,'Approved video digest mismatch');
  must(meta.format==='annotated-world-delivery/v1'&&meta.publicationApproved===true&&meta.rightsReviewed===true,'Publication/rights gate missing');
- must(/^[a-zA-Z0-9_-]+$/.test(meta.clipId)&&/^[0-9a-f]{40}$/.test(meta.sourceSha),'Invalid source identity');
+ must(/^[a-zA-Z0-9_-]+$/.test(meta.clipId)&&new RegExp(meta.sourceKind==='owner-reviewed-intake'?'^[0-9a-f]{64}$':'^[0-9a-f]{40}$').test(meta.sourceSha),'Invalid source identity');
  must(typeof meta.title==='string'&&meta.title.length>0&&meta.title.length<=100&&typeof meta.description==='string'&&meta.description.length<4700,'Invalid metadata');
  const marker='AW-CLIP:'+meta.clipId;
  const playlist=channel!.contentDetails?.relatedPlaylists?.uploads;
@@ -42,7 +42,7 @@ async function main(){
  });
  if(existing){
   must(existing.snippet?.channelId===channel!.id&&existing.snippet?.description?.split('\n').includes('AW-SHA256:'+digest),'Existing clip identity or digest mismatch');
-  const receipt={clipId:meta.clipId,sourceSha:meta.sourceSha,sha256:digest,videoId:existing.id,channelId:channel!.id,privacy:existing.status?.privacyStatus};
+  const receipt={clipId:meta.clipId,sourceSha:meta.sourceSha,sourceKind:meta.sourceKind,sha256:digest,videoId:existing.id,channelId:channel!.id,privacy:existing.status?.privacyStatus};
   fs.writeFileSync(path.join(folder,'receipt.json'),JSON.stringify(receipt,null,2));
   console.log(JSON.stringify({existing:true,...receipt}));return;
  }
@@ -60,7 +60,7 @@ async function main(){
  must(res.data.id,'Upload returned no video ID; inspect Studio before retry');
  // Write a durable tentative ID BEFORE any potentially failing YouTube readback. A failed
  // readback must never cause the next attempt to create a duplicate upload.
- const checkpoint={clipId:meta.clipId,sourceSha:meta.sourceSha,sha256:digest,videoId:res.data.id,channelId:channel!.id,privacy:'unverified',uploadReadbackVerified:false};
+ const checkpoint={clipId:meta.clipId,sourceSha:meta.sourceSha,sourceKind:meta.sourceKind,sha256:digest,videoId:res.data.id,channelId:channel!.id,privacy:'unverified',uploadReadbackVerified:false};
  fs.writeFileSync(path.join(folder,'receipt.json'),JSON.stringify(checkpoint,null,2)+'\n');
  console.log(JSON.stringify({uploadResponseReceived:true,...checkpoint}));
  const v=await yt.videos.list({part:['snippet','status'],id:[res.data.id!]});

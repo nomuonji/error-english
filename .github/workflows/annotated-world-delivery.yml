@@ -8,6 +8,9 @@ on:
       - 'scripts/prepare-reviewed-delivery.mjs'
       - 'scripts/publish-reviewed.ts'
       - 'scripts/publish-dopa-reviewed.ts'
+      - 'scripts/prepare-private-reviewed-intake.mjs'
+      - 'tests/private-reviewed-intake.test.mjs'
+      - 'infra/private-reviewed-intake/**'
       - 'scripts/prepare-dopa-release.mjs'
       - 'scripts/youtube-native-schedule.mjs'
       - 'tests/youtube-native-schedule.test.mjs'
@@ -66,7 +69,7 @@ jobs:
           npx --no-install esbuild scripts/publish-dopa-reviewed.ts --platform=node --bundle --packages=external --outfile=/tmp/dopa-publish-reviewed.js
           node --check scripts/prepare-dopa-release.mjs
       - name: Test native schedule command without credentials
-        run: node --test tests/youtube-native-schedule.test.mjs
+        run: node --test tests/youtube-native-schedule.test.mjs tests/private-reviewed-intake.test.mjs infra/private-reviewed-intake/worker.test.mjs
   prepare:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'prepare' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -196,12 +199,13 @@ jobs:
       cancel-in-progress: false
     # Explicit owner action + episode-specific ledger permission, quote rights, and exact-media QA.
     # Issue #31 is the persistent authenticated command inbox; no approval is inferred from a comment alone.
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'release-reviewed' && github.ref == 'refs/heads/main' && github.actor == 'nomuonji') || (github.event_name == 'issue_comment' && github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/aw-release ') || startsWith(github.event.comment.body, '/aw-schedule '))) }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'release-reviewed' && github.ref == 'refs/heads/main' && github.actor == 'nomuonji') || (github.event_name == 'issue_comment' && github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/aw-release ') || startsWith(github.event.comment.body, '/aw-schedule ') || startsWith(github.event.comment.body, '/aw-schedule-intake '))) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       actions: read
       issues: write
+      id-token: write
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -222,18 +226,28 @@ jobs:
             parsed="$(node scripts/youtube-native-schedule.mjs aw "$COMMAND")" || exit 1
             CLIP_ID="$(jq -r '.clipId' <<<"$parsed")"
             echo "NATIVE_PUBLISH_AT=$(jq -r '.publishAt' <<<"$parsed")" >>"$GITHUB_ENV"
+            echo "PRIVATE_ARCHIVE_SHA=$(jq -r '.archiveSha // empty' <<<"$parsed")" >>"$GITHUB_ENV"
+            echo "PRIVATE_MP4_SHA=$(jq -r '.mp4Sha // empty' <<<"$parsed")" >>"$GITHUB_ENV"
           else
             CLIP_ID="$DISPATCH_CLIP"
             [[ "$CLIP_ID" =~ ^aw-[0-9]{3}-[a-z0-9-]+$ ]] || { echo "Invalid release clip ID"; exit 1; }
           fi
           echo "CLIP_ID=$CLIP_ID" >>"$GITHUB_ENV"
       - name: Validate source rights, owner permission, exact reviewed MP4 and metadata
+        if: env.PRIVATE_ARCHIVE_SHA == ''
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           node scripts/prepare-reviewed-delivery.mjs "$CLIP_ID"
           echo "EXPECTED_SHA256=$(jq -r '.sha256' aw-delivery/delivery.json)" >>"$GITHUB_ENV"
+      - name: Authenticate and validate the private owner-reviewed master
+        if: env.PRIVATE_ARCHIVE_SHA != ''
+        env:
+          REVIEWED_MEDIA_ORIGIN: https://english-reviewed-intake.youfree731.workers.dev
+        run: |
+          node scripts/prepare-private-reviewed-intake.mjs prepare aw "$CLIP_ID" "$PRIVATE_ARCHIVE_SHA" "$PRIVATE_MP4_SHA"
+          echo "EXPECTED_SHA256=$PRIVATE_MP4_SHA" >>"$GITHUB_ENV"
       - name: Upload PRIVATE or recover matching existing ID (never duplicate)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -274,6 +288,12 @@ jobs:
             jq -r '"Clip: "+.clipId, "Video ID: "+.videoId, "Privacy: "+.privacy, "URL: "+.watchUrl, "MP4 SHA256: "+.sha256, "Source revision: "+.sourceSha' aw-delivery/receipt.json; } >/tmp/aw-public-receipt
           fi
           gh issue comment 31 --repo "$GITHUB_REPOSITORY" --body-file /tmp/aw-public-receipt
+      - name: Remove the private transfer after verified scheduling
+        continue-on-error: true
+        if: success() && env.PRIVATE_ARCHIVE_SHA != ''
+        env:
+          REVIEWED_MEDIA_ORIGIN: https://english-reviewed-intake.youfree731.workers.dev
+        run: node scripts/prepare-private-reviewed-intake.mjs delete aw "$CLIP_ID" "$PRIVATE_ARCHIVE_SHA" "$PRIVATE_MP4_SHA"
       - name: Record failed release without claiming upload success
         if: failure()
         env:
