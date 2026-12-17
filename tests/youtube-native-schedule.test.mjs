@@ -51,7 +51,7 @@ test('only private+publishAt with existing mutable settings; readback, not write
  const mutations=[];
  const result=await scheduleReviewed({raw,expectedId:id,now,read:async()=>reads.shift(),write:async(...args)=>{mutations.push(args);return {status:'irrelevant'}},wait:async()=>{}});
  assert.equal(result,normalized);
- assert.deepEqual(mutations,[[{privacyStatus:'private',publishAt:normalized,embeddable:false,license:'youtube',publicStatsViewable:false,selfDeclaredMadeForKids:false,containsSyntheticMedia:true},'version-1']]);
+ assert.deepEqual(mutations,[[{privacyStatus:'private',publishAt:normalized,embeddable:false,license:'youtube',publicStatsViewable:false,selfDeclaredMadeForKids:false,containsSyntheticMedia:true},'"version-1"']]);
  assert.equal(reads.length,0);
 });
 test('already matching reservation is idempotent; immediate release refuses a reserved video',async()=>{
@@ -61,7 +61,7 @@ test('already matching reservation is idempotent; immediate release refuses a re
  assert.doesNotThrow(()=>assertImmediateUnscheduled(ready()));
 });
 test('a different reservation, wrong ID, public/unlisted or processing/failure blocks changes',async()=>{
- for(const v of [ready({publishAt:'2026-12-19T11:00:00Z'}),ready({privacyStatus:'public'}),ready({privacyStatus:'unlisted'}),ready({}, {id:'wrong-id'}),ready({uploadStatus:'uploaded'}),ready({}, {processingDetails:{processingStatus:'processing'}}),ready({uploadStatus:'rejected'})]){
+ for(const v of [ready({publishAt:'2026-12-19T11:00:00Z'}),ready({privacyStatus:'public'}),ready({privacyStatus:'unlisted'}),ready({}, {id:'wrong-id'}),ready({uploadStatus:'uploaded'}),ready({}, {processingDetails:{processingStatus:'processing'}}),ready({uploadStatus:'rejected'}),ready({},{etag:undefined})]){
   await assert.rejects(()=>scheduleReviewed({raw,expectedId:id,now,read:async()=>v,write:async()=>assert.fail('no write')}));
  }
 });

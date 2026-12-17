@@ -68,7 +68,7 @@ async function youtube(){
   for(let i=0;i<12&&v.processingDetails?.processingStatus==='processing';i++){await sleep(10000);v=await read()}
   const publishAt=await scheduleReviewed({raw:schedule,read,expectedId:videoId,write:(status,etag)=>yt.videos.update({
    part:['status'],requestBody:{id:videoId,status}
-  },{retry:false,headers:etag?{'If-Match':etag}:undefined})});
+  },{retry:false,timeout:30_000,headers:{'If-Match':etag}})});
   checkpoint('youtube','scheduled_verified',{videoId,channelId:ch!.id,publishAt});return;
  }
  assertImmediateUnscheduled(v);

@@ -37,10 +37,11 @@ export async function scheduleReviewed({raw, read, write, expectedId, now=Date.n
  const status = {privacyStatus:'private',publishAt:at};
  for(const k of ['embeddable','license','publicStatsViewable','selfDeclaredMadeForKids','containsSyntheticMedia'])
   if(v.status[k] != null) status[k]=v.status[k];
- if(status.selfDeclaredMadeForKids == null) status.selfDeclaredMadeForKids=false;
+ if(typeof v.etag!=='string'||!v.etag || /[\r\n]/.test(v.etag)) throw Error('ETag missing; cannot safely guard this reservation');
+ const ifMatch=v.etag.startsWith('"')?v.etag:'"'+v.etag+'"';
  // Past publishAt values turn videos public. Check again after API reads; do not retry mutations.
  scheduleTime(raw,now());
- await write(status,v.etag);
+ await write(status,ifMatch);
  for(let i=0;i<18;i++){
   if(check(await read()))return at;
   if(i<17) await wait(10000);

@@ -42,7 +42,7 @@ if(schedule){
  }
  const publishAt=await scheduleReviewed({raw:schedule,read,expectedId:r.videoId,write:(status,etag)=>yt.videos.update({
   part:['status'],requestBody:{id:r.videoId,status}
- },{retry:false,headers:etag?{'If-Match':etag}:undefined})});
+ },{retry:false,timeout:30_000,headers:{'If-Match':etag}})});
  const receipt={...r,privacy:'private',publishAt,scheduleVerifiedAt:new Date().toISOString()};
  fs.writeFileSync(path.join(dir,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');
  console.log(JSON.stringify({scheduled:true,...receipt}));return;

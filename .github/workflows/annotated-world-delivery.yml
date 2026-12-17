@@ -66,6 +66,8 @@ jobs:
           node --check scripts/review-aw001-gemini.mjs
           node --check scripts/prepare-reviewed-delivery.mjs
           npx --no-install esbuild scripts/publish-reviewed.ts --platform=node --bundle --packages=external --outfile=/tmp/aw-publish-reviewed.js
+          npx --no-install esbuild scripts/publish-dopa-reviewed.ts --platform=node --bundle --packages=external --outfile=/tmp/dopa-publish-reviewed.js
+          node --check scripts/prepare-dopa-release.mjs
       - name: Test native schedule command without credentials
         run: node --test tests/youtube-native-schedule.test.mjs
   prepare:
