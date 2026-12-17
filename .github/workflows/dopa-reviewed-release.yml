@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   release:
-    if: ${{ github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && startsWith(github.event.comment.body, '/dopa-release ') }}
+    if: ${{ github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/dopa-release ') || startsWith(github.event.comment.body, '/dopa-schedule ')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -24,7 +24,15 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Validate owner command
+        env:
+          COMMAND: ${{ github.event.comment.body }}
+        run: |
+          parsed="$(node scripts/youtube-native-schedule.mjs dopa "$COMMAND")" || exit 1
+          echo "DOPA_ID=$(jq -r '.clipId' <<<"$parsed")" >> "$GITHUB_ENV"
+          echo "NATIVE_PUBLISH_AT=$(jq -r '.publishAt' <<<"$parsed")" >> "$GITHUB_ENV"
       - uses: actions/cache/restore@v4
+        if: env.NATIVE_PUBLISH_AT == ''
         with:
           path: data/instagram-token.json
           key: instagram-token-${{ github.run_id }}
@@ -32,12 +40,17 @@ jobs:
       - name: Prepare exact reviewed artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          COMMAND: ${{ github.event.comment.body }}
-        run: |
-          [[ "$COMMAND" =~ ^/dopa-release[[:space:]](dopa-[0-9]{3}-[a-z0-9-]+)$ ]] || exit 1
-          echo "DOPA_ID=${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
-          node scripts/prepare-dopa-release.mjs "${BASH_REMATCH[1]}"
+        run: node scripts/prepare-dopa-release.mjs "$DOPA_ID"
+      - name: Schedule exact YouTube video only
+        if: env.NATIVE_PUBLISH_AT != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: npx tsx scripts/publish-dopa-reviewed.ts "$DOPA_ID"
       - name: Release only authorized platforms and verify receipts
+        if: env.NATIVE_PUBLISH_AT == ''
         env:
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

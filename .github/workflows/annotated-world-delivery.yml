@@ -7,6 +7,11 @@ on:
       - 'scripts/annotated-world-delivery.ts'
       - 'scripts/prepare-reviewed-delivery.mjs'
       - 'scripts/publish-reviewed.ts'
+      - 'scripts/publish-dopa-reviewed.ts'
+      - 'scripts/prepare-dopa-release.mjs'
+      - 'scripts/youtube-native-schedule.mjs'
+      - 'tests/youtube-native-schedule.test.mjs'
+      - '.github/workflows/dopa-reviewed-release.yml'
       - 'scripts/prepare-annotated-world.py'
       - 'scripts/queue_next.py'
       - 'scripts/publish-queue.ts'
@@ -61,6 +66,8 @@ jobs:
           node --check scripts/review-aw001-gemini.mjs
           node --check scripts/prepare-reviewed-delivery.mjs
           npx --no-install esbuild scripts/publish-reviewed.ts --platform=node --bundle --packages=external --outfile=/tmp/aw-publish-reviewed.js
+      - name: Test native schedule command without credentials
+        run: node --test tests/youtube-native-schedule.test.mjs
   prepare:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'prepare' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -177,7 +184,7 @@ jobs:
   release-reviewed:
     # Explicit owner action + episode-specific ledger permission, quote rights, and exact-media QA.
     # Issue #31 is the persistent authenticated command inbox; no approval is inferred from a comment alone.
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'release-reviewed' && github.ref == 'refs/heads/main' && github.actor == 'nomuonji') || (github.event_name == 'issue_comment' && github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && startsWith(github.event.comment.body, '/aw-release ')) }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'release-reviewed' && github.ref == 'refs/heads/main' && github.actor == 'nomuonji') || (github.event_name == 'issue_comment' && github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/aw-release ') || startsWith(github.event.comment.body, '/aw-schedule '))) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -200,8 +207,9 @@ jobs:
           DISPATCH_CLIP: ${{ inputs.clip_id }}
         run: |
           if [[ "$EVENT_KIND" == "issue_comment" ]]; then
-            [[ "$COMMAND" =~ ^/aw-release[[:space:]](aw-[0-9]{3}-[a-z0-9-]+)$ ]] || { echo "Invalid release comment"; exit 1; }
-            CLIP_ID="${BASH_REMATCH[1]}"
+            parsed="$(node scripts/youtube-native-schedule.mjs aw "$COMMAND")" || exit 1
+            CLIP_ID="$(jq -r '.clipId' <<<"$parsed")"
+            echo "NATIVE_PUBLISH_AT=$(jq -r '.publishAt' <<<"$parsed")" >>"$GITHUB_ENV"
           else
             CLIP_ID="$DISPATCH_CLIP"
             [[ "$CLIP_ID" =~ ^aw-[0-9]{3}-[a-z0-9-]+$ ]] || { echo "Invalid release clip ID"; exit 1; }
@@ -216,6 +224,8 @@ jobs:
           echo "EXPECTED_SHA256=$(jq -r '.sha256' aw-delivery/delivery.json)" >>"$GITHUB_ENV"
       - name: Upload PRIVATE or recover matching existing ID (never duplicate)
         env:
+          GH_TOKEN: ${{ github.token }}
+          AW_REVIEWED_ISSUE: '31'
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -228,7 +238,7 @@ jobs:
             jq -r '"Clip: "+.clipId, "Video ID: "+.videoId, "Privacy at checkpoint: "+(.privacy//"unknown"), "MP4 SHA256: "+.sha256' aw-delivery/receipt.json;
             printf 'Public readback NOT yet confirmed. Reuse this ID; do not re-upload if later steps fail.\n'; } >/tmp/aw-private-receipt
           gh issue comment 31 --repo "$GITHUB_REPOSITORY" --body-file /tmp/aw-private-receipt
-      - name: Publish exact existing ID and poll authoritative YouTube privacy
+      - name: Release or schedule exact existing ID and verify YouTube readback
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -241,12 +251,17 @@ jobs:
           name: annotated-world-episode-receipt
           path: aw-delivery/receipt.json
           if-no-files-found: ignore
-      - name: Report verified public video ID and privacy
+      - name: Report verified video ID and resulting state
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ -n "${NATIVE_PUBLISH_AT:-}" ]]; then
+            { printf 'Annotated World SCHEDULE verified (run %s):\n\n' "$GITHUB_RUN_ID";
+              jq -r '"Clip: "+.clipId, "Video ID: "+.videoId, "Privacy: "+.privacy, "Publish At: "+.publishAt, "MP4 SHA256: "+.sha256' aw-delivery/receipt.json; } >/tmp/aw-public-receipt
+          else
           { printf 'Annotated World PUBLIC release verified (run %s):\n' "$GITHUB_RUN_ID";
             jq -r '"Clip: "+.clipId, "Video ID: "+.videoId, "Privacy: "+.privacy, "URL: "+.watchUrl, "MP4 SHA256: "+.sha256, "Source revision: "+.sourceSha' aw-delivery/receipt.json; } >/tmp/aw-public-receipt
+          fi
           gh issue comment 31 --repo "$GITHUB_REPOSITORY" --body-file /tmp/aw-public-receipt
       - name: Record failed release without claiming upload success
         if: failure()

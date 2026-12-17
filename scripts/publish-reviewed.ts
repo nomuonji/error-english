@@ -1,10 +1,13 @@
 // Publish the exact owner-approved, private-uploaded episode and verify public readback.
 // Never create or change a video without the exact private receipt and digest.
 import {google} from 'googleapis';
+import { scheduleReviewed, scheduleTime, assertImmediateUnscheduled } from './youtube-native-schedule.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 const need=(v,s)=>{if(!v)throw Error('PUBLIC RELEASE BLOCKED: '+s)};
+const schedule=process.env.NATIVE_PUBLISH_AT;
+if(schedule) scheduleTime(schedule);
 const dir=path.resolve(process.argv[2]||'aw-delivery');
 const r=JSON.parse(fs.readFileSync(path.join(dir,'receipt.json'),'utf8'));
 const meta=JSON.parse(fs.readFileSync(path.join(dir,'delivery.json'),'utf8'));
@@ -28,17 +31,30 @@ const read=async()=>{
  const x=await yt.videos.list({part:['snippet','status','processingDetails'],id:[r.videoId]});
  const v=x.data.items?.[0];
  need(v?.snippet?.channelId===r.channelId,'uploaded video not found in expected channel');
- need(v.snippet.description?.includes('AW-CLIP:'+r.clipId)&&v.snippet.description?.includes('AW-SHA256:'+digest),'uploaded video identity/digest marker mismatch');
+ need(v.snippet.description?.split('\n').includes('AW-CLIP:'+r.clipId)&&v.snippet.description?.split('\n').includes('AW-SHA256:'+digest),'uploaded video identity/digest marker mismatch');
  need(v.status?.uploadStatus!=='failed'&&v.processingDetails?.processingStatus!=='failed','YouTube reports processing/upload failure');
  return v;
 };
 let v=await read();
+if(schedule){
+ for(let i=0;i<12&&v.processingDetails?.processingStatus==='processing';i++){
+  await new Promise(resolve=>setTimeout(resolve,15000));v=await read();
+ }
+ const publishAt=await scheduleReviewed({raw:schedule,read,expectedId:r.videoId,write:(status,etag)=>yt.videos.update({
+  part:['status'],requestBody:{id:r.videoId,status}
+ },{retry:false,headers:etag?{'If-Match':etag}:undefined})});
+ const receipt={...r,privacy:'private',publishAt,scheduleVerifiedAt:new Date().toISOString()};
+ fs.writeFileSync(path.join(dir,'receipt.json'),JSON.stringify(receipt,null,2)+'\n');
+ console.log(JSON.stringify({scheduled:true,...receipt}));return;
+}
+assertImmediateUnscheduled(v);
 if(v.status?.privacyStatus!=='public'){
  need(v.status?.privacyStatus==='private','prior privacy must be private');
  // Processing can take time after upload. Do not switch a video that YouTube has not processed.
  for(let i=0;i<12&&v.processingDetails?.processingStatus==='processing';i++){
   await new Promise(resolve=>setTimeout(resolve,15000));v=await read();
  }
+ assertImmediateUnscheduled(v);
  need(v.processingDetails?.processingStatus!=='processing','YouTube video still processing');
  const response=await yt.videos.update({
   part:['status'],
