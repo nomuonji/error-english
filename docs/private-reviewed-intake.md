@@ -9,3 +9,9 @@ The regular AW and Dopa commands and eligibility stay unchanged. A delivered pri
 4. Only the named main-branch GitHub Actions workflow of the verified repo/actor/series may retrieve the ZIP through an audience-scoped short-lived GitHub token. The runner verifies the ZIP and MP4 independently, runs the existing fixed-channel, duplicate and private scheduling gates, and deletes the staging entry after a verified reservation. KV TTL is a fallback. Delete is not an atomic one-time read: repeated access by the same verified workflow can occur within propagation delay or before deletion; no public read pathway exists.
 
 The Worker is disabled unless `ENABLED=true` is explicitly set, with a dedicated KV `MEDIA` binding, its exact `ORIGIN`, and `INGRESS_TOKEN` provided privately. Do not use access logging that records Authorization values. No YouTube credential is shared with the Worker. Don't upload if relevant source or media evidence is unresolved.
+
+## OIDC issuer outage fallback
+
+The primary issuer and JWKS URI are pinned to GitHub's [official OIDC discovery](https://token.actions.githubusercontent.com/.well-known/openid-configuration). A healthy issuer response is authoritative, including when it omits a key ID. Only a network outage or temporary HTTP 429/5xx response can use the source-controlled snapshot of GitHub's public keys. In both cases identity bindings, signature and token lifetime are unchanged. Unknown or expired fallback keys, invalid signatures, and malformed issuer replies fail closed.
+
+The reviewed snapshot was retrieved directly from [the official GitHub issuer](https://token.actions.githubusercontent.com/.well-known/jwks) on 2026-12-17 and expires on 2026-12-24 21:00 UTC. Re-fetch and compare issuer public keys before renewing or removing this fallback; never import a key supplied by a client or a comment. The expiry is intentional and no background refresh automation is added.
