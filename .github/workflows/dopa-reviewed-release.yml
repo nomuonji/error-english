@@ -13,7 +13,7 @@ jobs:
       group: reviewed-youtube-write
       queue: max
       cancel-in-progress: false
-    if: ${{ github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/dopa-release ') || startsWith(github.event.comment.body, '/dopa-schedule ') || startsWith(github.event.comment.body, '/dopa-schedule-intake ')) }}
+    if: ${{ github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/dopa-release ') || startsWith(github.event.comment.body, '/dopa-schedule ') || startsWith(github.event.comment.body, '/dopa-schedule-intake ') || startsWith(github.event.comment.body, '/dopa-schedule-intake-claim ')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -35,6 +35,7 @@ jobs:
           echo "NATIVE_PUBLISH_AT=$(jq -r '.publishAt' <<<"$parsed")" >> "$GITHUB_ENV"
           echo "PRIVATE_ARCHIVE_SHA=$(jq -r '.archiveSha // empty' <<<"$parsed")" >>"$GITHUB_ENV"
           echo "PRIVATE_MP4_SHA=$(jq -r '.mp4Sha // empty' <<<"$parsed")" >>"$GITHUB_ENV"
+          echo "REVIEWED_MEDIA_PINNED_FALLBACK=$(jq -r '.pinnedFallback // false' <<<"$parsed")" >>"$GITHUB_ENV"
       - uses: actions/cache/restore@v4
         if: env.NATIVE_PUBLISH_AT == ''
         with:
@@ -50,6 +51,7 @@ jobs:
         if: env.PRIVATE_ARCHIVE_SHA != ''
         env:
           REVIEWED_MEDIA_ORIGIN: https://english-reviewed-intake.youfree731.workers.dev
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/prepare-private-reviewed-intake.mjs prepare dopa "$DOPA_ID" "$PRIVATE_ARCHIVE_SHA" "$PRIVATE_MP4_SHA"
       - name: Schedule exact YouTube video only
         if: env.NATIVE_PUBLISH_AT != ''
@@ -80,6 +82,7 @@ jobs:
         if: success() && env.PRIVATE_ARCHIVE_SHA != ''
         env:
           REVIEWED_MEDIA_ORIGIN: https://english-reviewed-intake.youfree731.workers.dev
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/prepare-private-reviewed-intake.mjs delete dopa "$DOPA_ID" "$PRIVATE_ARCHIVE_SHA" "$PRIVATE_MP4_SHA"
       - name: Report incomplete release
         if: failure()

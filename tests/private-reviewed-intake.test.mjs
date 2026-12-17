@@ -12,6 +12,7 @@ test('exact owner intake command is schedule-only and binds both SHA256 values',
  for(const series of ['aw','dopa']){
   const id=series+'-004-fixture', command='/'+series+'-schedule-intake '+id+' '+at+' '+archiveSha+' '+mp4Sha;
   assert.deepEqual(parseCommand(command,series,now),{clipId:id,publishAt:'2026-12-18T11:00:00.000Z',archiveSha,mp4Sha});
+  assert.deepEqual(parseCommand(command.replace('-schedule-intake','-schedule-intake-claim'),series,now),{clipId:id,publishAt:'2026-12-18T11:00:00.000Z',archiveSha,mp4Sha,pinnedFallback:true});
   for(const bad of [command.replace('-schedule-intake','-release-intake'),command.replace(at,'2022-01-01T00:00:00Z'),command+' extra',command.slice(0,-1)])
    assert.throws(()=>parseCommand(bad,series,now));
  }

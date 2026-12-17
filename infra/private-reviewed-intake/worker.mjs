@@ -12,11 +12,11 @@ const unpack = s => {
 };
 const epoch = () => Math.floor(Date.now()/1000);
 export function targetFor(p) {
- const m=p.match(/^\/v1\/media\/((aw|dopa)-[0-9]{3}-[a-z0-9-]{1,64})\/([a-f0-9]{64})$/);
+ const m=p.match(/^\/v1\/(media|authorize)\/((aw|dopa)-[0-9]{3}-[a-z0-9-]{1,64})\/([a-f0-9]{64})$/);
  if(!m) return null;
- const [,episode,series,sha]=m;
+ const [,kind,episode,series,sha]=m;
  const workflow=series==='aw'?'annotated-world-delivery.yml':'dopa-reviewed-release.yml';
- return {episode,sha,key:episode+'/'+sha,workflow};
+ return {kind,episode,sha,key:episode+'/'+sha,workflow};
 }
 export async function verifyOidc(token, target, origin, fetcher=fetch, now=epoch()) {
  if(typeof token!=='string'||token.length>8000) return false;
@@ -69,6 +69,23 @@ export async function handle(request, env, deps={}) {
  const now=(deps.now??epoch)(),url=new URL(request.url),target=targetFor(url.pathname);
  if(env.ENABLED!=='true'||url.origin!==env.ORIGIN||url.search||!target||!['GET','DELETE','PUT'].includes(request.method))return fail(404);
  const auth=request.headers.get('Authorization')||'';
+ const grantKey='grant/'+target.key;
+ if(target.kind==='authorize'){
+  if(env.ALLOW_PINNED_CLAIM!=='true'||request.method!=='PUT')return fail(404);
+  if(!auth.startsWith('Bearer ')||!await matchSecret(auth.slice(7),env.INGRESS_TOKEN))return fail(403);
+  const length=Number(request.headers.get('Content-Length'));
+  if(!Number.isSafeInteger(length)||length<=0||length>1200)return fail(400);
+  const bytes=await streamBounded(request,length);
+  if(!bytes)return fail(400);
+  let approval;try{approval=JSON.parse(dec.decode(bytes));}catch{return fail(400);}
+  if(approval?.episode!==target.episode||approval?.archiveSha!==target.sha||!/^[a-f0-9]{64}$/.test(approval?.claimSha||'')||
+      !/^[0-9]{1,24}$/.test(approval?.runId||'')||!/^[0-9]{1,6}$/.test(approval?.runAttempt||'')||
+      !Number.isInteger(approval?.expiresAt)||approval.expiresAt<now+60||approval.expiresAt>now+600) return fail(400);
+  const stage=await env.MEDIA.getWithMetadata(target.key,{type:'arrayBuffer'});
+  if(!stage.value||!stage.metadata||stage.metadata.expiresAt<approval.expiresAt)return fail(404);
+  await env.MEDIA.put(grantKey,JSON.stringify(approval),{expiration:approval.expiresAt});
+  return fail(201);
+ }
  if(request.method==='PUT'){
   if(!auth.startsWith('Bearer ')||!await matchSecret(auth.slice(7),env.INGRESS_TOKEN))return fail(403);
   const n=Number(request.headers.get('Content-Length')), expiresAt=Number(request.headers.get('X-Expires-At'));
@@ -78,11 +95,18 @@ export async function handle(request, env, deps={}) {
   await env.MEDIA.put(target.key,bytes,{metadata:{episode:target.episode,sha:target.sha,bytes:n,expiresAt},expiration:expiresAt});
   return fail(201);
  }
- if(!auth.startsWith('Bearer ')||!await verifyOidc(auth.slice(7),target,env.ORIGIN,deps.fetcher,now)) return fail(403);
+ if(auth.startsWith('Claim ')&&env.ALLOW_PINNED_CLAIM==='true'){
+  const raw=auth.slice(6);
+  if(!/^[a-f0-9]{64}$/.test(raw))return fail(403);
+  const grant=await env.MEDIA.get(grantKey,{type:'json'});
+  if(!grant||grant.episode!==target.episode||grant.archiveSha!==target.sha||grant.expiresAt<=now||grant.expiresAt>now+600||
+     !await matchSecret(hex(await hash(enc.encode(raw))),grant.claimSha))return fail(403);
+ }else if(!auth.startsWith('Bearer ')||!await verifyOidc(auth.slice(7),target,env.ORIGIN,deps.fetcher,now)) return fail(403);
  const {value,metadata:m}=await env.MEDIA.getWithMetadata(target.key,{type:'arrayBuffer'});
  if(!value||!m||m.episode!==target.episode||m.sha!==target.sha||!Number.isInteger(m.expiresAt)||m.expiresAt<=now||
     m.expiresAt>now+MAX_TTL||m.bytes!==value.byteLength||m.bytes<=0||m.bytes>MAX_BYTES) return fail(404);
  if(request.method==='DELETE'){
+  if(env.ALLOW_PINNED_CLAIM==='true')await env.MEDIA.delete(grantKey);
   await env.MEDIA.delete(target.key);
   return fail(204);
  }

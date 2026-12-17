@@ -199,7 +199,7 @@ jobs:
       cancel-in-progress: false
     # Explicit owner action + episode-specific ledger permission, quote rights, and exact-media QA.
     # Issue #31 is the persistent authenticated command inbox; no approval is inferred from a comment alone.
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'release-reviewed' && github.ref == 'refs/heads/main' && github.actor == 'nomuonji') || (github.event_name == 'issue_comment' && github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/aw-release ') || startsWith(github.event.comment.body, '/aw-schedule ') || startsWith(github.event.comment.body, '/aw-schedule-intake '))) }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'release-reviewed' && github.ref == 'refs/heads/main' && github.actor == 'nomuonji') || (github.event_name == 'issue_comment' && github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/aw-release ') || startsWith(github.event.comment.body, '/aw-schedule ') || startsWith(github.event.comment.body, '/aw-schedule-intake ') || startsWith(github.event.comment.body, '/aw-schedule-intake-claim '))) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -228,6 +228,7 @@ jobs:
             echo "NATIVE_PUBLISH_AT=$(jq -r '.publishAt' <<<"$parsed")" >>"$GITHUB_ENV"
             echo "PRIVATE_ARCHIVE_SHA=$(jq -r '.archiveSha // empty' <<<"$parsed")" >>"$GITHUB_ENV"
             echo "PRIVATE_MP4_SHA=$(jq -r '.mp4Sha // empty' <<<"$parsed")" >>"$GITHUB_ENV"
+            echo "REVIEWED_MEDIA_PINNED_FALLBACK=$(jq -r '.pinnedFallback // false' <<<"$parsed")" >>"$GITHUB_ENV"
           else
             CLIP_ID="$DISPATCH_CLIP"
             [[ "$CLIP_ID" =~ ^aw-[0-9]{3}-[a-z0-9-]+$ ]] || { echo "Invalid release clip ID"; exit 1; }
@@ -245,6 +246,7 @@ jobs:
         if: env.PRIVATE_ARCHIVE_SHA != ''
         env:
           REVIEWED_MEDIA_ORIGIN: https://english-reviewed-intake.youfree731.workers.dev
+          GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/prepare-private-reviewed-intake.mjs prepare aw "$CLIP_ID" "$PRIVATE_ARCHIVE_SHA" "$PRIVATE_MP4_SHA"
           echo "EXPECTED_SHA256=$PRIVATE_MP4_SHA" >>"$GITHUB_ENV"
@@ -293,6 +295,7 @@ jobs:
         if: success() && env.PRIVATE_ARCHIVE_SHA != ''
         env:
           REVIEWED_MEDIA_ORIGIN: https://english-reviewed-intake.youfree731.workers.dev
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/prepare-private-reviewed-intake.mjs delete aw "$CLIP_ID" "$PRIVATE_ARCHIVE_SHA" "$PRIVATE_MP4_SHA"
       - name: Record failed release without claiming upload success
         if: failure()

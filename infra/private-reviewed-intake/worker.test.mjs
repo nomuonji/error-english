@@ -48,3 +48,25 @@ test('signed JWT with wrong audience, actor, repo, branch, event, workflow or ex
  assert.equal((await handle(req('GET',[h,p,bad].join('.')),c,deps)).status,403);
  c.ENABLED='false';assert.equal((await handle(req('GET',await jwt()),c,deps)).status,404);
 });
+
+test('owner-pinned short-lived preimage claim authorizes only the exact episode/package',async()=>{
+ const c=context();
+ const db=new Map();
+ c.MEDIA={async put(k,v,o){ db.set(k,{v,m:o.metadata}) },async get(k){return db.has(k)?JSON.parse(db.get(k).v):null},
+  async getWithMetadata(k){const e=db.get(k);return e?{value:e.v.buffer,metadata:e.m}:{value:null,metadata:null}},async delete(k){db.delete(k)}};
+ c.ALLOW_PINNED_CLAIM='true';
+ assert.equal((await handle(req('PUT',ingress,bytes),c,deps)).status,201);
+ const raw='b'.repeat(64), claimSha=Buffer.from(await crypto.subtle.digest('SHA-256',enc.encode(raw))).toString('hex');
+ const approval={episode:ep,archiveSha:digest,claimSha,runId:'123',runAttempt:'1',expiresAt:now+150};
+ const admin=(x,token=ingress)=>req('PUT',token,enc.encode(JSON.stringify(x)),{url:url.replace('/media/','/authorize/')});
+ const claim=(method='GET',v=raw)=>new Request(url,{method,headers:{Authorization:'Claim '+v}});
+ assert.equal((await handle(claim(),c,deps)).status,403);
+ assert.equal((await handle(admin(approval,raw),c,deps)).status,403);
+ assert.equal((await handle(admin({...approval,expiresAt:now+601}),c,deps)).status,400);
+ assert.equal((await handle(admin(approval),c,deps)).status,201);
+ assert.equal((await handle(claim('GET','c'.repeat(64)),c,deps)).status,403);
+ assert.equal((await handle(claim(),c,{...deps,now:()=>now+160})).status,403);
+ assert.equal((await handle(claim(),c,deps)).status,200);
+ assert.equal((await handle(claim('DELETE'),c,deps)).status,204);
+ assert.equal(db.size,0);
+});

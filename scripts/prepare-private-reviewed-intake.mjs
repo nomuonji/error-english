@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {execFileSync} from 'node:child_process';
-import {createHash} from 'node:crypto';
+import {createHash,randomBytes} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 
 const ORIGIN='https://english-reviewed-intake.youfree731.workers.dev';
@@ -50,13 +50,46 @@ function denialDiagnostics(token,url,episode) {
   }));
  } catch { console.log('OIDC deny token-field matches: unavailable'); }
 }
-async function fetchRelay(method,episode,archiveSha){
+function claimState(episode,archiveSha){
+ const tmp=process.env.RUNNER_TEMP;
+ need(tmp&&path.isAbsolute(tmp),'Protected Actions runner temporary directory missing');
+ return path.join(tmp,'reviewed-media-claim-'+episode+'-'+archiveSha+'.json');
+}
+async function waitForClaim(url,episode,archiveSha,mp4Sha){
+ const runId=process.env.GITHUB_RUN_ID,runAttempt=process.env.GITHUB_RUN_ATTEMPT;
+ need(process.env.GITHUB_REPOSITORY==='nomuonji/error-english'&&process.env.GITHUB_EVENT_NAME==='issue_comment'&&
+      /^[0-9]+$/.test(runId??'')&&/^[0-9]+$/.test(runAttempt??'')&&process.env.GH_TOKEN,'Protected GitHub owner workflow required');
+ const raw=randomBytes(32).toString('hex');
+ const scope={episode,archiveSha,mp4Sha,runId,runAttempt,claimSha:hash(raw)};
+ fs.writeFileSync(claimState(episode,archiveSha),JSON.stringify({raw,runId,runAttempt}),{mode:0o600,flag:'wx'});
+ const proof='REVIEWED-MEDIA-CLAIM/v1 '+JSON.stringify(scope);
+ // Comment/log contain only a hash of a randomly generated preimage.
+ execFileSync('gh',['issue','comment','31','--repo','nomuonji/error-english','--body',proof],{stdio:'pipe'});
+ console.log(proof);
+ const end=Date.now()+300_000;
+ while(Date.now()<end){
+  const r=await fetch(url,{headers:{Authorization:'Claim '+raw},redirect:'error',signal:AbortSignal.timeout(15000)});
+  if(r.ok)return r;
+  if(![403,404].includes(r.status))throw Error('Protected claim intake failed ('+r.status+')');
+  await new Promise(ok=>setTimeout(ok,8000));
+ }
+ throw Error('Protected claim approval did not arrive; no media consumed');
+}
+async function fetchRelay(method,episode,archiveSha,mp4Sha){
  const origin=process.env.REVIEWED_MEDIA_ORIGIN;
  need(origin===ORIGIN,'Private reviewed intake not enabled for the agreed origin');
  const url=origin+'/v1/media/'+episode+'/'+archiveSha;
+ if(method==='DELETE'&&fs.existsSync(claimState(episode,archiveSha))){
+  const state=JSON.parse(fs.readFileSync(claimState(episode,archiveSha),'utf8'));
+  need(/^[a-f0-9]{64}$/.test(state.raw)&&state.runId===process.env.GITHUB_RUN_ID&&state.runAttempt===process.env.GITHUB_RUN_ATTEMPT,'Claim lineage mismatch');
+  return fetch(url,{method,headers:{Authorization:'Claim '+state.raw},redirect:'error',signal:AbortSignal.timeout(15000)});
+ }
  const credential=await oidc(url);
  const response=await fetch(url,{method,headers:{Authorization:'Bearer '+credential},redirect:'error',signal:AbortSignal.timeout(90000)});
- if(response.status===403)denialDiagnostics(credential,url,episode);
+ if(response.status===403){
+  denialDiagnostics(credential,url,episode);
+  if(method==='GET'&&process.env.REVIEWED_MEDIA_PINNED_FALLBACK==='true')return waitForClaim(url,episode,archiveSha,mp4Sha);
+ }
  return response;
 }
 async function limitedBody(r){
@@ -74,12 +107,12 @@ async function main(){
  const [operation,series,episode,archiveSha,mp4Sha]=process.argv.slice(2);
  need(idOK(series,episode)&&digestOK(archiveSha)&&digestOK(mp4Sha),'Invalid private relay claim');
  if(operation==='delete'){
-  const q=await fetchRelay('DELETE',episode,archiveSha);
+  const q=await fetchRelay('DELETE',episode,archiveSha,mp4Sha);
   need(q.status===204||q.status===404,'Private archive cleanup not confirmed; expiry remains active');
   return;
  }
  need(operation==='prepare','Unknown relay operation');
- const r=await fetchRelay('GET',episode,archiveSha);
+ const r=await fetchRelay('GET',episode,archiveSha,mp4Sha);
  need(r.ok,'Private archive inaccessible ('+r.status+')');
  const zip=await limitedBody(r);
  need(hash(zip)===archiveSha,'Private archive hash mismatch');
