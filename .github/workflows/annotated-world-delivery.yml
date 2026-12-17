@@ -38,9 +38,6 @@ on:
 permissions:
   contents: read
   actions: read
-concurrency:
-  group: annotated-world-delivery
-  cancel-in-progress: false
 jobs:
   check:
     if: github.event_name == 'pull_request'
@@ -109,6 +106,14 @@ jobs:
   delivery:
     if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'verify' || inputs.mode == 'upload-private') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ inputs.mode == 'upload-private' && 'reviewed-youtube-write' || format('aw-verify-{0}', github.run_id) }}
+      queue: max
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -132,6 +137,7 @@ jobs:
           run-id: ${{ inputs.artifact_run_id }}
       - name: Verify original channel / private upload only
         env:
+          GH_TOKEN: ${{ inputs.mode == 'upload-private' && github.token || '' }}
           MODE: ${{ inputs.mode }}
           EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -184,6 +190,10 @@ jobs:
           gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file /tmp/aw-verify-comment
 
   release-reviewed:
+    concurrency:
+      group: reviewed-youtube-write
+      queue: max
+      cancel-in-progress: false
     # Explicit owner action + episode-specific ledger permission, quote rights, and exact-media QA.
     # Issue #31 is the persistent authenticated command inbox; no approval is inferred from a comment alone.
     if: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'release-reviewed' && github.ref == 'refs/heads/main' && github.actor == 'nomuonji') || (github.event_name == 'issue_comment' && github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/aw-release ') || startsWith(github.event.comment.body, '/aw-schedule '))) }}
@@ -227,7 +237,6 @@ jobs:
       - name: Upload PRIVATE or recover matching existing ID (never duplicate)
         env:
           GH_TOKEN: ${{ github.token }}
-          AW_REVIEWED_ISSUE: '31'
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}

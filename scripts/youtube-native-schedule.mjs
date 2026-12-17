@@ -22,6 +22,21 @@ export function parseCommand(command, series, now = Date.now()) {
  return {clipId:m[2], publishAt:m[3] ? scheduleTime(m[3],now) : ''};
 }
 
+function conditionalETag(v) {
+ const etag=v.etag;
+ // YouTube returns an opaque ETag. If-Match must use the strong, HTTP-quoted form.
+ if(typeof etag!=='string' || !(/^(?:"[^"\s]+?"|[^"\s]+?)$/.test(etag)) || etag==='*' || etag.startsWith('W/'))
+  throw Error('Strong ETag missing; cannot safely update this video');
+ return etag.startsWith('"') ? etag : '"'+etag+'"';
+}
+
+function mutableStatus(v, privacyStatus) {
+ const status={privacyStatus};
+ for(const k of ['embeddable','license','publicStatsViewable','selfDeclaredMadeForKids','containsSyntheticMedia'])
+  if(v.status[k] != null) status[k]=v.status[k];
+ return status;
+}
+
 const definiteProcessingFailure=(v)=>v.status?.uploadStatus !== 'processed' ||
  Boolean(v.processingDetails?.processingStatus && v.processingDetails?.processingStatus !== 'succeeded');
 export async function scheduleReviewed({raw, read, write, expectedId, now=Date.now, wait=(ms)=>new Promise(r=>setTimeout(r,ms))}) {
@@ -34,11 +49,8 @@ export async function scheduleReviewed({raw, read, write, expectedId, now=Date.n
  };
  const v = await read();
  if (check(v)) return at; // no writes if this exact reservation is already present
- const status = {privacyStatus:'private',publishAt:at};
- for(const k of ['embeddable','license','publicStatsViewable','selfDeclaredMadeForKids','containsSyntheticMedia'])
-  if(v.status[k] != null) status[k]=v.status[k];
- if(typeof v.etag!=='string'||!v.etag || /[\r\n]/.test(v.etag)) throw Error('ETag missing; cannot safely guard this reservation');
- const ifMatch=v.etag.startsWith('"')?v.etag:'"'+v.etag+'"';
+ const status = {...mutableStatus(v,'private'),publishAt:at};
+ const ifMatch=conditionalETag(v);
  // Past publishAt values turn videos public. Check again after API reads; do not retry mutations.
  scheduleTime(raw,now());
  await write(status,ifMatch);
@@ -52,6 +64,64 @@ export async function scheduleReviewed({raw, read, write, expectedId, now=Date.n
 export function assertImmediateUnscheduled(v) {
  if(v.status?.publishAt && v.status?.privacyStatus==='private') throw Error('Existing reservation; immediate release refused');
 }
+// A fresh read and strong If-Match protect a Studio reservation made while the
+// immediate command waits for processing. A conflict or timeout does not retry.
+export async function publishReviewedNow({read, write, expectedId}) {
+ const v=await read();
+ if(v.id!==expectedId) throw Error('Only this exact reviewed video can be released');
+ if(v.status?.privacyStatus==='public')return;
+ assertImmediateUnscheduled(v);
+ if(v.status?.privacyStatus!=='private' || definiteProcessingFailure(v)) throw Error('Only a processed private video can be released');
+ await write(mutableStatus(v,'public'),conditionalETag(v));
+}
+
+// Scan known publication markers across BOTH lanes before allowing any insert.
+// Multiple matches, cross-series reuse, or a different digest under this ID are not recoverable.
+export async function findReviewedUpload({listIds, readVideos, series, episode, sha, channelId}) {
+ const marker=(series==='aw'?'AW-CLIP:':'DOPA-EPISODE:')+episode;
+ const digest=(series==='aw'?'AW-SHA256:':'DOPA-SHA256:')+sha;
+ const ownDigests=new Set(['AW-SHA256:'+sha,'DOPA-SHA256:'+sha]);
+ const seen=new Set(), videoIds=new Set();
+ let token, match;
+ do {
+  const {ids, next}=await listIds(token);
+  if (!Array.isArray(ids)) throw Error('Cannot verify YouTube upload history');
+  for(const id of ids) {
+   if(!/^[A-Za-z0-9_-]{11}$/.test(id) || videoIds.has(id)) throw Error('Ambiguous YouTube upload history');
+   videoIds.add(id);
+  }
+  const videos=ids.length?await readVideos(ids):[];
+  if(!Array.isArray(videos)||videos.length!==ids.length||new Set(videos.map(v=>v.id)).size!==ids.length||videos.some(v=>!ids.includes(v.id)))
+   throw Error('Incomplete YouTube upload history; no insertion');
+  for(const v of videos){
+   const lines=String(v.snippet?.description||'').split(/\r?\n/);
+   const labels=lines.filter(l=>/^(AW-CLIP:|DOPA-EPISODE:|AW-SHA256:|DOPA-SHA256:)/.test(l));
+   if(!labels.includes(marker) && !labels.some(l=>ownDigests.has(l)))continue;
+   if(labels.length!==2||!labels.includes(marker)||!labels.includes(digest)||v.snippet?.channelId!==channelId)
+    throw Error('Existing episode or MP4 belongs to a different reviewed identity; no insertion');
+   if(match)throw Error('Duplicate reviewed video markers; inspect Studio');
+   match=v;
+  }
+  if(next&&seen.has(next))throw Error('Cyclic YouTube upload history; no insertion');
+  if(next)seen.add(next);
+  token=next;
+ }while(token);
+ return match;
+}
+
+export function conflictingUploadIntent(comments,{episode,sha}) {
+ return comments.some(c=>{
+  if(!(c.user?.login==='github-actions[bot]'||c.user?.id===63096515))return false;
+  const body=String(c.body||'');
+  const aw=body.match(/^AW-UPLOAD-INTENT (aw-[0-9]{3}-[a-z0-9-]+) ([a-f0-9]{64})(?: |$)/);
+  if(aw)return aw[1]===episode||aw[2]===sha;
+  const dopa=body.match(/^DOPA-RELEASE-CHECKPOINT (dopa-[0-9]{3}-[a-z0-9-]+) youtube insert_intent\r?\n([^\r\n]+)$/);
+  if(!dopa)return false;
+  if(dopa[1]===episode)return true;
+  try{return JSON.parse(dopa[2]).sha256===sha}catch{return true}
+ });
+}
+
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
  const p=parseCommand(process.argv[3],process.argv[2]);
  console.log(JSON.stringify(p));

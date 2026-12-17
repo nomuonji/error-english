@@ -6,11 +6,12 @@ permissions:
   contents: read
   actions: read
   issues: write
-concurrency:
-  group: dopa-reviewed-release
-  cancel-in-progress: false
 jobs:
   release:
+    concurrency:
+      group: reviewed-youtube-write
+      queue: max
+      cancel-in-progress: false
     if: ${{ github.event.comment.user.id == 63096515 && github.event.issue.user.id == 63096515 && github.event.issue.number == 31 && github.event.issue.pull_request == null && (startsWith(github.event.comment.body, '/dopa-release ') || startsWith(github.event.comment.body, '/dopa-schedule ')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20

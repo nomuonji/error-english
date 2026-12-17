@@ -1,6 +1,6 @@
 // Explicit owner-reviewed Dopa release. Independent platform verification, exact media, no legacy queue.
 import {google} from 'googleapis';
-import { scheduleReviewed, scheduleTime, assertImmediateUnscheduled } from './youtube-native-schedule.mjs';
+import { scheduleReviewed, scheduleTime, assertImmediateUnscheduled, publishReviewedNow, findReviewedUpload, conflictingUploadIntent } from './youtube-native-schedule.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -36,22 +36,18 @@ async function youtube(){
  const historical=await yt.videos.list({part:['snippet'],id:[m.platforms.youtube.historicVideoId]});
  need(historical.data.items?.[0]?.snippet?.channelId===ch!.id,'historic Dopa channel identity mismatch');
  const playlist=ch!.contentDetails?.relatedPlaylists?.uploads;need(playlist,'missing uploads playlist');
- let next:string|undefined, found:any=null;
- do{
-  const page=await yt.playlistItems.list({part:['contentDetails'],playlistId:playlist!,maxResults:50,pageToken:next});
-  const ids=(page.data.items||[]).map(x=>x.contentDetails?.videoId).filter((x):x is string=>!!x);
-  if(ids.length){
-   const v=await yt.videos.list({part:['snippet','status'],id:ids});
-   const matches=v.data.items?.filter(x=>x.snippet?.description?.split('\n').includes(marker))||[];
-   if(matches.length){need(matches.length===1&&!found,'duplicate episode markers');found=matches[0];}
-  }
-  next=page.data.nextPageToken||undefined;
- }while(next);
+ const found=await findReviewedUpload({series:'dopa',episode:id,sha,channelId:ch!.id,
+  listIds:async(pageToken)=>{
+   const page=await yt.playlistItems.list({part:['contentDetails'],playlistId:playlist!,maxResults:50,pageToken});
+   return {ids:page.data.items?.map(i=>i.contentDetails?.videoId)||[],next:page.data.nextPageToken};
+  },
+  readVideos:async(id)=>(await yt.videos.list({part:['snippet','status'],id})).data.items
+ });
  let videoId:string;
  if(found){
   need(found.snippet?.description?.split('\n').includes(digestMarker),'existing episode digest mismatch');videoId=found.id;
  }else{
-  need(!attempted('youtube'),'prior upload attempt uncertain; inspect Studio, no duplicate upload');
+  need(!attempted('youtube')&&!conflictingUploadIntent(pages.flat(),{episode:id,sha}),'prior upload attempt uncertain; inspect Studio, no duplicate upload');
   if(schedule) scheduleTime(schedule);
   checkpoint('youtube','insert_intent',{channelId:ch!.id});
   const res=await yt.videos.insert({part:['snippet','status'],requestBody:{snippet:{title:m.metadata.title,description:caption,categoryId:'27',tags:['ドパ英語','英語学習','英会話','英語クイズ'],defaultLanguage:'ja',defaultAudioLanguage:'ja'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}},media:{body:fs.createReadStream(file)}},{retry:false});
@@ -77,7 +73,9 @@ async function youtube(){
   for(let i=0;i<12&&v.processingDetails?.processingStatus==='processing';i++){await sleep(10000);v=await read()}
   assertImmediateUnscheduled(v);
   need(v.processingDetails?.processingStatus!=='processing','still processing; retain exact private ID');
-  await yt.videos.update({part:['status'],requestBody:{id:videoId,status:{privacyStatus:'public',selfDeclaredMadeForKids:false}}});
+  await publishReviewedNow({read,expectedId:videoId,write:(status,etag)=>yt.videos.update({
+   part:['status'],requestBody:{id:videoId,status}
+  },{retry:false,timeout:30_000,headers:{'If-Match':etag}})});
   for(let i=0;i<18;i++){v=await read();if(v.status?.privacyStatus==='public')break;await sleep(10000)}
  }
  need(v.status?.privacyStatus==='public','public readback not confirmed');

@@ -1,7 +1,7 @@
 // Publish the exact owner-approved, private-uploaded episode and verify public readback.
 // Never create or change a video without the exact private receipt and digest.
 import {google} from 'googleapis';
-import { scheduleReviewed, scheduleTime, assertImmediateUnscheduled } from './youtube-native-schedule.mjs';
+import { scheduleReviewed, scheduleTime, assertImmediateUnscheduled, publishReviewedNow } from './youtube-native-schedule.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -56,11 +56,9 @@ if(v.status?.privacyStatus!=='public'){
  }
  assertImmediateUnscheduled(v);
  need(v.processingDetails?.processingStatus!=='processing','YouTube video still processing');
- const response=await yt.videos.update({
-  part:['status'],
-  requestBody:{id:r.videoId,status:{privacyStatus:'public',selfDeclaredMadeForKids:false}}
- });
- console.log(JSON.stringify({requestedPublic:true,videoId:r.videoId,responsePrivacy:response.data?.status?.privacyStatus||null}));
+ await publishReviewedNow({read,expectedId:r.videoId,write:(status,etag)=>yt.videos.update({
+  part:['status'],requestBody:{id:r.videoId,status}
+ },{retry:false,timeout:30_000,headers:{'If-Match':etag}})});
  for(let attempt=0;attempt<18;attempt++){
   v=await read();
   if(v.status?.privacyStatus==='public')break;

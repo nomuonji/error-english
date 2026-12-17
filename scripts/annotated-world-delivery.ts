@@ -1,6 +1,6 @@
 import {google} from 'googleapis';
 import {execFileSync} from 'node:child_process';
-import {scheduleTime} from './youtube-native-schedule.mjs';
+import {scheduleTime,findReviewedUpload,conflictingUploadIntent} from './youtube-native-schedule.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -33,23 +33,13 @@ async function main(){
  const marker='AW-CLIP:'+meta.clipId;
  const playlist=channel!.contentDetails?.relatedPlaylists?.uploads;
  must(playlist,'Cannot inspect upload history for deduplication');
- let next:string|undefined=undefined;
- let existing:any;
- // Scan all uploaded videos, including private, before inserting. A prior upload with the same
- // clip ID requires review in Studio rather than re-upload. Fail closed if reads fail.
- do {
-  const page=await yt.playlistItems.list({part:['snippet','contentDetails'],playlistId:playlist,maxResults:50,pageToken:next});
-  const ids=(page.data.items||[]).map(i=>i.contentDetails?.videoId).filter((s):s is string=>!!s);
-  if(ids.length){
-   const videos=await yt.videos.list({part:['snippet','status'],id:ids});
-   const matching=videos.data.items?.filter(v=>v.snippet?.description?.split('\n').includes(marker))||[];
-   if(matching.length){
-    must(matching.length===1&&!existing,'Duplicate clip markers; inspect Studio');
-    existing=matching[0];
-   }
-  }
-  next=page.data.nextPageToken||undefined;
- }while(next);
+ const existing=await findReviewedUpload({series:'aw',episode:meta.clipId,sha:digest,channelId:channel!.id,
+  listIds:async(pageToken)=>{
+   const page=await yt.playlistItems.list({part:['contentDetails'],playlistId:playlist!,maxResults:50,pageToken});
+   return {ids:page.data.items?.map(i=>i.contentDetails?.videoId)||[],next:page.data.nextPageToken};
+  },
+  readVideos:async(id)=>(await yt.videos.list({part:['snippet','status'],id})).data.items
+ });
  if(existing){
   must(existing.snippet?.channelId===channel!.id&&existing.snippet?.description?.split('\n').includes('AW-SHA256:'+digest),'Existing clip identity or digest mismatch');
   const receipt={clipId:meta.clipId,sourceSha:meta.sourceSha,sha256:digest,videoId:existing.id,channelId:channel!.id,privacy:existing.status?.privacyStatus};
@@ -59,11 +49,11 @@ async function main(){
  if(process.env.NATIVE_PUBLISH_AT) scheduleTime(process.env.NATIVE_PUBLISH_AT);
  // The authenticated command can recover the same ID, but never insert again after
  // a failure with an unknown outcome. Record intent before attempting a new upload.
- if(process.env.AW_REVIEWED_ISSUE==='31'||process.env.NATIVE_PUBLISH_AT) {
+ {
   must(process.env.GH_TOKEN&&process.env.GITHUB_REPOSITORY==='nomuonji/error-english','Reviewed upload checkpoint unavailable');
   const base='AW-UPLOAD-INTENT '+meta.clipId+' ';
   const pages=JSON.parse(execFileSync('gh',['api','--paginate','--slurp','repos/nomuonji/error-english/issues/31/comments?per_page=100'],{encoding:'utf8',maxBuffer:20000000}));
-  must(!pages.flat().some((c:any)=>(c.user?.login==='github-actions[bot]'||c.user?.id===63096515)&&String(c.body).startsWith(base)),'Prior AW upload may have succeeded; inspect Studio before retry');
+  must(!conflictingUploadIntent(pages.flat(),{episode:meta.clipId,sha:digest}),'Prior reviewed upload may have succeeded; inspect Studio before retry');
   execFileSync('gh',['issue','comment','31','--body',base+digest+' (run '+process.env.GITHUB_RUN_ID+')'],{stdio:'pipe'});
  }
  const res=await yt.videos.insert({part:['snippet','status'],requestBody:{snippet:{title:meta.title,description:meta.description+'\n\n'+marker+'\nAW-SHA256:'+digest,categoryId:'27',tags:['The Annotated World','英語学習','思想'],defaultLanguage:'ja'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}},media:{body:fs.createReadStream(file)}},{retry:false});

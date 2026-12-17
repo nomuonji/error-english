@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
-import {parseCommand, scheduleTime, scheduleReviewed, assertImmediateUnscheduled} from '../scripts/youtube-native-schedule.mjs';
+import {parseCommand, scheduleTime, scheduleReviewed, assertImmediateUnscheduled, publishReviewedNow, findReviewedUpload, conflictingUploadIntent} from '../scripts/youtube-native-schedule.mjs';
 
 const now=()=>Date.parse('2026-12-18T00:00:00Z');
 const raw='2026-12-18T20:00:00+09:00', normalized='2026-12-18T11:00:00.000Z', id='abcdefghijk';
@@ -75,4 +75,66 @@ test('missing schedule readback fails and neither HTTP nor verification failure 
   await assert.rejects(()=>scheduleReviewed({raw,expectedId:id,now,read:async()=>ready(),write:async()=>{writes++;if(failWrite)throw Error('uncertain response')},wait:async()=>{}}),failWrite?/uncertain/:/readback/);
   assert.equal(writes,1);
  }
+});
+
+test('fresh final read blocks immediate release if Studio scheduled while waiting',async()=>{
+ await assert.rejects(()=>publishReviewedNow({expectedId:id,read:async()=>ready({publishAt:normalized}),write:async()=>assert.fail('no write')}),/reservation/);
+});
+test('immediate release keeps mutable state and requires strong ETag, except idempotent already public',async()=>{
+ const writes=[];
+ const write=async(...args)=>writes.push(args);
+ await publishReviewedNow({expectedId:id,read:async()=>ready({containsSyntheticMedia:true},{etag:'"new-version"'}),write});
+ assert.deepEqual(writes,[[{privacyStatus:'public',embeddable:false,license:'youtube',publicStatsViewable:false,selfDeclaredMadeForKids:false,containsSyntheticMedia:true},'"new-version"']]);
+ for(const etag of [undefined,'', '*','W/"weak"','has whitespace']) {
+  await assert.rejects(()=>publishReviewedNow({expectedId:id,read:async()=>ready({},{etag}),write}),/ETag/);
+  await assert.rejects(()=>scheduleReviewed({raw,expectedId:id,now,read:async()=>ready({},{etag}),write}),/ETag/);
+ }
+ await publishReviewedNow({expectedId:id,read:async()=>ready({privacyStatus:'public'},{etag:undefined}),write});
+ assert.equal(writes.length,1);
+});
+test('both mutation paths propagate 409/412 and never retry',async()=>{
+ for(const code of [409,412]) for(const run of [scheduleReviewed,publishReviewedNow]){
+  let writes=0;
+  await assert.rejects(()=>run({raw,expectedId:id,now,read:async()=>ready(),write:async()=>{
+   writes++;throw Object.assign(Error('conflict '+code),{code});
+  },wait:async()=>{}}),{code});
+  assert.equal(writes,1);
+ }
+});
+test('both real callers condition every status mutation and disable retry',()=>{
+ for(const name of ['publish-reviewed.ts','publish-dopa-reviewed.ts']){
+  const s=readFileSync(new URL('../scripts/'+name,import.meta.url),'utf8');
+  assert.equal([...s.matchAll(/yt\.videos\.update\(/g)].length,2);
+  assert.equal([...s.matchAll(/retry:false,timeout:30_000,headers:\{'If-Match':etag\}/g)].length,2);
+  assert.match(s,/await publishReviewedNow\(\{read,/);
+ }
+});
+
+test('reviewed scan recovers only the exact episode/digest and checks later pages',async()=>{
+ const series='aw', episode='aw-004-example', sha='a'.repeat(64),channelId='expected';
+ const item=(id,description)=>({id,snippet:{channelId,description}});
+ const exact=item('abcdefghijk','AW-CLIP:'+episode+'\nAW-SHA256:'+sha);
+ const other=item('abcdefghijl','DOPA-EPISODE:dopa-007-test\nDOPA-SHA256:'+sha);
+ const scan=(all)=>findReviewedUpload({series,episode,sha,channelId,listIds:async(t)=>t?{ids:['abcdefghijl']}:{ids:['abcdefghijk'],next:all.length===2?'second':null},readVideos:async(ids)=>all.filter(x=>ids.includes(x.id))});
+ assert.equal(await scan([exact]),exact);
+ await assert.rejects(()=>scan([exact,other]),/different reviewed identity/);
+ await assert.rejects(()=>scan([item(exact.id,'AW-CLIP:aw-005-example\nAW-SHA256:'+sha)]),/different reviewed identity/);
+ await assert.rejects(()=>scan([item(exact.id,'AW-CLIP:'+episode+'\nAW-SHA256:'+'b'.repeat(64))]),/different reviewed identity/);
+ await assert.rejects(()=>scan([]),/Incomplete/);
+});
+test('an unconfirmed insert recorded by AW or Dopa blocks another upload of the same MP4',()=>{
+ const sha='a'.repeat(64),episode='aw-004-example';
+ const log=(body)=>({user:{login:'github-actions[bot]'},body});
+ assert.ok(conflictingUploadIntent([log('AW-UPLOAD-INTENT aw-006-older '+sha+' (run 42)')],{episode,sha}));
+ assert.ok(conflictingUploadIntent([log('DOPA-RELEASE-CHECKPOINT dopa-007-test youtube insert_intent\n'+JSON.stringify({sha256:sha}))],{episode,sha}));
+ assert.ok(!conflictingUploadIntent([log('AW-UPLOAD-INTENT aw-006-older '+'b'.repeat(64)+' (run 42)')],{episode,sha}));
+ assert.ok(!conflictingUploadIntent([{user:{login:'untrusted'},body:'AW-UPLOAD-INTENT aw-006-older '+sha}],{episode,sha}));
+});
+test('AW and Dopa write jobs queue on the same lock; validation skips it',()=>{
+ const a=workflow('annotated-world-delivery.yml'),d=workflow('dopa-reviewed-release.yml');
+ assert.match(a,/release-reviewed:\s+concurrency:\s+group: reviewed-youtube-write\s+queue: max/);
+ assert.match(d,/release:\s+concurrency:\s+group: reviewed-youtube-write\s+queue: max/);
+ assert.match(a,/inputs\.mode == 'upload-private' && 'reviewed-youtube-write' \|\| format\('aw-verify-\{0\}'/);
+ assert.doesNotMatch(a,/\nconcurrency:/);
+ assert.doesNotMatch(d,/\nconcurrency:/);
 });
