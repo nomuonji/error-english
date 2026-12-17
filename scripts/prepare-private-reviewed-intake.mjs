@@ -1,0 +1,87 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+
+const ORIGIN='https://english-reviewed-intake.youfree731.workers.dev';
+const CHANNEL='UCBy9F1fD4SQTyjTK8yfZGhA';
+const MAX_BYTES=22*1024*1024;
+const hash=(b)=>createHash('sha256').update(b).digest('hex');
+const need=(x,msg)=>{if(!x)throw Error(msg)};
+const idOK=(series,episode)=>['aw','dopa'].includes(series)&&typeof episode==='string'&&new RegExp('^'+series+'-[0-9]{3}-[a-z0-9-]{1,64}$').test(episode);
+const digestOK=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+export function validateReview(m,{series,episode,mp4Sha,media}) {
+ const text=(s,min=1,max=1600)=>typeof s==='string'&&s.trim().length>=min&&s.length<=max;
+ need(m?.schema==='owner-reviewed-intake/v1'&&m.series===series&&m.episode===episode&&idOK(series,episode),'Reviewed package identity invalid');
+ need(digestOK(mp4Sha)&&m.mediaSha256===mp4Sha&&m.mediaBytes===media.length&&media.length>0&&media.length<=MAX_BYTES&&hash(media)===mp4Sha,'Exact approved MP4 digest/size mismatch');
+ need(m.origin==='delivered-private-master'&&m.review?.rightsConfirmed===true&&m.review?.editorialPassed===true&&m.review?.mediaPassed===true&&text(m.review?.reviewer,3,150),'Documented independent review required');
+ for(const k of ['source','visuals','audio','subtitles','render']) need(text(m.review?.evidence?.[k],12),'Missing concrete review evidence: '+k);
+ need(text(m.title,1,100)&&text(m.description,1,series==='aw'?4700:1700)&&!/(?:^|\n)(?:AW-CLIP:|AW-SHA256:|DOPA-EPISODE:|DOPA-SHA256:)/.test(m.description),'Metadata invalid or injection in review markers');
+ return m;
+}
+
+async function oidc(aud) {
+ const endpoint=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL??'');
+ need(endpoint.protocol==='https:'&&Boolean(process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN),'GitHub OIDC unavailable');
+ endpoint.searchParams.set('audience',aud);
+ const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN},redirect:'error',signal:AbortSignal.timeout(15000)});
+ need(r.ok,'GitHub OIDC issuance failed');
+ const {value}=await r.json(); need(typeof value==='string'&&value.length<8001,'Invalid OIDC response');return value;
+}
+async function fetchRelay(method,episode,archiveSha){
+ const origin=process.env.REVIEWED_MEDIA_ORIGIN;
+ need(origin===ORIGIN,'Private reviewed intake not enabled for the agreed origin');
+ const url=origin+'/v1/media/'+episode+'/'+archiveSha;
+ const credential=await oidc(url);
+ return fetch(url,{method,headers:{Authorization:'Bearer '+credential},redirect:'error',signal:AbortSignal.timeout(90000)});
+}
+async function limitedBody(r){
+ const n=Number(r.headers.get('Content-Length'));
+ need(Number.isInteger(n)&&n>0&&n<=MAX_BYTES,'Private archive length outside bounds');
+ const out=Buffer.alloc(n);let at=0;
+ for await(const chunk of r.body){
+  need(at+chunk.byteLength<=n,'Private archive exceeds advertised size');
+  out.set(chunk,at);at+=chunk.byteLength;
+ }
+ need(at===n,'Private archive size mismatch');return out;
+}
+
+async function main(){
+ const [operation,series,episode,archiveSha,mp4Sha]=process.argv.slice(2);
+ need(idOK(series,episode)&&digestOK(archiveSha)&&digestOK(mp4Sha),'Invalid private relay claim');
+ if(operation==='delete'){
+  const q=await fetchRelay('DELETE',episode,archiveSha);
+  need(q.status===204||q.status===404,'Private archive cleanup not confirmed; expiry remains active');
+  return;
+ }
+ need(operation==='prepare','Unknown relay operation');
+ const r=await fetchRelay('GET',episode,archiveSha);
+ need(r.ok,'Private archive inaccessible ('+r.status+')');
+ const zip=await limitedBody(r);
+ need(hash(zip)===archiveSha,'Private archive hash mismatch');
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'reviewed-intake-')), archive=path.join(tmp,'archive.zip');
+ try{
+  fs.writeFileSync(archive,zip,{mode:0o600});
+  const names=execFileSync('unzip',['-Z1',archive],{encoding:'utf8',maxBuffer:1<<16}).trim().split(/\r?\n/).sort();
+  need(names.length===2&&names[0]==='final.mp4'&&names[1]==='review.json','Unexpected private archive members');
+  const json=execFileSync('unzip',['-p',archive,'review.json'],{maxBuffer:65536});
+  const media=execFileSync('unzip',['-p',archive,'final.mp4'],{maxBuffer:MAX_BYTES});
+  const m=validateReview(JSON.parse(json),{series,episode,mp4Sha,media});
+  const dir=series==='aw'?'aw-delivery':'dopa-delivery';
+  fs.mkdirSync(dir,{recursive:true,mode:0o700});
+  if(series==='aw'){
+   // sourceSha is a manifest digest in this explicitly labelled transport, not a Git revision.
+   const delivery={format:'annotated-world-delivery/v1',clipId:episode,sourceSha:hash(json),sourceKind:'owner-reviewed-intake',sha256:mp4Sha,title:m.title,description:m.description,publicationApproved:true,rightsReviewed:true,reviewer:m.review.reviewer};
+   fs.writeFileSync(path.join(dir,'delivery.json'),JSON.stringify(delivery),{mode:0o600});
+   fs.writeFileSync(path.join(dir,'annotated-short.mp4'),media,{mode:0o600});
+  }else{
+   const release={id:episode,source:{sha256:mp4Sha},sourceKind:'owner-reviewed-intake',ownerAuthorization:{publicReleaseAuthorized:true,platforms:['YouTube']},metadata:{title:m.title,description:m.description},platforms:{youtube:{expectedChannelId:CHANNEL,historicVideoId:'7u0H0AkkLD4'}}};
+   fs.writeFileSync(path.join(dir,'release.json'),JSON.stringify(release),{mode:0o600});
+   fs.writeFileSync(path.join(dir,'final.mp4'),media,{mode:0o600});
+  }
+  console.log(JSON.stringify({prepared:episode,sha256:mp4Sha,sourceKind:'owner-reviewed-intake'}));
+ }finally{fs.rmSync(tmp,{recursive:true,force:true});}
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)main().catch(e=>{console.error(String(e?.message||e).slice(0,200));process.exitCode=1});

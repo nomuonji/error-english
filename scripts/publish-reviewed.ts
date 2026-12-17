@@ -15,7 +15,7 @@ const video=fs.readFileSync(path.join(dir,'annotated-short.mp4'));
 const digest=createHash('sha256').update(video).digest('hex');
 const expected=meta.sha256;
 need(digest===expected&&meta.sha256===digest&&r.sha256===digest,'wrong actual MP4');
-need(meta.publicationApproved===true&&meta.rightsReviewed===true&&r.clipId===meta.clipId&&/^aw-[0-9]{3}-[a-z0-9-]+$/.test(r.clipId)&&/^[a-f0-9]{40}$/.test(meta.sourceSha)&&r.sourceSha===meta.sourceSha,'release gate mismatch');
+need(meta.publicationApproved===true&&meta.rightsReviewed===true&&r.clipId===meta.clipId&&/^aw-[0-9]{3}-[a-z0-9-]+$/.test(r.clipId)&&new RegExp(meta.sourceKind==='owner-reviewed-intake'?'^[a-f0-9]{64}$':'^[a-f0-9]{40}$').test(meta.sourceSha)&&r.sourceSha===meta.sourceSha&&r.sourceKind===meta.sourceKind,'release gate mismatch');
 need(/^[a-zA-Z0-9_-]{11}$/.test(r.videoId||'')&&r.channelId==='UCBy9F1fD4SQTyjTK8yfZGhA','uploaded video/channel receipt missing');
 const {YOUTUBE_CLIENT_ID:id,YOUTUBE_CLIENT_SECRET:secret,YOUTUBE_REFRESH_TOKEN:token}=process.env;
 need(id&&secret&&token,'existing YouTube OAuth absent');
