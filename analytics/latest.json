@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-16T14:08:16.740Z",
+  "collectedAt": "2026-12-17T09:30:21.599Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-16",
-    "endDate": "2026-12-13",
+    "startDate": "2026-11-17",
+    "endDate": "2026-12-14",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-16",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-17",
         "views": 2,
@@ -386,6 +373,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-14",
+        "views": 7,
+        "engagedViews": 2,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 27,
+        "averageViewPercentage": 46.47,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -425,6 +425,23 @@
         "averageViewDuration": 31,
         "averageViewPercentage": 93.94,
         "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "L3ifF2VManE",
+      "metadata": null,
+      "metrics": {
+        "video": "L3ifF2VManE",
+        "views": 8,
+        "engagedViews": 3,
+        "estimatedMinutesWatched": 2,
+        "averageViewDuration": 45,
+        "averageViewPercentage": 82.93,
+        "likes": 1,
         "comments": 0,
         "shares": 0,
         "subscribersGained": 0,
@@ -491,23 +508,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 3,
         "averageViewPercentage": 8,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "L3ifF2VManE",
-      "metadata": null,
-      "metrics": {
-        "video": "L3ifF2VManE",
-        "views": 4,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 1,
-        "averageViewDuration": 40,
-        "averageViewPercentage": 74.12,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -917,35 +917,6 @@
       }
     },
     {
-      "videoId": "hJrvB15uVj0",
-      "metadata": {
-        "videoId": "hJrvB15uVj0",
-        "publishedAt": "2026-11-16T10:21:08.871Z",
-        "requestFile": "0053-story-a-bit-of-a-stretch-20261114.request.json",
-        "title": "「ちょっと言い過ぎ」を英語でやわらかく返す【英語の使いどころ】",
-        "description": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。\n\n・That's a bit of a stretch. ＝ それはちょっと言い過ぎ／無理がある\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/stretch\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語フレーズ #英会話 #英語学習 #ドパ英語 #shorts",
-        "assetName": "story-a-bit-of-a-stretch-20261114.mp4",
-        "pattern": "story",
-        "formatId": "storyboard-v1",
-        "experimentId": "story-situation-reveal-002",
-        "scriptId": "story-a-bit-of-a-stretch-20261114",
-        "summary": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。"
-      },
-      "metrics": {
-        "video": "hJrvB15uVj0",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 8,
-        "averageViewPercentage": 16.74,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "jZDWKkGueSg",
       "metadata": null,
       "metrics": {
@@ -1026,6 +997,23 @@
       }
     },
     {
+      "videoId": "vN-ZouHPBis",
+      "metadata": null,
+      "metrics": {
+        "video": "vN-ZouHPBis",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 32,
+        "averageViewPercentage": 99.39,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "0LFc52x_snU",
       "metadata": null,
       "metrics": {
@@ -1098,6 +1086,23 @@
       "metadata": null,
       "metrics": {
         "video": "7dZbxzlwCic",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "9K5YudXmEHk",
+      "metadata": null,
+      "metrics": {
+        "video": "9K5YudXmEHk",
         "views": 1,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1202,6 +1207,23 @@
         "video": "M8Xt58YBtpI",
         "views": 1,
         "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "U-t0zsMk6xI",
+      "metadata": null,
+      "metrics": {
+        "video": "U-t0zsMk6xI",
+        "views": 1,
+        "engagedViews": 1,
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
@@ -1403,6 +1425,35 @@
       }
     },
     {
+      "videoId": "hJrvB15uVj0",
+      "metadata": {
+        "videoId": "hJrvB15uVj0",
+        "publishedAt": "2026-11-16T10:21:08.871Z",
+        "requestFile": "0053-story-a-bit-of-a-stretch-20261114.request.json",
+        "title": "「ちょっと言い過ぎ」を英語でやわらかく返す【英語の使いどころ】",
+        "description": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。\n\n・That's a bit of a stretch. ＝ それはちょっと言い過ぎ／無理がある\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/stretch\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語フレーズ #英会話 #英語学習 #ドパ英語 #shorts",
+        "assetName": "story-a-bit-of-a-stretch-20261114.mp4",
+        "pattern": "story",
+        "formatId": "storyboard-v1",
+        "experimentId": "story-situation-reveal-002",
+        "scriptId": "story-a-bit-of-a-stretch-20261114",
+        "summary": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。"
+      },
+      "metrics": {
+        "video": "hJrvB15uVj0",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 8,
+        "averageViewPercentage": 16.74,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "pKu4fJ2Mh8I",
       "metadata": null,
       "metrics": {
@@ -1497,23 +1548,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 11,
         "averageViewPercentage": 13.23,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "vN-ZouHPBis",
-      "metadata": null,
-      "metrics": {
-        "video": "vN-ZouHPBis",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 32,
-        "averageViewPercentage": 99.39,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -2538,7 +2572,7 @@
       "rows": []
     },
     {
-      "videoId": "ILnL5uxEqW8",
+      "videoId": "L3ifF2VManE",
       "metadata": null,
       "headers": [
         "elapsedVideoTimeRatio",
@@ -2548,17 +2582,8 @@
       "rows": []
     },
     {
-      "videoId": "nRTcMZU6BFk",
-      "metadata": {
-        "videoId": "nRTcMZU6BFk",
-        "publishedAt": "2026-10-20T15:26:11.545Z",
-        "requestFile": "0003-en-upgrade-livid.request.json",
-        "title": "very angry より強い「激怒」｜livid【very から卒業】",
-        "description": "・very angry → livid ＝ 激怒している\n・My boss was livid. ＝ 上司はカンカンだった\n・She was livid about the delay. ＝ 彼女は遅れに激怒していた\n・He was livid about the mistake. ＝ 彼はそのミスに激怒していた\n意味の確認: https://dictionary.cambridge.org/dictionary/english/livid\n\n— クレジット —\n写真: doktorkleinmusic / Pixabay https://pixabay.com/videos/id-232663/ (Pixabay Content License)\n写真: DtheDelinquent / Pixabay https://pixabay.com/videos/id-50311/ (Pixabay Content License)\n写真: isuruzampa / Pixabay https://pixabay.com/videos/id-268230/ (Pixabay Content License)\n写真: viarami / Pixabay https://pixabay.com/videos/id-119826/ (Pixabay Content License)\n写真: Shixart1985 / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Woman_using_laptop_and_checking_watch_while_sitting_in_living_room.jpg (CC BY 2.0)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\n\n#英語表現 #英語学習 #語彙力 #shorts",
-        "assetName": "en-upgrade-livid.mp4",
-        "pattern": "upgrade",
-        "scriptId": "en-upgrade-livid"
-      },
+      "videoId": "ILnL5uxEqW8",
+      "metadata": null,
       "headers": [
         "elapsedVideoTimeRatio",
         "audienceWatchRatio",
@@ -2753,14 +2778,14 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 113,
-          "engagedViews": 47,
+          "views": 117,
+          "engagedViews": 48,
           "estimatedMinutesWatched": 26
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
-          "views": 11,
-          "engagedViews": 7,
+          "views": 12,
+          "engagedViews": 8,
           "estimatedMinutesWatched": 3
         },
         {
@@ -2782,16 +2807,22 @@
           "estimatedMinutesWatched": 0
         },
         {
-          "insightTrafficSourceType": "YT_OTHER_PAGE",
-          "views": 4,
-          "engagedViews": 3,
-          "estimatedMinutesWatched": 1
-        },
-        {
           "insightTrafficSourceType": "NO_LINK_OTHER",
           "views": 3,
           "engagedViews": 3,
           "estimatedMinutesWatched": 2
+        },
+        {
+          "insightTrafficSourceType": "YT_OTHER_PAGE",
+          "views": 3,
+          "engagedViews": 2,
+          "estimatedMinutesWatched": 0
+        },
+        {
+          "insightTrafficSourceType": "NOTIFICATION",
+          "views": 2,
+          "engagedViews": 1,
+          "estimatedMinutesWatched": 0
         }
       ]
     },
@@ -2805,8 +2836,8 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 144,
-          "engagedViews": 67,
+          "views": 150,
+          "engagedViews": 69,
           "averageViewDuration": 28
         },
         {
@@ -2908,6 +2939,44 @@
         ]
       },
       {
+        "videoId": "L3ifF2VManE",
+        "publishedAt": null,
+        "clipId": null,
+        "pattern": null,
+        "headers": [
+          "insightTrafficSourceType",
+          "views",
+          "engagedViews"
+        ],
+        "rows": [
+          {
+            "insightTrafficSourceType": "NO_LINK_OTHER",
+            "views": 0,
+            "engagedViews": 0
+          },
+          {
+            "insightTrafficSourceType": "YT_CHANNEL",
+            "views": 1,
+            "engagedViews": 1
+          },
+          {
+            "insightTrafficSourceType": "YT_SEARCH",
+            "views": 1,
+            "engagedViews": 0
+          },
+          {
+            "insightTrafficSourceType": "NOTIFICATION",
+            "views": 2,
+            "engagedViews": 1
+          },
+          {
+            "insightTrafficSourceType": "SHORTS",
+            "views": 4,
+            "engagedViews": 1
+          }
+        ]
+      },
+      {
         "videoId": "ILnL5uxEqW8",
         "publishedAt": null,
         "clipId": null,
@@ -2926,24 +2995,6 @@
           {
             "insightTrafficSourceType": "YT_OTHER_PAGE",
             "views": 2,
-            "engagedViews": 2
-          }
-        ]
-      },
-      {
-        "videoId": "nRTcMZU6BFk",
-        "publishedAt": "2026-10-20T15:26:11.545Z",
-        "clipId": null,
-        "pattern": "upgrade",
-        "headers": [
-          "insightTrafficSourceType",
-          "views",
-          "engagedViews"
-        ],
-        "rows": [
-          {
-            "insightTrafficSourceType": "YT_SEARCH",
-            "views": 5,
             "engagedViews": 2
           }
         ]
@@ -3104,7 +3155,7 @@
           },
           {
             "insightTrafficSourceType": "SHORTS",
-            "views": 1,
+            "views": 0,
             "engagedViews": 0
           }
         ]
@@ -3153,7 +3204,7 @@
           "duration": "PT1M37S",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "31"
+          "viewCount": "32"
         },
         {
           "videoId": "9KX0_s11XSU",
@@ -3166,6 +3217,16 @@
           "viewCount": "29"
         },
         {
+          "videoId": "L3ifF2VManE",
+          "privacyStatus": "public",
+          "uploadStatus": "processed",
+          "madeForKids": false,
+          "duration": "PT55S",
+          "definition": "hd",
+          "regionRestriction": null,
+          "viewCount": "8"
+        },
+        {
           "videoId": "ILnL5uxEqW8",
           "privacyStatus": "public",
           "uploadStatus": "processed",
@@ -3174,16 +3235,6 @@
           "definition": "hd",
           "regionRestriction": null,
           "viewCount": "8"
-        },
-        {
-          "videoId": "nRTcMZU6BFk",
-          "privacyStatus": "public",
-          "uploadStatus": "processed",
-          "madeForKids": false,
-          "duration": "PT41S",
-          "definition": "hd",
-          "regionRestriction": null,
-          "viewCount": "6"
         },
         {
           "videoId": "7u0H0AkkLD4",
