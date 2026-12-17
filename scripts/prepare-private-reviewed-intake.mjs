@@ -30,12 +30,34 @@ async function oidc(aud) {
  need(r.ok,'GitHub OIDC issuance failed');
  const {value}=await r.json(); need(typeof value==='string'&&value.length<8001,'Invalid OIDC response');return value;
 }
+// Print only boolean matches after a denial, never the JWT, headers, or raw claims.
+function denialDiagnostics(token,url,episode) {
+ const series=episode.startsWith('aw-')?'aw':'dopa';
+ const workflow=series==='aw'?'annotated-world-delivery.yml':'dopa-reviewed-release.yml';
+ const repo='nomuonji/error-english', owner='63096515', expectedRepo='1106372219';
+ const ref='refs/heads/main', issuer='https://token.actions.githubusercontent.com';
+ try {
+  const [header,payload]=token.split('.'), h=JSON.parse(Buffer.from(header,'base64url')), c=JSON.parse(Buffer.from(payload,'base64url')), now=Math.floor(Date.now()/1000);
+  console.log('OIDC deny token-field matches (not authorization): '+JSON.stringify({
+   header:h.alg==='RS256'&&/^[-_.A-Za-z0-9]{1,160}$/.test(h.kid), issuer:c.iss===issuer,audience:c.aud===url, repository:c.repository===repo,
+   repositoryId:c.repository_id===expectedRepo, repositoryIdNumeric:c.repository_id===Number(expectedRepo),
+   ownerId:c.repository_owner_id===owner, ownerIdNumeric:c.repository_owner_id===Number(owner),
+   actor:c.actor==='nomuonji',actorId:c.actor_id===owner,actorIdNumeric:c.actor_id===Number(owner),
+   event:c.event_name==='issue_comment',ref:c.ref===ref,workflow:c.workflow_ref===repo+'/.github/workflows/'+workflow+'@'+ref,
+   subjectLegacy:c.sub==='repo:'+repo+':ref:'+ref, subjectImmutable:c.sub==='repo:nomuonji@63096515/error-english@1106372219:ref:'+ref,
+   runIdString:typeof c.run_id==='string'&&/^[0-9]+$/.test(c.run_id),runIdNumber:Number.isSafeInteger(c.run_id),
+   clock:[c.iat,c.nbf,c.exp].every(Number.isInteger)&&c.iat<=now+20&&c.nbf<=now+20&&c.exp>now&&c.exp-c.iat<=600
+  }));
+ } catch { console.log('OIDC deny token-field matches: unavailable'); }
+}
 async function fetchRelay(method,episode,archiveSha){
  const origin=process.env.REVIEWED_MEDIA_ORIGIN;
  need(origin===ORIGIN,'Private reviewed intake not enabled for the agreed origin');
  const url=origin+'/v1/media/'+episode+'/'+archiveSha;
  const credential=await oidc(url);
- return fetch(url,{method,headers:{Authorization:'Bearer '+credential},redirect:'error',signal:AbortSignal.timeout(90000)});
+ const response=await fetch(url,{method,headers:{Authorization:'Bearer '+credential},redirect:'error',signal:AbortSignal.timeout(90000)});
+ if(response.status===403)denialDiagnostics(credential,url,episode);
+ return response;
 }
 async function limitedBody(r){
  const n=Number(r.headers.get('Content-Length'));
