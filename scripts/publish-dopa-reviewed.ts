@@ -1,9 +1,12 @@
 // Explicit owner-reviewed Dopa release. Independent platform verification, exact media, no legacy queue.
 import {google} from 'googleapis';
+import { scheduleReviewed, scheduleTime, assertImmediateUnscheduled, publishReviewedNow, findReviewedUpload, conflictingUploadIntent } from './youtube-native-schedule.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {token} from './instagram-reels';
+const schedule=process.env.NATIVE_PUBLISH_AT;
+if(schedule) scheduleTime(schedule);
 const dir='dopa-delivery', file=dir+'/final.mp4';
 const m=JSON.parse(fs.readFileSync(dir+'/release.json','utf8'));
 const id=process.argv[2],sha=createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -11,7 +14,7 @@ const need=(v:unknown,s:string)=>{if(!v)throw Error(s)};
 need(m.id===id&&m.source.sha256===sha&&m.ownerAuthorization.publicReleaseAuthorized===true,'release identity mismatch');
 const marker='DOPA-EPISODE:'+id, digestMarker='DOPA-SHA256:'+sha;
 const caption=m.metadata.description+'\n\n'+marker+'\n'+digestMarker;
-const receipt:any={episode:id,sha256:sha,runId:process.env.GITHUB_RUN_ID,youtube:{status:'not_started'},instagram:{status:'not_started'}};
+const receipt:any={episode:id,sha256:sha,runId:process.env.GITHUB_RUN_ID,youtube:{status:'not_started'},instagram:{status:schedule?'not_requested':'not_started'}};
 const save=()=>fs.writeFileSync(dir+'/receipts.json',JSON.stringify(receipt,null,2));
 const comment=(body:string)=>execFileSync('gh',['issue','comment','31','--body',body],{stdio:'pipe'});
 const checkpoint=(platform:string,state:string,extra:any={})=>{
@@ -29,42 +32,50 @@ async function youtube(){
  auth.setCredentials({refresh_token:YOUTUBE_REFRESH_TOKEN});
  const yt=google.youtube({version:'v3',auth});
  const mine=await yt.channels.list({part:['snippet','contentDetails'],mine:true});
- const ch=mine.data.items?.[0];need(mine.data.items?.length===1&&ch?.id===m.platforms.youtube.expectedChannelId,'wrong OAuth channel');
+ const ch=mine.data.items?.[0];need(mine.data.items?.length===1&&ch?.id==='UCBy9F1fD4SQTyjTK8yfZGhA'&&ch.id===m.platforms.youtube.expectedChannelId,'wrong OAuth channel');
  const historical=await yt.videos.list({part:['snippet'],id:[m.platforms.youtube.historicVideoId]});
  need(historical.data.items?.[0]?.snippet?.channelId===ch!.id,'historic Dopa channel identity mismatch');
  const playlist=ch!.contentDetails?.relatedPlaylists?.uploads;need(playlist,'missing uploads playlist');
- let next:string|undefined, found:any=null;
- do{
-  const page=await yt.playlistItems.list({part:['contentDetails'],playlistId:playlist!,maxResults:50,pageToken:next});
-  const ids=(page.data.items||[]).map(x=>x.contentDetails?.videoId).filter((x):x is string=>!!x);
-  if(ids.length){
-   const v=await yt.videos.list({part:['snippet','status'],id:ids});
-   const matches=v.data.items?.filter(x=>x.snippet?.description?.split('\n').includes(marker))||[];
-   if(matches.length){need(matches.length===1&&!found,'duplicate episode markers');found=matches[0];}
-  }
-  next=page.data.nextPageToken||undefined;
- }while(next);
+ const found=await findReviewedUpload({series:'dopa',episode:id,sha,channelId:ch!.id,
+  listIds:async(pageToken)=>{
+   const page=await yt.playlistItems.list({part:['contentDetails'],playlistId:playlist!,maxResults:50,pageToken});
+   return {ids:page.data.items?.map(i=>i.contentDetails?.videoId)||[],next:page.data.nextPageToken};
+  },
+  readVideos:async(id)=>(await yt.videos.list({part:['snippet','status'],id})).data.items
+ });
  let videoId:string;
  if(found){
-  need(found.snippet?.description?.includes(digestMarker),'existing episode digest mismatch');videoId=found.id;
+  need(found.snippet?.description?.split('\n').includes(digestMarker),'existing episode digest mismatch');videoId=found.id;
  }else{
-  need(!attempted('youtube'),'prior upload attempt uncertain; inspect Studio, no duplicate upload');
+  need(!attempted('youtube')&&!conflictingUploadIntent(pages.flat(),{episode:id,sha}),'prior upload attempt uncertain; inspect Studio, no duplicate upload');
+  if(schedule) scheduleTime(schedule);
   checkpoint('youtube','insert_intent',{channelId:ch!.id});
-  const res=await yt.videos.insert({part:['snippet','status'],requestBody:{snippet:{title:m.metadata.title,description:caption,categoryId:'27',tags:['ドパ英語','英語学習','英会話','英語クイズ'],defaultLanguage:'ja',defaultAudioLanguage:'ja'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}},media:{body:fs.createReadStream(file)}});
+  const res=await yt.videos.insert({part:['snippet','status'],requestBody:{snippet:{title:m.metadata.title,description:caption,categoryId:'27',tags:['ドパ英語','英語学習','英会話','英語クイズ'],defaultLanguage:'ja',defaultAudioLanguage:'ja'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}},media:{body:fs.createReadStream(file)}},{retry:false});
   need(res.data.id,'no video ID; do not retry blindly');videoId=res.data.id!;
   checkpoint('youtube','private_upload_response',{videoId,channelId:ch!.id});
  }
  const read=async()=>{
   const r=await yt.videos.list({part:['snippet','status','processingDetails'],id:[videoId]});
-  const v=r.data.items?.[0];need(v?.snippet?.channelId===ch!.id&&v?.snippet?.description?.includes(marker)&&v?.snippet?.description?.includes(digestMarker),'YouTube readback identity mismatch');
+  const v=r.data.items?.[0];need(v?.snippet?.channelId===ch!.id&&v?.snippet?.description?.split('\n').includes(marker)&&v?.snippet?.description?.split('\n').includes(digestMarker),'YouTube readback identity mismatch');
   need(v?.status?.uploadStatus!=='failed'&&v?.processingDetails?.processingStatus!=='failed','YouTube processing failed');return v!;
  };
  let v=await read();
+ if(schedule){
+  for(let i=0;i<12&&v.processingDetails?.processingStatus==='processing';i++){await sleep(10000);v=await read()}
+  const publishAt=await scheduleReviewed({raw:schedule,read,expectedId:videoId,write:(status,etag)=>yt.videos.update({
+   part:['status'],requestBody:{id:videoId,status}
+  },{retry:false,timeout:30_000,headers:{'If-Match':etag}})});
+  checkpoint('youtube','scheduled_verified',{videoId,channelId:ch!.id,publishAt});return;
+ }
+ assertImmediateUnscheduled(v);
  if(v.status?.privacyStatus!=='public'){
   need(v.status?.privacyStatus==='private','unexpected privacy');
   for(let i=0;i<12&&v.processingDetails?.processingStatus==='processing';i++){await sleep(10000);v=await read()}
+  assertImmediateUnscheduled(v);
   need(v.processingDetails?.processingStatus!=='processing','still processing; retain exact private ID');
-  await yt.videos.update({part:['status'],requestBody:{id:videoId,status:{privacyStatus:'public',selfDeclaredMadeForKids:false}}});
+  await publishReviewedNow({read,expectedId:videoId,write:(status,etag)=>yt.videos.update({
+   part:['status'],requestBody:{id:videoId,status}
+  },{retry:false,timeout:30_000,headers:{'If-Match':etag}})});
   for(let i=0;i<18;i++){v=await read();if(v.status?.privacyStatus==='public')break;await sleep(10000)}
  }
  need(v.status?.privacyStatus==='public','public readback not confirmed');
@@ -125,6 +136,11 @@ async function instagram(){
 }
 async function main(){
  save();
+ if(schedule){
+  await youtube();
+  need(receipt.youtube.status==='scheduled_verified','schedule readback missing');
+  console.log(JSON.stringify(receipt));return; // never call Instagram for a YouTube schedule
+ }
  for(const [platform,fn] of [['youtube',youtube],['instagram',instagram]] as const){
   try{await fn()}catch(e:any){
    receipt[platform]={...receipt[platform],error:String(e?.message||e).slice(0,300)};save();

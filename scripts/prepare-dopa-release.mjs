@@ -10,7 +10,11 @@ const rev=api('repos/'+repo+'/commits/main').sha;
 const file=api('repos/'+repo+'/contents/editor/releases/'+id+'.json?ref='+rev);
 const m=JSON.parse(Buffer.from(file.content,'base64').toString());
 need(m.id===id&&m.series==='dopa-english'&&m.stage==='owner-approved-for-publication','invalid reviewed release ledger');
-need(m.ownerAuthorization?.publicReleaseAuthorized===true&&m.ownerAuthorization.scope.includes(id)&&m.ownerAuthorization.quote.includes('投稿')&&JSON.stringify(m.ownerAuthorization.platforms)===JSON.stringify(['YouTube','Instagram']),'no exact owner approval');
+const platforms = m.ownerAuthorization?.platforms;
+const allowedPlatforms = process.env.NATIVE_PUBLISH_AT
+  ? Array.isArray(platforms) && ['["YouTube"]','["YouTube","Instagram"]'].includes(JSON.stringify(platforms))
+  : JSON.stringify(platforms)===JSON.stringify(['YouTube','Instagram']);
+need(m.ownerAuthorization?.publicReleaseAuthorized===true&&m.ownerAuthorization.scope.includes(id)&&m.ownerAuthorization.quote.includes('投稿')&&allowedPlatforms,'no exact owner approval');
 need(m.rights?.originalExamples===true&&m.rights?.originalCast===true&&m.rights.tts&&m.rights.music&&m.rights.otherAssets&&m.validation?.ownerRating,'rights/editorial evidence absent');
 need(m.platforms.youtube.expectedChannelId==='UCBy9F1fD4SQTyjTK8yfZGhA'&&m.platforms.youtube.historicVideoId==='7u0H0AkkLD4','wrong channel identity');
 const s=m.source;
