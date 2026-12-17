@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {handle} from './worker.mjs';
+import {handle,verifyOidc,targetFor} from './worker.mjs';
 const enc=new TextEncoder(), b64=(b)=>Buffer.from(b).toString('base64url');
 const {privateKey, publicKey}=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
 const publicJwk=await crypto.subtle.exportKey('jwk',publicKey);
@@ -47,4 +47,19 @@ test('signed JWT with wrong audience, actor, repo, branch, event, workflow or ex
  const [h,p,s]=(await jwt()).split('.'); const bad=(s[0]==='A'?'B':'A')+s.slice(1);
  assert.equal((await handle(req('GET',[h,p,bad].join('.')),c,deps)).status,403);
  c.ENABLED='false';assert.equal((await handle(req('GET',await jwt()),c,deps)).status,404);
+});
+
+test('offline issuer outage uses reviewed current snapshot; authoritative unknown key, non-outage or expiration fail closed',async()=>{
+ const target=targetFor(new URL(url).pathname), t=await jwt();
+ const fallback={expiresAt:now+60,keys:[{...publicJwk,kid:'foo'}]};
+ const outage=async()=>{throw new TypeError('issuer inaccessible')};
+ assert.equal(await verifyOidc(t,target,origin,outage,now,fallback),true);
+ assert.equal(await verifyOidc(t,target,origin,async()=>new Response(null,{status:503}),now,fallback),true);
+ assert.equal(await verifyOidc(t,target,origin,async()=>Response.json({keys:[]}),now,fallback),false);
+ assert.equal(await verifyOidc(t,target,origin,async()=>new Response(null,{status:403}),now,fallback),false);
+ assert.equal(await verifyOidc(t,target,origin,async()=>new Response('garbled'),now,fallback),false);
+ assert.equal(await verifyOidc(t,target,origin,outage,now,{...fallback,expiresAt:now}),false);
+ assert.equal(await verifyOidc(t,target,origin,outage,now,{...fallback,keys:[]}),false);
+ const [h,p,s]=t.split('.'); const wrong=(s[0]==='A'?'B':'A')+s.slice(1);
+ assert.equal(await verifyOidc([h,p,wrong].join('.'),target,origin,outage,now,fallback),false);
 });
