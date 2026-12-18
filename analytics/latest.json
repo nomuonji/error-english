@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-17T09:30:21.599Z",
+  "collectedAt": "2026-12-18T09:21:10.690Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-17",
-    "endDate": "2026-12-14",
+    "startDate": "2026-11-18",
+    "endDate": "2026-12-15",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-17",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 8,
-        "averageViewPercentage": 16.74,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-18",
         "views": 3,
@@ -386,6 +373,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-15",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -402,7 +402,7 @@
       },
       "metrics": {
         "video": "hYPNkPfJbOQ",
-        "views": 26,
+        "views": 27,
         "engagedViews": 12,
         "estimatedMinutesWatched": 6,
         "averageViewDuration": 33,
@@ -477,7 +477,7 @@
       "metadata": null,
       "metrics": {
         "video": "ILnL5uxEqW8",
-        "views": 6,
+        "views": 5,
         "engagedViews": 5,
         "estimatedMinutesWatched": 1,
         "averageViewDuration": 20,
@@ -1425,35 +1425,6 @@
       }
     },
     {
-      "videoId": "hJrvB15uVj0",
-      "metadata": {
-        "videoId": "hJrvB15uVj0",
-        "publishedAt": "2026-11-16T10:21:08.871Z",
-        "requestFile": "0053-story-a-bit-of-a-stretch-20261114.request.json",
-        "title": "「ちょっと言い過ぎ」を英語でやわらかく返す【英語の使いどころ】",
-        "description": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。\n\n・That's a bit of a stretch. ＝ それはちょっと言い過ぎ／無理がある\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/stretch\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語フレーズ #英会話 #英語学習 #ドパ英語 #shorts",
-        "assetName": "story-a-bit-of-a-stretch-20261114.mp4",
-        "pattern": "story",
-        "formatId": "storyboard-v1",
-        "experimentId": "story-situation-reveal-002",
-        "scriptId": "story-a-bit-of-a-stretch-20261114",
-        "summary": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。"
-      },
-      "metrics": {
-        "video": "hJrvB15uVj0",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 8,
-        "averageViewPercentage": 16.74,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "pKu4fJ2Mh8I",
       "metadata": null,
       "metrics": {
@@ -1624,34 +1595,6 @@
       }
     },
     {
-      "videoId": "5DP1tXjunuQ",
-      "metadata": {
-        "videoId": "5DP1tXjunuQ",
-        "publishedAt": "2026-11-14T09:34:34.579Z",
-        "requestFile": "0049-quiz-gen-20261112-012.request.json",
-        "title": "英語クイズ3問、何問わかる？ aplomb・I can't be bothered・drained【英語クイズ】",
-        "description": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。\n\nQ1\n・aplomb（名詞）＝ 落ち着きと自信\n・She handled the crisis with aplomb. ＝ 彼女は危機を落ち着いて対処した\n・aplomb ＝ 落ち着きと自信\nQ2\n・I can't be bothered. ＝ やる気が起きない\n・I can't be bothered to cook tonight. ＝ 今夜は料理する気が起きない\n・I can't be bothered to cook tonight. ＝ 今夜は料理する気が起きない\nQ3\n・very tired → drained ＝ へとへとで\n・I felt drained after the meeting. ＝ 会議の後はへとへとだった\n・I felt drained after the meeting. ＝ 会議の後はへとへとだった\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語クイズ #英単語 #英語学習 #ドパ英語 #shorts",
-        "assetName": "quiz-gen-20261112-012.mp4",
-        "pattern": "quiz",
-        "formatId": "quiz-v1",
-        "scriptId": "quiz-gen-20261112-012",
-        "summary": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "5DP1tXjunuQ",
-        "views": 0,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "7u0H0AkkLD4",
       "metadata": {
         "videoId": "7u0H0AkkLD4",
@@ -1681,10 +1624,22 @@
       }
     },
     {
-      "videoId": "hfbZHefPzxA",
-      "metadata": null,
+      "videoId": "hJrvB15uVj0",
+      "metadata": {
+        "videoId": "hJrvB15uVj0",
+        "publishedAt": "2026-11-16T10:21:08.871Z",
+        "requestFile": "0053-story-a-bit-of-a-stretch-20261114.request.json",
+        "title": "「ちょっと言い過ぎ」を英語でやわらかく返す【英語の使いどころ】",
+        "description": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。\n\n・That's a bit of a stretch. ＝ それはちょっと言い過ぎ／無理がある\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/stretch\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語フレーズ #英会話 #英語学習 #ドパ英語 #shorts",
+        "assetName": "story-a-bit-of-a-stretch-20261114.mp4",
+        "pattern": "story",
+        "formatId": "storyboard-v1",
+        "experimentId": "story-situation-reveal-002",
+        "scriptId": "story-a-bit-of-a-stretch-20261114",
+        "summary": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。"
+      },
       "metrics": {
-        "video": "hfbZHefPzxA",
+        "video": "hJrvB15uVj0",
         "views": 0,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1698,21 +1653,10 @@
       }
     },
     {
-      "videoId": "uyupjtkkwqg",
-      "metadata": {
-        "videoId": "uyupjtkkwqg",
-        "publishedAt": "2026-11-15T10:01:14.203Z",
-        "requestFile": "0051-quiz-gen-20261113-013.request.json",
-        "title": "英語クイズ3問、何問わかる？ snide・I have a lot on my plate・spooked【英語クイズ】",
-        "description": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。\n\nQ1\n・snide（形容詞）＝ 嫌味な\n・He made a *snide* remark about my car. ＝ 私の車について嫌味を言った\n・That was a snide remark. ＝ それは嫌味な一言だった\nQ2\n・I have a lot on my plate. ＝ やることが山ほどある\n・She has *a lot on her plate* right now. ＝ 彼女は今、やることが山ほどある\n・I have a lot on my plate this week. ＝ 今週はやることが山ほどある\nQ3\n・scared → spooked ＝ 怖気づいた\n・I got *spooked* by a sudden noise. ＝ 突然の物音にびっくりした\n・I got spooked by a sudden noise. ＝ 突然の物音に怖気づいた\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語クイズ #英単語 #英語学習 #ドパ英語 #shorts",
-        "assetName": "quiz-gen-20261113-013.mp4",
-        "pattern": "quiz",
-        "formatId": "quiz-v1",
-        "scriptId": "quiz-gen-20261113-013",
-        "summary": "英検1級〜それ以上の英語を3問。カードがめくれる前に答えてみてください。"
-      },
+      "videoId": "hfbZHefPzxA",
+      "metadata": null,
       "metrics": {
-        "video": "uyupjtkkwqg",
+        "video": "hfbZHefPzxA",
         "views": 0,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -2016,6 +1960,19 @@
           "estimatedMinutesWatched": 0,
           "averageViewDuration": 46,
           "averageViewPercentage": 48.04,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "subscribersGained": 0,
+          "subscribersLost": 0
+        },
+        {
+          "day": "2026-12-15",
+          "views": 1,
+          "engagedViews": 0,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
           "likes": 0,
           "comments": 0,
           "shares": 0,
@@ -2784,8 +2741,8 @@
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
-          "views": 12,
-          "engagedViews": 8,
+          "views": 11,
+          "engagedViews": 7,
           "estimatedMinutesWatched": 3
         },
         {
@@ -2836,9 +2793,9 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 150,
-          "engagedViews": 69,
-          "averageViewDuration": 28
+          "views": 149,
+          "engagedViews": 68,
+          "averageViewDuration": 29
         },
         {
           "creatorContentType": "videoOnDemand",
@@ -2910,7 +2867,7 @@
           },
           {
             "insightTrafficSourceType": "YT_SEARCH",
-            "views": 19,
+            "views": 20,
             "engagedViews": 8
           },
           {
@@ -2989,7 +2946,7 @@
         "rows": [
           {
             "insightTrafficSourceType": "YT_SEARCH",
-            "views": 4,
+            "views": 3,
             "engagedViews": 3
           },
           {
@@ -3150,11 +3107,6 @@
         "rows": [
           {
             "insightTrafficSourceType": "YT_CHANNEL",
-            "views": 1,
-            "engagedViews": 1
-          },
-          {
-            "insightTrafficSourceType": "SHORTS",
             "views": 0,
             "engagedViews": 0
           }
@@ -3175,11 +3127,6 @@
             "insightTrafficSourceType": "YT_CHANNEL",
             "views": 1,
             "engagedViews": 1
-          },
-          {
-            "insightTrafficSourceType": "SHORTS",
-            "views": 0,
-            "engagedViews": 0
           }
         ]
       }
