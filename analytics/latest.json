@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-19T09:00:12.976Z",
+  "collectedAt": "2026-12-20T09:11:46.532Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-19",
-    "endDate": "2026-12-16",
+    "startDate": "2026-11-20",
+    "endDate": "2026-12-17",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-19",
-        "views": 5,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 28,
-        "averageViewPercentage": 61.07,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-20",
         "views": 11,
@@ -386,6 +373,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-17",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 39,
+        "averageViewPercentage": 99.22,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -703,32 +703,6 @@
       }
     },
     {
-      "videoId": "HbW4ZUbFSrw",
-      "metadata": {
-        "videoId": "HbW4ZUbFSrw",
-        "publishedAt": "2026-10-20T11:51:46.088Z",
-        "requestFile": "0002-en-word-kerfuffle.request.json",
-        "title": "kerfuffle の意味わかる？｜ネイティブがよく使う「ゴタゴタ」【ちょっと難しい英単語】",
-        "description": "・kerfuffle（名詞）＝ ちょっとした騒ぎ・ゴタゴタ\n・What's all the kerfuffle about? ＝ 何をそんなに騒いでるの？\n・There was a bit of a kerfuffle at the airport. ＝ 空港でちょっとした騒ぎがあった\n・The new rule caused a huge kerfuffle online. ＝ 新しいルールがネットで大騒ぎになった\n・Sorry about the kerfuffle earlier. ＝ さっきはバタバタしてごめん\n意味の確認: https://dictionary.cambridge.org/dictionary/english/kerfuffle\n\n— クレジット —\n写真: DtheDelinquent / Pixabay https://pixabay.com/videos/id-50312/ (Pixabay Content License)\n写真: Dick Thomas Johnson / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Umeda_Station_Osaka_metro_platform_rush_hour_queues_2022-04-25.jpg (CC BY 2.0)\n写真: Shixart1985 / Wikimedia Commons https://commons.wikimedia.org/wiki/File:Woman_sits_at_desk_working_on_laptop_in_home_office.jpg (CC BY 2.0)\n写真: Expatsiam / Pixabay https://pixabay.com/videos/id-30872/ (Pixabay Content License)\n写真: Amorn_mimi / Pixabay https://pixabay.com/videos/id-183448/ (Pixabay Content License)\n写真: sensorycznyTata / Pixabay https://pixabay.com/videos/id-32246/ (Pixabay Content License)\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音声: VOICEVOX:青山龍星\n音楽: Tsorthan Grove (CC0-1.0)\n\n#英単語 #英語学習 #語彙力 #shorts",
-        "assetName": "en-word-kerfuffle.mp4",
-        "pattern": "word",
-        "scriptId": "en-word-kerfuffle"
-      },
-      "metrics": {
-        "video": "HbW4ZUbFSrw",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 53,
-        "averageViewPercentage": 112.77,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "NPvCLvfsGpw",
       "metadata": null,
       "metrics": {
@@ -872,34 +846,6 @@
       }
     },
     {
-      "videoId": "YjEycxp7F1Y",
-      "metadata": {
-        "videoId": "YjEycxp7F1Y",
-        "publishedAt": "2026-11-14T16:58:22.083Z",
-        "requestFile": "0050-beat-gen-20261112-016.request.json",
-        "title": "英検1級の単語、何個わかる？ budge / chide / curt ほか【音ハメ英単語 #16】",
-        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・budge /bʌdʒ/（動）＝ 少し動く\n  The door won't budge at all.（ドアはびくともしない。）\n・chide /tʃaɪd/（動）＝ たしなめる\n  She chided him for being late again.（彼女は彼がまた遅刻したのでたしなめた。）\n・curt /kɝːt/（形）＝ そっけない\n  His curt reply ended the chat.（彼のそっけない返事で会話が終わった。）\n・fickle /ˈfɪkəl/（形）＝ 気まぐれな\n  Fans can be fickle about new bands.（ファンは新しいバンドに対して気まぐれな態度をとりがちだ。）\n・gripe /ɡraɪp/（名）＝ 不満\n  He always has a gripe about the boss.（彼はいつも上司への不満を言う。）\n・ploy /plɔɪ/（名）＝ 策略\n  The discount was a ploy to attract buyers.（その割引は客を引く策略だった。）\n・aptly /ˈæptli/（副）＝ 適切に\n  She aptly named the cat Mischief.（彼女は猫をミスチーフと適切に名付けた。）\n・deftly /ˈdeftli/（副）＝ 巧みに\n  He deftly changed the subject.（彼は巧みに話題を変えた。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
-        "assetName": "beat-gen-20261112-016.mp4",
-        "pattern": "beat",
-        "formatId": "beat-v1",
-        "scriptId": "beat-gen-20261112-016",
-        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
-      },
-      "metrics": {
-        "video": "YjEycxp7F1Y",
-        "views": 2,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 4,
-        "averageViewPercentage": 9.37,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "YqQuxey6M4E",
       "metadata": null,
       "metrics": {
@@ -985,27 +931,15 @@
       }
     },
     {
-      "videoId": "maaIWzE6VDI",
-      "metadata": {
-        "videoId": "maaIWzE6VDI",
-        "publishedAt": "2026-11-18T10:48:15.926Z",
-        "requestFile": "0055-story-let-me-sleep-on-it-20261117.request.json",
-        "title": "「一晩考えさせて」英語で言える？",
-        "description": "その場で決めたくないときに、断らずに返事を保留する一言。\n\n・Let me sleep on it. ＝ 一晩考えさせて\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/sleep-on\n意味の確認: https://dictionary.cambridge.org/dictionary/english/get-back-to\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語フレーズ #英会話 #英語学習 #ドパ英語 #shorts",
-        "assetName": "story-let-me-sleep-on-it-20261117.mp4",
-        "pattern": "story",
-        "formatId": "storyboard-v1",
-        "experimentId": "shorts-recovery-002-a",
-        "scriptId": "story-let-me-sleep-on-it-20261117",
-        "summary": "その場で決めたくないときに、断らずに返事を保留する一言。"
-      },
+      "videoId": "r5Wk6H5zctM",
+      "metadata": null,
       "metrics": {
-        "video": "maaIWzE6VDI",
+        "video": "r5Wk6H5zctM",
         "views": 2,
-        "engagedViews": 0,
+        "engagedViews": 1,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 39,
+        "averageViewPercentage": 99.22,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1052,23 +986,6 @@
       "metadata": null,
       "metrics": {
         "video": "3S8s6qZ6TIc",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "4GHRSPUjzY8",
-      "metadata": null,
-      "metrics": {
-        "video": "4GHRSPUjzY8",
         "views": 1,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1337,6 +1254,34 @@
       }
     },
     {
+      "videoId": "YjEycxp7F1Y",
+      "metadata": {
+        "videoId": "YjEycxp7F1Y",
+        "publishedAt": "2026-11-14T16:58:22.083Z",
+        "requestFile": "0050-beat-gen-20261112-016.request.json",
+        "title": "英検1級の単語、何個わかる？ budge / chide / curt ほか【音ハメ英単語 #16】",
+        "description": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。\n\n・budge /bʌdʒ/（動）＝ 少し動く\n  The door won't budge at all.（ドアはびくともしない。）\n・chide /tʃaɪd/（動）＝ たしなめる\n  She chided him for being late again.（彼女は彼がまた遅刻したのでたしなめた。）\n・curt /kɝːt/（形）＝ そっけない\n  His curt reply ended the chat.（彼のそっけない返事で会話が終わった。）\n・fickle /ˈfɪkəl/（形）＝ 気まぐれな\n  Fans can be fickle about new bands.（ファンは新しいバンドに対して気まぐれな態度をとりがちだ。）\n・gripe /ɡraɪp/（名）＝ 不満\n  He always has a gripe about the boss.（彼はいつも上司への不満を言う。）\n・ploy /plɔɪ/（名）＝ 策略\n  The discount was a ploy to attract buyers.（その割引は客を引く策略だった。）\n・aptly /ˈæptli/（副）＝ 適切に\n  She aptly named the cat Mischief.（彼女は猫をミスチーフと適切に名付けた。）\n・deftly /ˈdeftli/（副）＝ 巧みに\n  He deftly changed the subject.（彼は巧みに話題を変えた。）\n\n意味の確認: https://dictionary.cambridge.org/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英単語 #英検1級 #語彙力 #ドパ英語 #shorts",
+        "assetName": "beat-gen-20261112-016.mp4",
+        "pattern": "beat",
+        "formatId": "beat-v1",
+        "scriptId": "beat-gen-20261112-016",
+        "summary": "英検1級レベル（CEFR C1〜C2）の単語8個を、ビートに合わせて一気に確認。意味が出る前に答えてみてください。"
+      },
+      "metrics": {
+        "video": "YjEycxp7F1Y",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "c2kv4u3Pneo",
       "metadata": {
         "videoId": "c2kv4u3Pneo",
@@ -1400,6 +1345,35 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 5,
         "averageViewPercentage": 17.55,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "maaIWzE6VDI",
+      "metadata": {
+        "videoId": "maaIWzE6VDI",
+        "publishedAt": "2026-11-18T10:48:15.926Z",
+        "requestFile": "0055-story-let-me-sleep-on-it-20261117.request.json",
+        "title": "「一晩考えさせて」英語で言える？",
+        "description": "その場で決めたくないときに、断らずに返事を保留する一言。\n\n・Let me sleep on it. ＝ 一晩考えさせて\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/sleep-on\n意味の確認: https://dictionary.cambridge.org/dictionary/english/get-back-to\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語フレーズ #英会話 #英語学習 #ドパ英語 #shorts",
+        "assetName": "story-let-me-sleep-on-it-20261117.mp4",
+        "pattern": "story",
+        "formatId": "storyboard-v1",
+        "experimentId": "shorts-recovery-002-a",
+        "scriptId": "story-let-me-sleep-on-it-20261117",
+        "summary": "その場で決めたくないときに、断らずに返事を保留する一言。"
+      },
+      "metrics": {
+        "video": "maaIWzE6VDI",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -2747,7 +2721,7 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 124,
+          "views": 122,
           "engagedViews": 48,
           "estimatedMinutesWatched": 28
         },
@@ -2759,8 +2733,8 @@
         },
         {
           "insightTrafficSourceType": "EXT_URL",
-          "views": 6,
-          "engagedViews": 5,
+          "views": 5,
+          "engagedViews": 4,
           "estimatedMinutesWatched": 2
         },
         {
@@ -2805,8 +2779,8 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 156,
-          "engagedViews": 68,
+          "views": 153,
+          "engagedViews": 67,
           "averageViewDuration": 30
         },
         {
@@ -3041,11 +3015,6 @@
             "insightTrafficSourceType": "YT_SEARCH",
             "views": 1,
             "engagedViews": 0
-          },
-          {
-            "insightTrafficSourceType": "SHORTS",
-            "views": 0,
-            "engagedViews": 0
           }
         ]
       },
@@ -3069,11 +3038,6 @@
             "insightTrafficSourceType": "YT_SEARCH",
             "views": 1,
             "engagedViews": 1
-          },
-          {
-            "insightTrafficSourceType": "SHORTS",
-            "views": 0,
-            "engagedViews": 0
           }
         ]
       },
@@ -3095,7 +3059,7 @@
           },
           {
             "insightTrafficSourceType": "YT_SEARCH",
-            "views": 2,
+            "views": 1,
             "engagedViews": 0
           }
         ]
@@ -3157,7 +3121,7 @@
           "duration": "PT3M",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "6"
+          "viewCount": "7"
         },
         {
           "videoId": "hYPNkPfJbOQ",
@@ -3167,7 +3131,7 @@
           "duration": "PT1M37S",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "32"
+          "viewCount": "33"
         },
         {
           "videoId": "9KX0_s11XSU",
