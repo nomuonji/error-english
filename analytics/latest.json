@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-20T09:11:46.532Z",
+  "collectedAt": "2026-12-21T10:19:35.070Z",
   "timezone": "Asia/Tokyo",
   "channelQuery": "channel==MINE",
   "period": {
-    "startDate": "2026-11-20",
-    "endDate": "2026-12-17",
+    "startDate": "2026-11-21",
+    "endDate": "2026-12-18",
     "days": 28
   },
   "freshnessNote": "The end date is intentionally three JST calendar days before collection to reduce incomplete-day reporting.",
@@ -36,19 +36,6 @@
       "subscribersLost"
     ],
     "rows": [
-      {
-        "day": "2026-11-20",
-        "views": 11,
-        "engagedViews": 6,
-        "estimatedMinutesWatched": 2,
-        "averageViewDuration": 28,
-        "averageViewPercentage": 52.25,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      },
       {
         "day": "2026-11-21",
         "views": 8,
@@ -386,6 +373,19 @@
         "shares": 0,
         "subscribersGained": 0,
         "subscribersLost": 0
+      },
+      {
+        "day": "2026-12-18",
+        "views": 2,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0.54,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
       }
     ]
   },
@@ -584,35 +584,6 @@
       }
     },
     {
-      "videoId": "qz8WH8nlQt4",
-      "metadata": {
-        "videoId": "qz8WH8nlQt4",
-        "publishedAt": "2026-11-19T11:21:59.412Z",
-        "requestFile": "0057-drill-permission-7.request.json",
-        "title": "「どうぞ」だけじゃない！許可する英語7選（最後は意外）",
-        "description": "相手に許可を出す場面で使う7表現。場面と温度差を学ぶ。\n\n・遠慮なくどうぞ ＝ Feel free.（行動を自由にしていい時）\n・先に進めて ＝ Go ahead.（許可を求められた時にも）\n・ご自由に取って ＝ Help yourself.（食べ物や飲み物をすすめる）\n・くつろいでね ＝ Make yourself at home.（家に招いた相手に）\n・私は構わないよ ＝ That's fine by me.（相手の提案を受け入れる）\n・どうぞご勝手に ＝ Suit yourself.（反対しても相手に任せる時）\n・どうぞ使って ＝ Be my guest.（客になれ、ではなく許可）\n\n意味の確認: https://dictionaryblog.cambridge.org/2015/06/03/may-i-sit-here-asking-for-and-giving-permission/\n意味の確認: https://dictionary.cambridge.org/dictionary/english/be-my-guest\n意味の確認: https://dictionary.cambridge.org/dictionary/english/make-at-home\n意味の確認: https://www.espressoenglish.net/learn-english-phrases-make-yourself-at-home-help-yourself-suit-yourself/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英会話 #英語フレーズ #英語学習 #ドパ英語 #shorts",
-        "assetName": "drill-permission-7.mp4",
-        "pattern": "drill",
-        "formatId": "drill-v1",
-        "experimentId": "method-v1",
-        "scriptId": "drill-permission-7",
-        "summary": "相手に許可を出す場面で使う7表現。場面と温度差を学ぶ。"
-      },
-      "metrics": {
-        "video": "qz8WH8nlQt4",
-        "views": 3,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 37,
-        "averageViewPercentage": 101.88999999999999,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "1fZ_0LZ4TKg",
       "metadata": {
         "videoId": "1fZ_0LZ4TKg",
@@ -640,44 +611,15 @@
       }
     },
     {
-      "videoId": "98DNXtzikpQ",
-      "metadata": {
-        "videoId": "98DNXtzikpQ",
-        "publishedAt": "2026-11-17T19:28:02.195Z",
-        "requestFile": "0054-story-its-on-me-20261117.request.json",
-        "title": "「ここは奢るよ」を英語で一言で言うと？",
-        "description": "会計のときに「ここは私が払うよ」と伝える一言と、お店の「サービスです」の言い方を学ぶ。\n\n・It's on me. ＝ ここは私が払うよ／奢るよ\n・It's on the house. ＝ （お店から）サービスです\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/on-the-house\n意味の確認: https://www.merriam-webster.com/dictionary/on%20me\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n音楽: Lexicon Drop（Suno で生成）\n\n#英語フレーズ #英会話 #英語学習 #ドパ英語 #shorts",
-        "assetName": "story-its-on-me-20261117.mp4",
-        "pattern": "story",
-        "formatId": "storyboard-v1",
-        "experimentId": "shorts-recovery-002-d",
-        "scriptId": "story-its-on-me-20261117",
-        "summary": "会計のときに「ここは私が払うよ」と伝える一言と、お店の「サービスです」の言い方を学ぶ。"
-      },
+      "videoId": "2DwDz3g_CxU",
+      "metadata": null,
       "metrics": {
-        "video": "98DNXtzikpQ",
+        "video": "2DwDz3g_CxU",
         "views": 2,
         "engagedViews": 1,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 42,
-        "averageViewPercentage": 101.66999999999999,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "B2E_me7u9Bs",
-      "metadata": null,
-      "metrics": {
-        "video": "B2E_me7u9Bs",
-        "views": 2,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewPercentage": 0.54,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -712,52 +654,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 10,
         "averageViewPercentage": 2.98,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "PVHYr1A_gXs",
-      "metadata": {
-        "videoId": "PVHYr1A_gXs",
-        "publishedAt": "2026-11-18T19:40:30.926Z",
-        "requestFile": "0056-drill-tossa-henji-8.request.json",
-        "title": "とっさに言えない返事の英語8選（ラストが一番むずい）",
-        "description": "言えそうで出てこない返事の一言を8つ。ラストが一番むずい。\n\n・お先にどうぞ ＝ After you.（ドアや順番をゆずる時）\n・おまかせで ＝ I'll leave it to you.（お店でも仕事でも使える）\n・お大事に ＝ Take care.（体調の悪い人に）\n・気にしないで ＝ Don't worry about it.（Don't mind. は通じない）\n・しょうがないね ＝ It is what it is.（あきらめ半分の決まり文句）\n・早く言ってよ ＝ You should've said so.（軽く責めるニュアンス）\n・手伝おうか？ ＝ Do you need a hand?（hand＝手助け）\n・どの口が言う ＝ Look who's talking.（自分のことを棚に上げた人に）\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/after-you\n意味の確認: https://dictionary.cambridge.org/dictionary/english/it-is-what-it-is\n意味の確認: https://dictionary.cambridge.org/dictionary/english/look-who-s-talking\n意味の確認: https://dictionary.cambridge.org/dictionary/english/give-lend-sb-a-hand\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英会話 #英語フレーズ #英語学習 #ドパ英語 #shorts",
-        "assetName": "drill-tossa-henji-8.mp4",
-        "pattern": "drill",
-        "formatId": "drill-v1",
-        "experimentId": "method-v1",
-        "scriptId": "drill-tossa-henji-8",
-        "summary": "言えそうで出てこない返事の一言を8つ。ラストが一番むずい。"
-      },
-      "metrics": {
-        "video": "PVHYr1A_gXs",
-        "views": 2,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 7,
-        "averageViewPercentage": 17.92,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "SXwfpkFtW9E",
-      "metadata": null,
-      "metrics": {
-        "video": "SXwfpkFtW9E",
-        "views": 2,
-        "engagedViews": 2,
-        "estimatedMinutesWatched": 1,
-        "averageViewDuration": 38,
-        "averageViewPercentage": 42.85,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1135,6 +1031,35 @@
       }
     },
     {
+      "videoId": "PVHYr1A_gXs",
+      "metadata": {
+        "videoId": "PVHYr1A_gXs",
+        "publishedAt": "2026-11-18T19:40:30.926Z",
+        "requestFile": "0056-drill-tossa-henji-8.request.json",
+        "title": "とっさに言えない返事の英語8選（ラストが一番むずい）",
+        "description": "言えそうで出てこない返事の一言を8つ。ラストが一番むずい。\n\n・お先にどうぞ ＝ After you.（ドアや順番をゆずる時）\n・おまかせで ＝ I'll leave it to you.（お店でも仕事でも使える）\n・お大事に ＝ Take care.（体調の悪い人に）\n・気にしないで ＝ Don't worry about it.（Don't mind. は通じない）\n・しょうがないね ＝ It is what it is.（あきらめ半分の決まり文句）\n・早く言ってよ ＝ You should've said so.（軽く責めるニュアンス）\n・手伝おうか？ ＝ Do you need a hand?（hand＝手助け）\n・どの口が言う ＝ Look who's talking.（自分のことを棚に上げた人に）\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/after-you\n意味の確認: https://dictionary.cambridge.org/dictionary/english/it-is-what-it-is\n意味の確認: https://dictionary.cambridge.org/dictionary/english/look-who-s-talking\n意味の確認: https://dictionary.cambridge.org/dictionary/english/give-lend-sb-a-hand\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英会話 #英語フレーズ #英語学習 #ドパ英語 #shorts",
+        "assetName": "drill-tossa-henji-8.mp4",
+        "pattern": "drill",
+        "formatId": "drill-v1",
+        "experimentId": "method-v1",
+        "scriptId": "drill-tossa-henji-8",
+        "summary": "言えそうで出てこない返事の一言を8つ。ラストが一番むずい。"
+      },
+      "metrics": {
+        "video": "PVHYr1A_gXs",
+        "views": 1,
+        "engagedViews": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 4,
+        "averageViewPercentage": 9.64,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
       "videoId": "U-t0zsMk6xI",
       "metadata": null,
       "metrics": {
@@ -1195,23 +1120,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 21,
         "averageViewPercentage": 63.7,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
-      "videoId": "WRefdl_h4l4",
-      "metadata": null,
-      "metrics": {
-        "video": "WRefdl_h4l4",
-        "views": 1,
-        "engagedViews": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1336,23 +1244,6 @@
       }
     },
     {
-      "videoId": "g82Impy2Gyc",
-      "metadata": null,
-      "metrics": {
-        "video": "g82Impy2Gyc",
-        "views": 1,
-        "engagedViews": 1,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 5,
-        "averageViewPercentage": 17.55,
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0
-      }
-    },
-    {
       "videoId": "maaIWzE6VDI",
       "metadata": {
         "videoId": "maaIWzE6VDI",
@@ -1408,6 +1299,35 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 6,
         "averageViewPercentage": 9.38,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0
+      }
+    },
+    {
+      "videoId": "qz8WH8nlQt4",
+      "metadata": {
+        "videoId": "qz8WH8nlQt4",
+        "publishedAt": "2026-11-19T11:21:59.412Z",
+        "requestFile": "0057-drill-permission-7.request.json",
+        "title": "「どうぞ」だけじゃない！許可する英語7選（最後は意外）",
+        "description": "相手に許可を出す場面で使う7表現。場面と温度差を学ぶ。\n\n・遠慮なくどうぞ ＝ Feel free.（行動を自由にしていい時）\n・先に進めて ＝ Go ahead.（許可を求められた時にも）\n・ご自由に取って ＝ Help yourself.（食べ物や飲み物をすすめる）\n・くつろいでね ＝ Make yourself at home.（家に招いた相手に）\n・私は構わないよ ＝ That's fine by me.（相手の提案を受け入れる）\n・どうぞご勝手に ＝ Suit yourself.（反対しても相手に任せる時）\n・どうぞ使って ＝ Be my guest.（客になれ、ではなく許可）\n\n意味の確認: https://dictionaryblog.cambridge.org/2015/06/03/may-i-sit-here-asking-for-and-giving-permission/\n意味の確認: https://dictionary.cambridge.org/dictionary/english/be-my-guest\n意味の確認: https://dictionary.cambridge.org/dictionary/english/make-at-home\n意味の確認: https://www.espressoenglish.net/learn-english-phrases-make-yourself-at-home-help-yourself-suit-yourself/\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英会話 #英語フレーズ #英語学習 #ドパ英語 #shorts",
+        "assetName": "drill-permission-7.mp4",
+        "pattern": "drill",
+        "formatId": "drill-v1",
+        "experimentId": "method-v1",
+        "scriptId": "drill-permission-7",
+        "summary": "相手に許可を出す場面で使う7表現。場面と温度差を学ぶ。"
+      },
+      "metrics": {
+        "video": "qz8WH8nlQt4",
+        "views": 1,
+        "engagedViews": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -1581,22 +1501,10 @@
       }
     },
     {
-      "videoId": "hJrvB15uVj0",
-      "metadata": {
-        "videoId": "hJrvB15uVj0",
-        "publishedAt": "2026-11-16T10:21:08.871Z",
-        "requestFile": "0053-story-a-bit-of-a-stretch-20261114.request.json",
-        "title": "「ちょっと言い過ぎ」を英語でやわらかく返す【英語の使いどころ】",
-        "description": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。\n\n・That's a bit of a stretch. ＝ それはちょっと言い過ぎ／無理がある\n\n意味の確認: https://dictionary.cambridge.org/dictionary/english/stretch\n\n— クレジット —\n英語音声: Kokoro-82M (Apache-2.0) による合成音声\n\n#英語フレーズ #英会話 #英語学習 #ドパ英語 #shorts",
-        "assetName": "story-a-bit-of-a-stretch-20261114.mp4",
-        "pattern": "story",
-        "formatId": "storyboard-v1",
-        "experimentId": "story-situation-reveal-002",
-        "scriptId": "story-a-bit-of-a-stretch-20261114",
-        "summary": "相手の評価や主張が少し大げさなとき、強く否定せずに「それはちょっと言い過ぎかな」と返す表現を学ぶ。"
-      },
+      "videoId": "hfbZHefPzxA",
+      "metadata": null,
       "metrics": {
-        "video": "hJrvB15uVj0",
+        "video": "hfbZHefPzxA",
         "views": 0,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1610,10 +1518,17 @@
       }
     },
     {
-      "videoId": "hfbZHefPzxA",
-      "metadata": null,
+      "videoId": "7Q_l2W4dFEo",
+      "metadata": {
+        "videoId": "7Q_l2W4dFEo",
+        "publishedAt": "2026-12-18T11:00:03Z",
+        "requestFile": "",
+        "title": "本の「丸のみ」は「鵜呑み」？｜ベーコン『Of Studies』 #Shorts",
+        "clipId": "aw-004-bacon-swallow",
+        "source": "youtube-upload-markers"
+      },
       "metrics": {
-        "video": "hfbZHefPzxA",
+        "video": "7Q_l2W4dFEo",
         "views": 0,
         "engagedViews": 0,
         "estimatedMinutesWatched": 0,
@@ -1654,7 +1569,21 @@
         "subscribersGained",
         "subscribersLost"
       ],
-      "rows": []
+      "rows": [
+        {
+          "day": "2026-12-18",
+          "views": 0,
+          "engagedViews": 0,
+          "estimatedMinutesWatched": 0,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "subscribersGained": 0,
+          "subscribersLost": 0
+        }
+      ]
     },
     {
       "videoId": "4miLcikfNWU",
@@ -2721,15 +2650,15 @@
       "rows": [
         {
           "insightTrafficSourceType": "YT_SEARCH",
-          "views": 122,
-          "engagedViews": 48,
-          "estimatedMinutesWatched": 28
+          "views": 118,
+          "engagedViews": 46,
+          "estimatedMinutesWatched": 26
         },
         {
           "insightTrafficSourceType": "YT_CHANNEL",
-          "views": 11,
-          "engagedViews": 7,
-          "estimatedMinutesWatched": 3
+          "views": 6,
+          "engagedViews": 4,
+          "estimatedMinutesWatched": 2
         },
         {
           "insightTrafficSourceType": "EXT_URL",
@@ -2779,8 +2708,8 @@
       "rows": [
         {
           "creatorContentType": "shorts",
-          "views": 153,
-          "engagedViews": 67,
+          "views": 144,
+          "engagedViews": 62,
           "averageViewDuration": 30
         },
         {
@@ -2802,7 +2731,13 @@
           "views",
           "engagedViews"
         ],
-        "rows": []
+        "rows": [
+          {
+            "insightTrafficSourceType": "NO_LINK_OTHER",
+            "views": 0,
+            "engagedViews": 0
+          }
+        ]
       },
       {
         "videoId": "4miLcikfNWU",
@@ -3007,11 +2942,6 @@
         ],
         "rows": [
           {
-            "insightTrafficSourceType": "YT_CHANNEL",
-            "views": 2,
-            "engagedViews": 1
-          },
-          {
             "insightTrafficSourceType": "YT_SEARCH",
             "views": 1,
             "engagedViews": 0
@@ -3029,11 +2959,6 @@
           "engagedViews"
         ],
         "rows": [
-          {
-            "insightTrafficSourceType": "YT_CHANNEL",
-            "views": 1,
-            "engagedViews": 1
-          },
           {
             "insightTrafficSourceType": "YT_SEARCH",
             "views": 1,
@@ -3053,11 +2978,6 @@
         ],
         "rows": [
           {
-            "insightTrafficSourceType": "YT_CHANNEL",
-            "views": 0,
-            "engagedViews": 0
-          },
-          {
             "insightTrafficSourceType": "YT_SEARCH",
             "views": 1,
             "engagedViews": 0
@@ -3074,13 +2994,7 @@
           "views",
           "engagedViews"
         ],
-        "rows": [
-          {
-            "insightTrafficSourceType": "YT_CHANNEL",
-            "views": 2,
-            "engagedViews": 1
-          }
-        ]
+        "rows": []
       },
       {
         "videoId": "hJrvB15uVj0",
@@ -3092,13 +3006,7 @@
           "views",
           "engagedViews"
         ],
-        "rows": [
-          {
-            "insightTrafficSourceType": "YT_CHANNEL",
-            "views": 0,
-            "engagedViews": 0
-          }
-        ]
+        "rows": []
       }
     ],
     "videoStatus": {
@@ -3131,7 +3039,7 @@
           "duration": "PT1M37S",
           "definition": "hd",
           "regionRestriction": null,
-          "viewCount": "33"
+          "viewCount": "36"
         },
         {
           "videoId": "9KX0_s11XSU",
